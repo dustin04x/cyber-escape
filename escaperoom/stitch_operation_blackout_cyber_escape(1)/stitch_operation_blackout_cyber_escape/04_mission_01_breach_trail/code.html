@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPERATION: BLACKOUT — Mission 01: Breach Trail</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B7CDAC',
+        'on-primary': '#23351D',
+        'primary-container': '#4E6146',
+        'on-primary-container': '#C5DBB9',
+        'secondary': '#3EE969',
+        'on-secondary': '#003911',
+        'secondary-container': '#00531C',
+        'on-secondary-container': '#C7FFC5',
+        'tertiary': '#FDBA45',
+        'on-tertiary': '#432C00',
+        'tertiary-container': '#7C5400',
+        'on-tertiary-container': '#FFEEDA',
+        'error': '#FFB4AC',
+        'on-error': '#680007',
+        'error-container': '#93000F',
+        'on-error-container': '#FFDAD6',
+        'background': '#111410',
+        'on-background': '#E1E3DC',
+        'surface': '#111410',
+        'surface-dim': '#0C0F0B',
+        'surface-bright': '#373A35',
+        'surface-container-lowest': '#0C0F0B',
+        'surface-container-low': '#191C18',
+        'surface-container': '#1D201C',
+        'surface-container-high': '#282B26',
+        'surface-container-highest': '#333631',
+        'on-surface': '#E1E3DC',
+        'surface-variant': '#444840',
+        'on-surface-variant': '#C4C8BE',
+        'outline': '#8E9289',
+        'outline-variant': '#444840',
+        'paper': '#E7E2D7',
+        'on-paper': '#1D1C15',
+        'paper-muted': '#CBC6BC',
+        'on-paper-muted': '#323029',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Voltaire"', 'sans-serif'],
+        'headline': ['"Voltaire"', 'sans-serif'],
+        'title': ['"Gudea"', 'sans-serif'],
+        'body': ['"Gudea"', 'sans-serif'],
+        'label': ['"Fira Code"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '2px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '1px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '200ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'steps(2, end)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&amp;family=Gudea:wght@400;700&amp;family=Voltaire&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Tactical Bar -->
+    <header class="border-b border-outline-variant bg-surface-container-lowest px-gutter-lg py-gutter-sm sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="#ops-room" class="inline-flex items-center gap-gutter-xs font-mono text-label-md text-primary hover:text-secondary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>OPS ROOM</span>
+          </a>
+          <span class="text-outline-variant">|</span>
+          <span data-design-text-token="label-lg" class="font-mono text-label-lg text-secondary uppercase">MISSION 01 // BREACH TRAIL</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm font-mono text-label-sm">
+          <span class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline-variant text-on-surface-variant uppercase">DISCIPLINE: DIGITAL FORENSICS</span>
+          <span class="px-gutter-sm py-gutter-xs bg-tertiary-container text-on-tertiary-container border border-tertiary uppercase">STATUS: IN PROGRESS</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Forensics Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Left: Scrollable & Highlightable Authentication Logs (8 cols) -->
+      <section class="lg:col-span-8 bg-surface-dim border border-outline-variant rounded-sm flex flex-col">
+        <div class="p-gutter-md border-b border-outline-variant bg-surface-container flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface uppercase">AUTH-GATEWAY-01 // SYSTEM LOGS</h1>
+            <p class="font-mono text-label-sm text-on-surface-variant">Click any log entry to mark as forensic evidence.</p>
+          </div>
+          <!-- Filter Input -->
+          <div class="relative flex items-center w-64">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-sm text-secondary text-title-md">search</span>
+            <input id="log-filter" type="text" placeholder="Filter IP or status..." class="w-full bg-surface-dim text-secondary placeholder:text-outline border border-outline-variant rounded-sm pl-9 pr-gutter-sm py-gutter-xs font-mono text-mono-sm focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+          </div>
+        </div>
+
+        <!-- Log Stream -->
+        <div id="log-stream" class="p-gutter-md font-mono text-mono-sm flex flex-col gap-gutter-xs max-h-[520px] overflow-y-auto tabular-nums">
+          <button type="button" class="log-row text-left px-gutter-sm py-gutter-xs border border-transparent hover:border-outline-variant rounded-sm flex flex-wrap gap-gutter-md text-on-surface-variant">
+            <span class="text-outline">04:12:03Z</span>
+            <span class="text-secondary">AUTH_OK</span>
+            <span>user=m.vance</span>
+            <span>src=10.42.8.19</span>
+            <span>method=SSH_KEY</span>
+          </button>
+          <button type="button" class="log-row text-left px-gutter-sm py-gutter-xs border border-transparent hover:border-outline-variant rounded-sm flex flex-wrap gap-gutter-md text-on-surface-variant">
+            <span class="text-outline">04:14:47Z</span>
+            <span class="text-secondary">AUTH_OK</span>
+            <span>user=svc-backup</span>
+            <span>src=10.42.0.104</span>
+            <span>method=CERT</span>
+          </button>
+          <button type="button" class="log-row text-left px-gutter-sm py-gutter-xs border border-tertiary/50 bg-tertiary-container/20 hover:border-tertiary rounded-sm flex flex-wrap gap-gutter-md text-on-surface">
+            <span class="text-outline">04:17:51Z</span>
+            <span class="text-tertiary">AUTH_FAIL</span>
+            <span>user=admin</span>
+            <span>src=185.220.101.47</span>
+            <span>reason=INVALID_TOKEN</span>
+          </button>
+          <button type="button" class="log-row text-left px-gutter-sm py-gutter-xs border border-tertiary/50 bg-tertiary-container/20 hover:border-tertiary rounded-sm flex flex-wrap gap-gutter-md text-on-surface">
+            <span class="text-outline">04:17:54Z</span>
+            <span class="text-tertiary">AUTH_FAIL</span>
+            <span>user=root</span>
+            <span>src=185.220.101.47</span>
+            <span>reason=INVALID_TOKEN</span>
+          </button>
+          <button type="button" class="log-row text-left px-gutter-sm py-gutter-xs border border-error/60 bg-error-container/30 hover:border-error rounded-sm flex flex-wrap gap-gutter-md text-on-surface">
+            <span class="text-outline">04:18:22Z</span>
+            <span class="text-error font-semibold">OVERRIDE_OK</span>
+            <span>user=ops-legacy</span>
+            <span>src=185.220.101.47</span>
+            <span>session=EXFIL_991</span>
+          </button>
+          <button type="button" class="log-row text-left px-gutter-sm py-gutter-xs border border-transparent hover:border-outline-variant rounded-sm flex flex-wrap gap-gutter-md text-on-surface-variant">
+            <span class="text-outline">04:19:05Z</span>
+            <span class="text-secondary">AUTH_OK</span>
+            <span>user=k.chen</span>
+            <span>src=10.42.8.44</span>
+            <span>method=SSH_KEY</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: Evidence Markers & Finding Submission (4 cols) -->
+      <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+        <!-- Marked Evidence -->
+        <div class="bg-surface-container border border-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface uppercase">EVIDENCE MARKERS</h2>
+            <span id="marker-count" class="font-mono text-label-sm text-secondary">0 MARKED</span>
+          </div>
+          <p id="marker-empty" class="font-body text-body-md text-on-surface-variant">Select suspicious rows from the gateway log stream to pin them here.</p>
+          <ul id="marker-list" class="font-mono text-mono-sm text-tertiary flex flex-col gap-gutter-xs hidden"></ul>
+        </div>
+
+        <!-- Intelligence Submission -->
+        <form id="mission-01-form" class="bg-surface-container border border-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-md">
+          <div class="border-b border-outline-variant pb-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface uppercase">TRANSMIT FINDING</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Report the external source IP responsible for the unauthorized gateway override.</p>
+          </div>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-mono text-label-md text-primary uppercase">SUSPECT SOURCE IP (IPv4)</span>
+            <input id="ip-input" type="text" placeholder="000.000.000.000" required class="bg-surface-dim text-secondary placeholder:text-outline border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-mono text-mono-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+          </label>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-secondary text-on-secondary border border-secondary rounded-sm font-mono uppercase tracking-wider hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">ISOLATE SOURCE IP</span>
+          </button>
+
+          <div id="validation-feedback" class="hidden" role="alert"></div>
+        </form>
+      </aside>
+    </main>
+
+    <!-- Bottom Rail -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest px-gutter-lg py-gutter-sm">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm font-mono text-label-sm text-outline">
+        <span>CRT-01 // AUTH-GATEWAY-01 TELEMETRY</span>
+        <span>BACKEND VALIDATION: SERVER-AUTHORITATIVE</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const rows = document.querySelectorAll('.log-row');
+    const markerList = document.getElementById('marker-list');
+    const markerEmpty = document.getElementById('marker-empty');
+    const markerCount = document.getElementById('marker-count');
+    let marked = [];
+
+    rows.forEach((row) => {
+      row.addEventListener('click', () => {
+        row.classList.toggle('ring-1');
+        row.classList.toggle('ring-secondary');
+        const text = row.innerText.replace(/\s+/g, ' ').trim();
+        if (marked.includes(text)) {
+          marked = marked.filter((t) => t !== text);
+        } else {
+          marked.push(text);
+        }
+        markerCount.textContent = marked.length + ' MARKED';
+        if (marked.length > 0) {
+          markerEmpty.classList.add('hidden');
+          markerList.classList.remove('hidden');
+          markerList.innerHTML = marked.map((m) => `<li class="p-gutter-xs bg-surface-dim border border-outline-variant rounded-sm">${m}</li>`).join('');
+        } else {
+          markerEmpty.classList.remove('hidden');
+          markerList.classList.add('hidden');
+        }
+      });
+    });
+
+    document.getElementById('log-filter')?.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      rows.forEach((row) => {
+        row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+
+    document.getElementById('mission-01-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fb = document.getElementById('validation-feedback');
+      const val = document.getElementById('ip-input').value.trim();
+      const ipv4 = /^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/.test(val);
+      fb.classList.remove('hidden');
+      if (!ipv4) {
+        fb.className = 'p-gutter-sm bg-error-container text-on-error-container border border-error rounded-sm font-mono text-mono-sm';
+        fb.textContent = 'FORMAT ERROR — Enter a valid IPv4 address for server verification.';
+      } else {
+        fb.className = 'p-gutter-sm bg-surface-container-high text-secondary border border-secondary rounded-sm font-mono text-mono-sm';
+        fb.textContent = 'TRANSMITTED TO COMMAND — Awaiting server-side telemetry verification...';
+      }
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,30 @@
+{
+  "name": "cyber-escape-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.122.0",
+    "@react-three/fiber": "^8.18.0",
+    "@types/three": "^0.168.0",
+    "next": "14.2.5",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "^0.168.0",
+    "typescript": "5.5.4",
+    "vault66-crt-effect": "^3.1.2",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "eslint": "8.57.0",
+    "eslint-config-next": "14.2.5"
+  }
+}

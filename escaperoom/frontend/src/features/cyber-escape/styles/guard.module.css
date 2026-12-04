@@ -1,0 +1,58 @@
+.root {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background: var(--color-surface-elevated);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+}
+
+.panel {
+  display: flex;
+  width: 100%;
+  max-width: 560px;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  background: var(--color-surface-elevated);
+  padding: 24px;
+}
+
+.code {
+  color: var(--color-accent-secondary);
+  font-family: var(--ce-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  color: var(--color-text-primary);
+  font-family: var(--ce-font-display);
+  font-size: clamp(28px, 5vw, 36px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.copy {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.barLabel {
+  color: var(--color-border);
+  font-family: var(--ce-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}

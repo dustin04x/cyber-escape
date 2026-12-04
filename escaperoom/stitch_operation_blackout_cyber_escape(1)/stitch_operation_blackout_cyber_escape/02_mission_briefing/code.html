@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPERATION: BLACKOUT — Mission Briefing</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B7CDAC',
+        'on-primary': '#23351D',
+        'primary-container': '#4E6146',
+        'on-primary-container': '#C5DBB9',
+        'secondary': '#3EE969',
+        'on-secondary': '#003911',
+        'secondary-container': '#00531C',
+        'on-secondary-container': '#C7FFC5',
+        'tertiary': '#FDBA45',
+        'on-tertiary': '#432C00',
+        'tertiary-container': '#7C5400',
+        'on-tertiary-container': '#FFEEDA',
+        'error': '#FFB4AC',
+        'on-error': '#680007',
+        'error-container': '#93000F',
+        'on-error-container': '#FFDAD6',
+        'background': '#111410',
+        'on-background': '#E1E3DC',
+        'surface': '#111410',
+        'surface-dim': '#0C0F0B',
+        'surface-bright': '#373A35',
+        'surface-container-lowest': '#0C0F0B',
+        'surface-container-low': '#191C18',
+        'surface-container': '#1D201C',
+        'surface-container-high': '#282B26',
+        'surface-container-highest': '#333631',
+        'on-surface': '#E1E3DC',
+        'surface-variant': '#444840',
+        'on-surface-variant': '#C4C8BE',
+        'outline': '#8E9289',
+        'outline-variant': '#444840',
+        'paper': '#E7E2D7',
+        'on-paper': '#1D1C15',
+        'paper-muted': '#CBC6BC',
+        'on-paper-muted': '#323029',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Voltaire"', 'sans-serif'],
+        'headline': ['"Voltaire"', 'sans-serif'],
+        'title': ['"Gudea"', 'sans-serif'],
+        'body': ['"Gudea"', 'sans-serif'],
+        'label': ['"Fira Code"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '2px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '1px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '200ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'steps(2, end)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&amp;family=Gudea:wght@400;700&amp;family=Voltaire&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .crt-scanlines {
+      background: repeating-linear-gradient(to bottom, rgba(12,15,11,0) 0px, rgba(12,15,11,0) 2px, rgba(0,0,0,0.28) 3px, rgba(0,0,0,0.28) 4px);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="relative min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Top Tactical HUD -->
+    <header class="border-b border-outline-variant bg-surface-container-lowest px-gutter-lg py-gutter-sm sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="label-lg" class="font-mono text-label-lg text-secondary uppercase">OPERATION: BLACKOUT</span>
+          <span class="text-outline-variant">|</span>
+          <span data-design-text-token="label-md" class="font-mono text-label-md text-error uppercase">TOP SECRET // ACTIVE INCIDENT</span>
+        </div>
+        <div class="flex items-center gap-gutter-md font-mono text-label-md">
+          <span class="text-on-surface-variant">ANALYST: <strong class="text-on-surface">J.FORENSICS-04</strong></span>
+          <span class="px-gutter-sm py-gutter-xs bg-tertiary-container text-on-tertiary-container border border-tertiary rounded-sm uppercase">BRIEFING STAGE</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Briefing Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Left: Classified Paper Dossier -->
+      <section class="lg:col-span-7 bg-paper text-on-paper border border-paper-muted rounded-sm p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b-2 border-on-paper pb-gutter-sm">
+          <div>
+            <p data-design-text-token="label-md" class="font-mono text-label-md text-error-container font-bold uppercase tracking-widest">AMAN TECHNOLOGIES // INTERNAL INTELLIGENCE</p>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-paper uppercase mt-gutter-xs">INCIDENT DOSSIER: BLACKOUT</h1>
+          </div>
+          <div class="border-2 border-error-container px-gutter-sm py-gutter-xs font-mono text-label-md text-error-container font-bold uppercase">
+            CLASSIFIED
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-paper uppercase">01. SITUATION SUMMARY</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-paper-muted max-w-prose text-pretty">
+            At <span class="font-mono font-semibold text-on-paper tabular-nums">04:18:22 UTC</span>, automated perimeter sensors flagged an unauthorized credential relay across <span class="font-mono font-semibold text-on-paper">auth-gateway-01</span>. Shortly after, our radio intercept unit captured an encrypted outbound transmission, and anomalous requests were logged against the facility&#39;s restricted maintenance portal.
+          </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-paper-muted max-w-prose text-pretty">
+            Senior analysts are currently locked in containment sector 01. You have been granted provisional terminal access inside the underground operations room to investigate all three vectors and transmit verified findings to Command.
+          </p>
+        </div>
+
+        <div class="border-t border-on-paper-muted/40 pt-gutter-md flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-paper uppercase">02. RULES OF ENGAGEMENT</h2>
+          <ul class="font-mono text-mono-sm text-on-paper flex flex-col gap-gutter-xs">
+            <li>[1] Inspect raw evidence directly—do not rely on unverified telemetry summaries.</li>
+            <li>[2] All findings are validated server-side against live incident records.</li>
+            <li>[3] Complete all three missions to unlock the final containment debrief.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Right: Tactical Mission Chain & Entry -->
+      <aside class="lg:col-span-5 flex flex-col gap-gutter-md">
+        <div class="bg-surface-container border border-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary uppercase">ASSIGNED INVESTIGATIONS</h2>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-secondary uppercase">0 / 3 CLEARED</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <!-- Mission 01 -->
+            <div class="bg-surface-container-low border border-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-label-md text-secondary uppercase">MISSION 01 // DIGITAL FORENSICS</span>
+                <span class="font-mono text-label-sm text-tertiary uppercase">ACTIVE</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">BREACH TRAIL</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Audit auth-gateway-01 logs and isolate the attacking source IP.</p>
+            </div>
+
+            <!-- Mission 02 -->
+            <div class="bg-surface-container-low border border-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-label-md text-primary uppercase">MISSION 02 // CRYPTOGRAPHY</span>
+                <span class="font-mono text-label-sm text-outline uppercase">QUEUED</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">THE INTERCEPTED NOTE</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Analyze the intercepted ciphertext, determine the method, and recover the message.</p>
+            </div>
+
+            <!-- Mission 03 -->
+            <div class="bg-surface-container-low border border-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-label-md text-primary uppercase">MISSION 03 // WEB SECURITY</span>
+                <span class="font-mono text-label-sm text-outline uppercase">QUEUED</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">THE MAINTENANCE GATE</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Inspect the restricted login mechanism and identify the underlying vulnerability.</p>
+            </div>
+          </div>
+
+          <div class="pt-gutter-sm border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <span class="font-mono text-label-sm text-on-surface-variant">CLEARANCE ACKNOWLEDGED</span>
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-secondary text-on-secondary border border-secondary rounded-sm font-mono uppercase tracking-wider hover:bg-secondary-container hover:text-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">meeting_room</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">ENTER OPS ROOM</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Bottom Progression Rail -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest px-gutter-lg py-gutter-sm">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm font-mono text-label-sm text-outline">
+        <span>BRIEFING COMPLETE // PROCEED TO OPERATIONS ROOM</span>
+        <span class="tabular-nums">INCIDENT TIMER: 00:04:12</span>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

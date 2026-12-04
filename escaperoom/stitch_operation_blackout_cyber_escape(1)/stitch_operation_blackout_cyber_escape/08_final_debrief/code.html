@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPERATION: BLACKOUT — Final Debrief</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B7CDAC',
+        'on-primary': '#23351D',
+        'primary-container': '#4E6146',
+        'on-primary-container': '#C5DBB9',
+        'secondary': '#3EE969',
+        'on-secondary': '#003911',
+        'secondary-container': '#00531C',
+        'on-secondary-container': '#C7FFC5',
+        'tertiary': '#FDBA45',
+        'on-tertiary': '#432C00',
+        'tertiary-container': '#7C5400',
+        'on-tertiary-container': '#FFEEDA',
+        'error': '#FFB4AC',
+        'on-error': '#680007',
+        'error-container': '#93000F',
+        'on-error-container': '#FFDAD6',
+        'background': '#111410',
+        'on-background': '#E1E3DC',
+        'surface': '#111410',
+        'surface-dim': '#0C0F0B',
+        'surface-bright': '#373A35',
+        'surface-container-lowest': '#0C0F0B',
+        'surface-container-low': '#191C18',
+        'surface-container': '#1D201C',
+        'surface-container-high': '#282B26',
+        'surface-container-highest': '#333631',
+        'on-surface': '#E1E3DC',
+        'surface-variant': '#444840',
+        'on-surface-variant': '#C4C8BE',
+        'outline': '#8E9289',
+        'outline-variant': '#444840',
+        'paper': '#E7E2D7',
+        'on-paper': '#1D1C15',
+        'paper-muted': '#CBC6BC',
+        'on-paper-muted': '#323029',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Voltaire"', 'sans-serif'],
+        'headline': ['"Voltaire"', 'sans-serif'],
+        'title': ['"Gudea"', 'sans-serif'],
+        'body': ['"Gudea"', 'sans-serif'],
+        'label': ['"Fira Code"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '2px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '1px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '200ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'steps(2, end)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&amp;family=Gudea:wght@400;700&amp;family=Voltaire&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Tactical Header -->
+    <header class="border-b border-outline-variant bg-surface-container-lowest px-gutter-lg py-gutter-sm">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-block w-2.5 h-2.5 bg-secondary"></span>
+          <span data-design-text-token="label-lg" class="font-mono text-label-lg text-secondary uppercase">OPERATION: BLACKOUT // COMPLETE</span>
+        </div>
+        <span data-design-text-token="label-md" class="font-mono text-label-md text-on-surface-variant uppercase">CONTAINMENT STATUS: SECURED</span>
+      </div>
+    </header>
+
+    <!-- Main Debrief -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Left: After-Action Summary (7 cols) -->
+      <section class="lg:col-span-7 bg-surface-container border border-outline-variant rounded-sm p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="border-b border-outline-variant pb-gutter-md">
+          <span class="font-mono text-label-md text-secondary uppercase">AFTER-ACTION INTELLIGENCE DEBRIEF</span>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface uppercase mt-gutter-xs">INCIDENT CONTAINED</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant mt-gutter-sm max-w-prose">
+            All three compromise vectors across Aman Technologies Sector 04 have been isolated, decoded, and patched. Facility lockdown has been lifted.
+          </p>
+        </div>
+
+        <!-- Resolved Timeline -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary uppercase">VERIFIED RESOLUTION TIMELINE</h2>
+          <div class="bg-surface-dim border border-outline-variant rounded-sm p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div>
+              <span class="font-mono text-label-sm text-secondary uppercase">MISSION 01 // DIGITAL FORENSICS</span>
+              <p class="font-title text-title-md text-on-surface">BREACH TRAIL — Gateway Origin Isolated</p>
+            </div>
+            <span class="font-mono text-label-md text-secondary">CLEARED</span>
+          </div>
+          <div class="bg-surface-dim border border-outline-variant rounded-sm p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div>
+              <span class="font-mono text-label-sm text-secondary uppercase">MISSION 02 // CRYPTOGRAPHY</span>
+              <p class="font-title text-title-md text-on-surface">INTERCEPTED NOTE — Transmission Decoded</p>
+            </div>
+            <span class="font-mono text-label-md text-secondary">CLEARED</span>
+          </div>
+          <div class="bg-surface-dim border border-outline-variant rounded-sm p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div>
+              <span class="font-mono text-label-sm text-secondary uppercase">MISSION 03 // WEB SECURITY</span>
+              <p class="font-title text-title-md text-on-surface">MAINTENANCE GATE — Injection Flaw Patched</p>
+            </div>
+            <span class="font-mono text-label-md text-secondary">CLEARED</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Official Commendation Dossier (5 cols) -->
+      <aside class="lg:col-span-5 bg-paper text-on-paper border border-paper-muted rounded-sm p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b-2 border-on-paper pb-gutter-sm">
+            <span class="font-mono text-label-md text-error-container font-bold uppercase">DEBRIEF RECORD // OB-99</span>
+            <span class="font-mono text-label-sm text-on-paper-muted uppercase">VERIFIED</span>
+          </div>
+
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-paper uppercase">OPERATIVE COMMENDATION</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-paper-muted mt-gutter-xs">
+              Junior Digital-Forensics Analyst clearance upgraded to <strong class="text-on-paper">Level 03 — Active Incident Lead</strong>.
+            </p>
+          </div>
+
+          <dl class="font-mono text-mono-sm border-t border-b border-on-paper-muted/30 py-gutter-md flex flex-col gap-gutter-xs tabular-nums">
+            <div class="flex justify-between">
+              <dt class="text-on-paper-muted">MISSIONS CLEARED:</dt>
+              <dd class="text-on-paper font-bold">3 / 3 (100%)</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-on-paper-muted">ELAPSED TIME:</dt>
+              <dd class="text-on-paper font-bold">00:18:44</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-on-paper-muted">FACILITY STATUS:</dt>
+              <dd class="text-on-paper font-bold">NOMINAL</dd>
+            </div>
+          </dl>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-secondary text-on-secondary border border-secondary rounded-sm font-mono uppercase tracking-wider hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">replay</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">REINITIALIZE SIMULATION</span>
+        </button>
+      </aside>
+    </main>
+
+    <!-- Bottom Rail -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest px-gutter-lg py-gutter-sm">
+      <div class="max-w-7xl mx-auto flex items-center justify-between font-mono text-label-sm text-outline">
+        <span>AMAN TECHNOLOGIES // OPERATION: BLACKOUT ARCHIVED</span>
+        <span>SESSION CLOSED</span>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

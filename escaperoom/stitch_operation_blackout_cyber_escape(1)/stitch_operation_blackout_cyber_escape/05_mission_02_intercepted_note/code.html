@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPERATION: BLACKOUT — Mission 02: The Intercepted Note</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B7CDAC',
+        'on-primary': '#23351D',
+        'primary-container': '#4E6146',
+        'on-primary-container': '#C5DBB9',
+        'secondary': '#3EE969',
+        'on-secondary': '#003911',
+        'secondary-container': '#00531C',
+        'on-secondary-container': '#C7FFC5',
+        'tertiary': '#FDBA45',
+        'on-tertiary': '#432C00',
+        'tertiary-container': '#7C5400',
+        'on-tertiary-container': '#FFEEDA',
+        'error': '#FFB4AC',
+        'on-error': '#680007',
+        'error-container': '#93000F',
+        'on-error-container': '#FFDAD6',
+        'background': '#111410',
+        'on-background': '#E1E3DC',
+        'surface': '#111410',
+        'surface-dim': '#0C0F0B',
+        'surface-bright': '#373A35',
+        'surface-container-lowest': '#0C0F0B',
+        'surface-container-low': '#191C18',
+        'surface-container': '#1D201C',
+        'surface-container-high': '#282B26',
+        'surface-container-highest': '#333631',
+        'on-surface': '#E1E3DC',
+        'surface-variant': '#444840',
+        'on-surface-variant': '#C4C8BE',
+        'outline': '#8E9289',
+        'outline-variant': '#444840',
+        'paper': '#E7E2D7',
+        'on-paper': '#1D1C15',
+        'paper-muted': '#CBC6BC',
+        'on-paper-muted': '#323029',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Voltaire"', 'sans-serif'],
+        'headline': ['"Voltaire"', 'sans-serif'],
+        'title': ['"Gudea"', 'sans-serif'],
+        'body': ['"Gudea"', 'sans-serif'],
+        'label': ['"Fira Code"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '2px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '1px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '200ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'steps(2, end)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&amp;family=Gudea:wght@400;700&amp;family=Voltaire&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Tactical Bar -->
+    <header class="border-b border-outline-variant bg-surface-container-lowest px-gutter-lg py-gutter-sm sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="#ops-room" class="inline-flex items-center gap-gutter-xs font-mono text-label-md text-primary hover:text-secondary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>OPS ROOM</span>
+          </a>
+          <span class="text-outline-variant">|</span>
+          <span data-design-text-token="label-lg" class="font-mono text-label-lg text-tertiary uppercase">MISSION 02 // THE INTERCEPTED NOTE</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm font-mono text-label-sm">
+          <span class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline-variant text-on-surface-variant uppercase">DISCIPLINE: CRYPTOGRAPHY</span>
+          <span class="px-gutter-sm py-gutter-xs bg-tertiary-container text-on-tertiary-container border border-tertiary uppercase">SIGNAL: CAPTURED</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Cryptography Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Left: Physical Intercepted Transmission Document (5 cols) -->
+      <section class="lg:col-span-5 bg-paper text-on-paper border border-paper-muted rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b-2 border-on-paper pb-gutter-sm">
+          <div>
+            <span class="font-mono text-label-sm text-error-container font-bold uppercase">INTERCEPTED TRANSMISSION // RX-09</span>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-paper uppercase">CLASSIFIED COMMUNIQUE</h1>
+          </div>
+          <span class="font-mono text-label-sm text-on-paper-muted tabular-nums">04:21:09Z</span>
+        </div>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-paper-muted">
+          Captured on shortwave relay <span class="font-mono font-semibold text-on-paper">4625 kHz</span> immediately following the auth-gateway-01 breach.
+        </p>
+
+        <div class="bg-paper-muted/50 border border-on-paper-muted/40 rounded-sm p-gutter-md font-mono text-mono-md text-on-paper break-all leading-relaxed select-all">
+          WKUHH_JDWH_PDLQWHQDQFH_SURWRFRO
+        </div>
+
+        <dl class="font-mono text-mono-sm border-t border-on-paper-muted/30 pt-gutter-sm flex flex-col gap-gutter-xs text-on-paper-muted">
+          <div class="flex justify-between">
+            <dt>CHARSET:</dt>
+            <dd class="text-on-paper font-semibold">UPPERCASE ASCII + _</dd>
+          </div>
+          <div class="flex justify-between">
+            <dt>SIGNAL INTEGRITY:</dt>
+            <dd class="text-on-paper font-semibold">98.4% (CLEAN)</dd>
+          </div>
+          <div class="flex justify-between">
+            <dt>ANALYST NOTE:</dt>
+            <dd class="text-on-paper font-semibold">CHECK MONOALPHABETIC SHIFT</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Right: Interactive CRT Decoding Terminal & Submission (7 cols) -->
+      <section class="lg:col-span-7 flex flex-col gap-gutter-md">
+        <div class="bg-surface-dim border border-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-secondary uppercase">CRT-02 // DECODING WORKSPACE</h2>
+            <span class="font-mono text-label-sm text-outline uppercase">LIVE BUFFER</span>
+          </div>
+
+          <!-- Cipher Controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-mono text-label-md text-primary uppercase">CIPHER METHOD</span>
+              <select id="cipher-method" class="bg-surface-container text-on-surface border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-mono text-mono-sm focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+                <option value="caesar">CAESAR / ROT SHIFT</option>
+                <option value="atbash">ATBASH MIRROR</option>
+                <option value="raw">RAW HEX / ASCII</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-mono text-label-md text-primary uppercase">SHIFT OFFSET: <span id="shift-val" class="text-secondary">0</span></span>
+              <input id="shift-slider" type="range" min="0" max="25" value="0" class="w-full accent-secondary mt-gutter-sm">
+            </label>
+          </div>
+
+          <!-- Live Decoded Preview -->
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-sm text-outline uppercase">DECODED STREAM PREVIEW</span>
+            <div id="decoded-preview" class="font-mono text-mono-md text-secondary break-all">
+              WKUHH_JDWH_PDLQWHQDQFH_SURWRFRO
+            </div>
+          </div>
+        </div>
+
+        <!-- Submission Form -->
+        <form id="mission-02-form" class="bg-surface-container border border-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface uppercase">TRANSMIT RECOVERED MESSAGE</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Submit the recovered plaintext directive to Command for server-side verification.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-end">
+            <label class="sm:col-span-8 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-mono text-label-md text-primary uppercase">RECOVERED PLAINTEXT</span>
+              <input id="plaintext-input" type="text" placeholder="ENTER RECOVERED DIRECTIVE" required class="bg-surface-dim text-secondary placeholder:text-outline border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-mono text-mono-md uppercase focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+            </label>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="sm:col-span-4 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-secondary text-on-secondary border border-secondary rounded-sm font-mono uppercase tracking-wider hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock_open</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">SUBMIT INTEL</span>
+            </button>
+          </div>
+
+          <div id="m2-feedback" class="hidden" role="alert"></div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Bottom Rail -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest px-gutter-lg py-gutter-sm">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm font-mono text-label-sm text-outline">
+        <span>CRT-02 // SIGNAL INTELLIGENCE DECODER</span>
+        <span>BACKEND VALIDATION: SERVER-AUTHORITATIVE</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const cipherText = 'WKUHH_JDWH_PDLQWHQDQFH_SURWRFRO';
+    const slider = document.getElementById('shift-slider');
+    const shiftVal = document.getElementById('shift-val');
+    const method = document.getElementById('cipher-method');
+    const preview = document.getElementById('decoded-preview');
+
+    function updatePreview() {
+      const m = method.value;
+      const shift = parseInt(slider.value, 10);
+      shiftVal.textContent = shift;
+      if (m === 'raw') {
+        preview.textContent = cipherText;
+        return;
+      }
+      if (m === 'atbash') {
+        preview.textContent = cipherText.replace(/[A-Z]/g, (c) => String.fromCharCode(90 - (c.charCodeAt(0) - 65)));
+        return;
+      }
+      preview.textContent = cipherText.replace(/[A-Z]/g, (c) => String.fromCharCode(((c.charCodeAt(0) - 65 - shift + 26) % 26) + 65));
+    }
+
+    slider?.addEventListener('input', updatePreview);
+    method?.addEventListener('change', updatePreview);
+
+    document.getElementById('mission-02-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fb = document.getElementById('m2-feedback');
+      fb.classList.remove('hidden');
+      fb.className = 'p-gutter-sm bg-surface-container-high text-secondary border border-secondary rounded-sm font-mono text-mono-sm';
+      fb.textContent = 'PAYLOAD TRANSMITTED — Awaiting server-side cryptographic validation...';
+    });
+  </script>
+
+
+</body></html>

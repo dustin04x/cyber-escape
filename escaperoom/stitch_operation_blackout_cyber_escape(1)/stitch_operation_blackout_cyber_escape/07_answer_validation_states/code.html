@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPERATION: BLACKOUT — Answer Validation States</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B7CDAC',
+        'on-primary': '#23351D',
+        'primary-container': '#4E6146',
+        'on-primary-container': '#C5DBB9',
+        'secondary': '#3EE969',
+        'on-secondary': '#003911',
+        'secondary-container': '#00531C',
+        'on-secondary-container': '#C7FFC5',
+        'tertiary': '#FDBA45',
+        'on-tertiary': '#432C00',
+        'tertiary-container': '#7C5400',
+        'on-tertiary-container': '#FFEEDA',
+        'error': '#FFB4AC',
+        'on-error': '#680007',
+        'error-container': '#93000F',
+        'on-error-container': '#FFDAD6',
+        'background': '#111410',
+        'on-background': '#E1E3DC',
+        'surface': '#111410',
+        'surface-dim': '#0C0F0B',
+        'surface-bright': '#373A35',
+        'surface-container-lowest': '#0C0F0B',
+        'surface-container-low': '#191C18',
+        'surface-container': '#1D201C',
+        'surface-container-high': '#282B26',
+        'surface-container-highest': '#333631',
+        'on-surface': '#E1E3DC',
+        'surface-variant': '#444840',
+        'on-surface-variant': '#C4C8BE',
+        'outline': '#8E9289',
+        'outline-variant': '#444840',
+        'paper': '#E7E2D7',
+        'on-paper': '#1D1C15',
+        'paper-muted': '#CBC6BC',
+        'on-paper-muted': '#323029',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Voltaire"', 'sans-serif'],
+        'headline': ['"Voltaire"', 'sans-serif'],
+        'title': ['"Gudea"', 'sans-serif'],
+        'body': ['"Gudea"', 'sans-serif'],
+        'label': ['"Fira Code"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '2px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '1px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '200ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'steps(2, end)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&amp;family=Gudea:wght@400;700&amp;family=Voltaire&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Tactical Header -->
+    <header class="border-b border-outline-variant bg-surface-container-lowest px-gutter-lg py-gutter-sm">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <span data-design-text-token="label-lg" class="font-mono text-label-lg text-on-surface uppercase">COMMAND VALIDATION // RESPONSE STATES</span>
+        <span data-design-text-token="label-md" class="font-mono text-label-md text-outline uppercase">SERVER-AUTHORITATIVE TELEMETRY</span>
+      </div>
+    </header>
+
+    <!-- Dual State Comparison -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
+      <!-- State A: Incorrect / Access Denied -->
+      <section class="bg-surface-dim border-2 border-error rounded-sm p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-error/40 pb-gutter-sm">
+            <span class="font-mono text-label-md text-error uppercase">RESPONSE CODE: 403 // MISMATCH</span>
+            <span class="material-symbols-outlined text-error text-title-lg" aria-hidden="true">gpp_bad</span>
+          </div>
+
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-error uppercase">ACCESS DENIED</h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant mt-gutter-xs">
+              Submitted finding does not match verified incident telemetry. Re-examine the raw evidence before retrying.
+            </p>
+          </div>
+
+          <!-- COMPONENT: alert-error -->
+          <div role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="flex items-center gap-gutter-sm bg-error-container text-on-error-container border border-error rounded-sm px-gutter-md py-gutter-sm">
+            <span class="material-symbols-outlined text-error text-title-md" aria-hidden="true">error</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">TELEMETRY MISMATCH — Submitted signature rejected by Command.</span>
+          </div>
+
+          <div class="bg-surface-container-low border border-outline-variant rounded-sm p-gutter-md font-mono text-mono-sm text-on-surface-variant flex flex-col gap-gutter-xs">
+            <span>&gt; AUDIT_LOG: ATTEMPT #2 RECORDED</span>
+            <span>&gt; GUIDANCE: CHECK FAILED AUTHENTICATION TIMESTAMPS</span>
+            <span class="text-error">&gt; MISSION STATUS: REMAINS LOCKED</span>
+          </div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-end">
+          <button type="button" class="px-gutter-lg py-gutter-sm bg-error-container text-on-error-container border border-error rounded-sm font-mono text-label-lg uppercase hover:bg-error hover:text-on-error transition-colors duration-state-change">
+            RETURN TO EVIDENCE
+          </button>
+        </div>
+      </section>
+
+      <!-- State B: Correct / Intel Verified -->
+      <section class="bg-surface-dim border-2 border-secondary rounded-sm p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-secondary/40 pb-gutter-sm">
+            <span class="font-mono text-label-md text-secondary uppercase">RESPONSE CODE: 200 // VERIFIED</span>
+            <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">verified</span>
+          </div>
+
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-secondary uppercase">INTEL VERIFIED</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant mt-gutter-xs">
+              Finding confirmed against live facility records. Threat vector isolated and next investigation unlocked.
+            </p>
+          </div>
+
+          <!-- COMPONENT: alert-success -->
+          <div role="alert" data-component-id="alert-success" data-component-type="alert" data-component-variant="success" class="flex items-center gap-gutter-sm bg-secondary-container text-on-secondary-container border border-secondary rounded-sm px-gutter-md py-gutter-sm">
+            <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">MISSION CLEARED — Clearance progression synchronized.</span>
+          </div>
+
+          <div class="bg-surface-container-low border border-outline-variant rounded-sm p-gutter-md font-mono text-mono-sm text-secondary flex flex-col gap-gutter-xs">
+            <span>&gt; AUDIT_LOG: VECTOR ISOLATED</span>
+            <span>&gt; PROGRESSION: +1 MISSION CLEARED</span>
+            <span>&gt; NEXT NODE: UNLOCKED IN OPERATIONS ROOM</span>
+          </div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-end">
+          <button type="button" class="px-gutter-lg py-gutter-sm bg-secondary text-on-secondary border border-secondary rounded-sm font-mono text-label-lg uppercase hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-state-change">
+            PROCEED TO NEXT VECTOR
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Rail -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest px-gutter-lg py-gutter-sm">
+      <div class="max-w-7xl mx-auto flex items-center justify-between font-mono text-label-sm text-outline">
+        <span>VALIDATION PROTOCOL // AMAN TECHNOLOGIES</span>
+        <span>NO CLIENT-SIDE ANSWER STORAGE</span>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

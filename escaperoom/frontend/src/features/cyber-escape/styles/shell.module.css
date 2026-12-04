@@ -1,0 +1,146 @@
+.root {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background: var(--color-background-primary);
+}
+
+.header {
+  position: relative;
+  z-index: 30;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-terminal);
+  padding: 8px 24px;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+  max-width: var(--ce-max-width);
+  margin: 0 auto;
+}
+
+.headerLeft,
+.headerRight {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+}
+
+.divider {
+  color: var(--color-text-muted);
+}
+
+.main {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  width: 100%;
+}
+
+.footer {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-terminal);
+  padding: 8px 24px;
+}
+
+.footerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: var(--ce-max-width);
+  margin: 0 auto;
+  color: var(--color-text-muted);
+  font-family: var(--ce-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.footerInner span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-accent-primary);
+  font-family: var(--ce-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color var(--ce-state-change);
+}
+
+.backLink:hover {
+  color: var(--color-accent-secondary);
+}
+
+.brand {
+  color: var(--color-accent-primary);
+  font-family: var(--ce-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.classification {
+  color: var(--color-status-error);
+  font-family: var(--ce-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.text {
+  color: var(--color-text-secondary);
+  font-family: var(--ce-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 700px) {
+  .header {
+    padding: 8px 16px;
+  }
+
+  .footer {
+    padding: 8px 16px;
+  }
+
+  .headerLeft,
+  .headerRight {
+    gap: 8px;
+  }
+
+  .brand {
+    font-size: 11px;
+  }
+
+  .classification {
+    font-size: 9px;
+  }
+
+  .divider {
+    display: none;
+  }
+}

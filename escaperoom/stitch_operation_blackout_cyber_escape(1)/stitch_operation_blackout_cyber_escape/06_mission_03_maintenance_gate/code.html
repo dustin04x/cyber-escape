@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPERATION: BLACKOUT — Mission 03: The Maintenance Gate</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B7CDAC',
+        'on-primary': '#23351D',
+        'primary-container': '#4E6146',
+        'on-primary-container': '#C5DBB9',
+        'secondary': '#3EE969',
+        'on-secondary': '#003911',
+        'secondary-container': '#00531C',
+        'on-secondary-container': '#C7FFC5',
+        'tertiary': '#FDBA45',
+        'on-tertiary': '#432C00',
+        'tertiary-container': '#7C5400',
+        'on-tertiary-container': '#FFEEDA',
+        'error': '#FFB4AC',
+        'on-error': '#680007',
+        'error-container': '#93000F',
+        'on-error-container': '#FFDAD6',
+        'background': '#111410',
+        'on-background': '#E1E3DC',
+        'surface': '#111410',
+        'surface-dim': '#0C0F0B',
+        'surface-bright': '#373A35',
+        'surface-container-lowest': '#0C0F0B',
+        'surface-container-low': '#191C18',
+        'surface-container': '#1D201C',
+        'surface-container-high': '#282B26',
+        'surface-container-highest': '#333631',
+        'on-surface': '#E1E3DC',
+        'surface-variant': '#444840',
+        'on-surface-variant': '#C4C8BE',
+        'outline': '#8E9289',
+        'outline-variant': '#444840',
+        'paper': '#E7E2D7',
+        'on-paper': '#1D1C15',
+        'paper-muted': '#CBC6BC',
+        'on-paper-muted': '#323029',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Voltaire"', 'sans-serif'],
+        'headline': ['"Voltaire"', 'sans-serif'],
+        'title': ['"Gudea"', 'sans-serif'],
+        'body': ['"Gudea"', 'sans-serif'],
+        'label': ['"Fira Code"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '2px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '1px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '200ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'steps(2, end)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&amp;family=Gudea:wght@400;700&amp;family=Voltaire&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Tactical Bar -->
+    <header class="border-b border-outline-variant bg-surface-container-lowest px-gutter-lg py-gutter-sm sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="#ops-room" class="inline-flex items-center gap-gutter-xs font-mono text-label-md text-primary hover:text-secondary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>OPS ROOM</span>
+          </a>
+          <span class="text-outline-variant">|</span>
+          <span data-design-text-token="label-lg" class="font-mono text-label-lg text-error uppercase">MISSION 03 // THE MAINTENANCE GATE</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm font-mono text-label-sm">
+          <span class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline-variant text-on-surface-variant uppercase">DISCIPLINE: WEB SECURITY</span>
+          <span class="px-gutter-sm py-gutter-xs bg-error-container text-on-error-container border border-error uppercase">PORTAL: EXPOSED</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Web Security Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Left: Simulated Restricted Maintenance Login Portal (5 cols) -->
+      <section class="lg:col-span-5 bg-surface-container border border-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+          <div>
+            <span class="font-mono text-label-sm text-error uppercase">INTERNAL PORTAL // /maint/login</span>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface uppercase">MAINTENANCE GATE</h1>
+          </div>
+          <span class="material-symbols-outlined text-error text-title-lg" aria-hidden="true">security</span>
+        </div>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Test the simulated maintenance login or inspect the captured backend request handler on the right to identify the vulnerability.
+        </p>
+
+        <form id="sim-login-form" class="bg-surface-dim border border-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-md text-primary uppercase">OPERATOR ID</span>
+            <input id="sim-user" type="text" placeholder="maint_admin" class="bg-surface-container text-on-surface placeholder:text-outline border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-mono text-mono-sm focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-md text-primary uppercase">ACCESS KEY</span>
+            <input id="sim-pass" type="password" placeholder="••••••••" class="bg-surface-container text-on-surface placeholder:text-outline border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-mono text-mono-sm focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+          </label>
+          <button type="submit" class="px-gutter-md py-gutter-sm bg-primary-container text-on-primary-container border border-primary rounded-sm font-mono text-label-lg uppercase hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+            TEST AUTH REQUEST
+          </button>
+          <div id="sim-login-out" class="font-mono text-mono-sm text-outline">HTTP STATUS: IDLE</div>
+        </form>
+      </section>
+
+      <!-- Right: Source Inspection & Vulnerability Report (7 cols) -->
+      <section class="lg:col-span-7 flex flex-col gap-gutter-md">
+        <!-- Captured Request & Source Tabs -->
+        <div class="bg-surface-dim border border-outline-variant rounded-sm flex flex-col">
+          <div class="flex items-center justify-between border-b border-outline-variant bg-surface-container px-gutter-md py-gutter-sm">
+            <div class="flex items-center gap-gutter-sm" role="tablist">
+              <button type="button" data-tab="source" class="tab-btn px-gutter-sm py-gutter-xs bg-primary-container text-on-primary-container border border-primary rounded-sm font-mono text-label-md uppercase">AUTH_HANDLER.TS</button>
+              <button type="button" data-tab="http" class="tab-btn px-gutter-sm py-gutter-xs bg-surface-container-low text-on-surface-variant border border-outline-variant rounded-sm font-mono text-label-md uppercase">CAPTURED HTTP</button>
+            </div>
+            <span class="font-mono text-label-sm text-tertiary uppercase">READ-ONLY EVIDENCE</span>
+          </div>
+
+          <!-- Tab 1: Source Snippet -->
+          <pre id="tab-source" class="p-gutter-md font-mono text-mono-sm text-secondary overflow-x-auto leading-relaxed"><code>// Extracted from maintenance-gate service (v2.1.4)
+export async function verifyMaintAccess(req: Request) {
+  const { operatorId, accessKey } = await req.json();
+  const query = `SELECT id, role FROM operators
+                 WHERE username = &#39;${operatorId}&#39;
+                 AND key_hash = &#39;${accessKey}&#39;`;
+  const row = await db.executeRaw(query);
+  return row ? { authorized: true, role: row.role } : { authorized: false };
+}</code></pre>
+
+          <!-- Tab 2: Captured HTTP -->
+          <pre id="tab-http" class="hidden p-gutter-md font-mono text-mono-sm text-tertiary overflow-x-auto leading-relaxed"><code>POST /api/maint/login HTTP/1.1
+Host: maint.aman-internal.local
+Content-Type: application/json
+X-Forwarded-For: 185.220.101.47
+
+{&#34;operatorId&#34;: &#34;maint_admin&#39; OR &#39;1&#39;=&#39;1&#39; --&#34;, &#34;accessKey&#34;: &#34;x&#34;}</code></pre>
+        </div>
+
+        <!-- Final Vulnerability Report Submission -->
+        <form id="mission-03-form" class="bg-surface-container border border-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface uppercase">SUBMIT VULNERABILITY REPORT</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Classify the primary security flaw in the maintenance login mechanism.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-end">
+            <label class="sm:col-span-8 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-mono text-label-md text-primary uppercase">IDENTIFIED VULNERABILITY</span>
+              <select id="vuln-select" class="bg-surface-dim text-secondary border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-mono text-mono-sm focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+                <option value>-- SELECT CLASSIFICATION --</option>
+                <option value="sqli">SQL INJECTION (UNPARAMETERIZED QUERY)</option>
+                <option value="xss">CROSS-SITE SCRIPTING (REFLECTED XSS)</option>
+                <option value="csrf">CROSS-SITE REQUEST FORGERY (CSRF)</option>
+                <option value="idor">INSECURE DIRECT OBJECT REFERENCE (IDOR)</option>
+              </select>
+            </label>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="sm:col-span-4 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-secondary text-on-secondary border border-secondary rounded-sm font-mono uppercase tracking-wider hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">FILE REPORT</span>
+            </button>
+          </div>
+
+          <div id="m3-feedback" class="hidden" role="alert"></div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Bottom Rail -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest px-gutter-lg py-gutter-sm">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm font-mono text-label-sm text-outline">
+        <span>CRT-03 // MAINTENANCE GATE AUDIT</span>
+        <span>BACKEND VALIDATION: SERVER-AUTHORITATIVE</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.getElementById('tab-source').classList.toggle('hidden', target !== 'source');
+        document.getElementById('tab-http').classList.toggle('hidden', target !== 'http');
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'tab-btn px-gutter-sm py-gutter-xs bg-primary-container text-on-primary-container border border-primary rounded-sm font-mono text-label-md uppercase'
+            : 'tab-btn px-gutter-sm py-gutter-xs bg-surface-container-low text-on-surface-variant border border-outline-variant rounded-sm font-mono text-label-md uppercase';
+        });
+      });
+    });
+
+    document.getElementById('sim-login-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const out = document.getElementById('sim-login-out');
+      out.className = 'font-mono text-mono-sm text-tertiary';
+      out.textContent = 'HTTP 401 UNAUTHORIZED // QUERY EXECUTED IN SANDBOX';
+    });
+
+    document.getElementById('mission-03-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fb = document.getElementById('m3-feedback');
+      const val = document.getElementById('vuln-select').value;
+      fb.classList.remove('hidden');
+      if (!val) {
+        fb.className = 'p-gutter-sm bg-error-container text-on-error-container border border-error rounded-sm font-mono text-mono-sm';
+        fb.textContent = 'SELECTION REQUIRED — Choose a vulnerability classification before filing.';
+      } else {
+        fb.className = 'p-gutter-sm bg-surface-container-high text-secondary border border-secondary rounded-sm font-mono text-mono-sm';
+        fb.textContent = 'REPORT FILED — Awaiting server-side security audit verification...';
+      }
+    });
+  </script>
+
+
+</body></html>
