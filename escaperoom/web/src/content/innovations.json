@@ -1,0 +1,3464 @@
+{
+  "schemaVersion": 1,
+  "placeholder": true,
+  "horizonYear": 2036,
+  "gauges": [
+    {
+      "id": "health",
+      "fr": "Santé",
+      "en": "Health"
+    },
+    {
+      "id": "planet",
+      "fr": "Planète",
+      "en": "Planet"
+    },
+    {
+      "id": "freedom",
+      "fr": "Libertés",
+      "en": "Freedom"
+    },
+    {
+      "id": "sharing",
+      "fr": "Partage",
+      "en": "Fairness"
+    }
+  ],
+  "safeguards": [
+    {
+      "id": "care",
+      "gauge": "health",
+      "fr": "Protéger les personnes",
+      "en": "Protect people"
+    },
+    {
+      "id": "limits",
+      "gauge": "planet",
+      "fr": "Fixer des limites pour la planète",
+      "en": "Set limits for the planet"
+    },
+    {
+      "id": "rules",
+      "gauge": "freedom",
+      "fr": "Voter des règles et contrôler",
+      "en": "Pass rules and check them"
+    },
+    {
+      "id": "access",
+      "gauge": "sharing",
+      "fr": "Ouvrir à tout le monde",
+      "en": "Open it to everyone"
+    }
+  ],
+  "shortVisit": [
+    "social-network",
+    "crispr",
+    "moon",
+    "care-robot",
+    "sun-shield",
+    "resource-ai"
+  ],
+  "innovations": [
+    {
+      "id": "social-network",
+      "year": 2006,
+      "colour": "sky",
+      "artwork": "network",
+      "fr": {
+        "title": "Le réseau social pour tous",
+        "happened": "En 2006, Facebook s'ouvre à toute personne d'au moins 13 ans qui a une adresse e-mail.",
+        "easy": "En 2006, presque tout le monde peut s'inscrire sur Facebook.",
+        "dilemma": "Relier les gens, ou capter leur attention ?",
+        "helpful": {
+          "moments": [
+            "Des familles éloignées se parlent chaque jour.",
+            "Un quartier trouve en une heure des bras pour aider après une inondation."
+          ],
+          "prediction": "En 2036, des réseaux gérés par leurs membres mettent en avant l'entraide plutôt que la colère."
+        },
+        "harmful": {
+          "moments": [
+            "Une adolescente ne dort plus à cause de messages qui la visent.",
+            "Un habitant ne voit plus que des nouvelles qui confirment sa peur."
+          ],
+          "prediction": "En 2036, beaucoup de gens ne savent plus quelle information croire.",
+          "repair": "On peut choisir son fil, signaler vite et protéger les plus jeunes."
+        }
+      },
+      "en": {
+        "title": "A social network for everyone",
+        "happened": "In 2006, Facebook opened to anyone aged 13 or over with an email address.",
+        "easy": "In 2006, almost anyone could join Facebook.",
+        "dilemma": "Connect people, or capture their attention?",
+        "helpful": {
+          "moments": [
+            "Families far apart talk every day.",
+            "A neighbourhood finds helpers within an hour after a flood."
+          ],
+          "prediction": "By 2036, member-run networks put mutual help ahead of anger."
+        },
+        "harmful": {
+          "moments": [
+            "A teenager stops sleeping because of messages aimed at her.",
+            "A man only sees news that feeds his fear."
+          ],
+          "prediction": "By 2036, many people no longer know which information to believe.",
+          "repair": "People can choose their feed, report quickly and protect the young."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "sharing": 2,
+          "health": 1,
+          "freedom": 1
+        },
+        "harmful": {
+          "health": -2,
+          "freedom": -3
+        }
+      },
+      "sources": [
+        {
+          "label": "Wikipedia, Facebook",
+          "url": "https://en.wikipedia.org/wiki/Facebook",
+          "status": "checked"
+        }
+      ],
+      "image": {
+        "src": "/img/innovations/social-network.jpg",
+        "fit": "contain",
+        "fr": "Le panneau « J'aime » devant le siège de Facebook",
+        "en": "The Like sign outside Facebook's headquarters",
+        "credit": "Kevin Krejci from Near the Pacific Ocean, DSA, CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Facebook_Like_sign.jpg"
+      },
+      "steps": {
+        "fr": [
+          "👤 Un profil",
+          "🤝 Des amis",
+          "📣 Tout se partage"
+        ],
+        "en": [
+          "👤 A profile",
+          "🤝 Friends",
+          "📣 All is shared"
+        ]
+      }
+    },
+    {
+      "id": "smartphone",
+      "year": 2007,
+      "colour": "coral",
+      "artwork": "phone",
+      "fr": {
+        "title": "Le téléphone intelligent tactile",
+        "happened": "Le 9 janvier 2007, Steve Jobs annonce le premier iPhone.",
+        "easy": "En 2007, Apple présente l'iPhone.",
+        "dilemma": "Tout dans la poche : un outil ou une laisse ?",
+        "helpful": {
+          "moments": [
+            "Une agricultrice consulte la météo et vend sa récolte au juste prix.",
+            "Une personne aveugle se fait lire les panneaux par son téléphone."
+          ],
+          "prediction": "En 2036, un téléphone réparable pendant dix ans donne accès à l'école et aux soins."
+        },
+        "harmful": {
+          "moments": [
+            "Un père ne lève plus les yeux pendant le repas.",
+            "Des ouvriers extraient des métaux dans des conditions dangereuses."
+          ],
+          "prediction": "En 2036, des montagnes de téléphones jetés empoisonnent des quartiers pauvres.",
+          "repair": "On répare, on recycle et on garde des moments sans écran."
+        }
+      },
+      "en": {
+        "title": "The touchscreen smartphone",
+        "happened": "On 9 January 2007, Steve Jobs announced the first iPhone.",
+        "easy": "In 2007, Apple showed the iPhone.",
+        "dilemma": "Everything in your pocket: a tool or a leash?",
+        "helpful": {
+          "moments": [
+            "A farmer checks the weather and sells her crop at a fair price.",
+            "A blind person has street signs read aloud by their phone."
+          ],
+          "prediction": "By 2036, a phone repairable for ten years opens school and healthcare to many."
+        },
+        "harmful": {
+          "moments": [
+            "A father no longer looks up at dinner.",
+            "Workers mine metals in dangerous conditions."
+          ],
+          "prediction": "By 2036, heaps of discarded phones poison poor neighbourhoods.",
+          "repair": "People repair, recycle and keep screen-free moments."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "sharing": 2,
+          "health": 1,
+          "planet": -1
+        },
+        "harmful": {
+          "planet": -3,
+          "health": -2
+        }
+      },
+      "sources": [
+        {
+          "label": "Wikipedia, iPhone",
+          "url": "https://en.wikipedia.org/wiki/IPhone",
+          "status": "checked"
+        }
+      ],
+      "image": {
+        "src": "/img/innovations/smartphone.jpg",
+        "fit": "contain",
+        "fr": "Un iPhone de première génération",
+        "en": "A first-generation iPhone",
+        "credit": "John Ballinger, CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Entsperrtes_iPhone.jpg"
+      },
+      "steps": {
+        "fr": [
+          "👆 On touche",
+          "📲 Des applis",
+          "🌍 Tout en poche"
+        ],
+        "en": [
+          "👆 You touch",
+          "📲 Apps",
+          "🌍 All in a pocket"
+        ]
+      }
+    },
+    {
+      "id": "bitcoin",
+      "year": 2008,
+      "colour": "sun",
+      "artwork": "coin",
+      "fr": {
+        "title": "Bitcoin, une monnaie sans banque",
+        "happened": "Le 31 octobre 2008, un texte signé Satoshi Nakamoto décrit Bitcoin. Le réseau démarre le 3 janvier 2009.",
+        "easy": "En 2008, quelqu'un propose une monnaie sans banque.",
+        "dilemma": "Une monnaie libre, ou une machine à spéculer ?",
+        "helpful": {
+          "moments": [
+            "Une travailleuse envoie de l'argent à sa famille avec peu de frais.",
+            "Une association reçoit des dons quand ses comptes sont bloqués."
+          ],
+          "prediction": "En 2036, des paiements ouverts et sobres en énergie servent ceux qui n'ont pas de banque."
+        },
+        "harmful": {
+          "moments": [
+            "Un retraité perd ses économies en une nuit de chute des cours.",
+            "Une région manque d'électricité pendant que des machines calculent."
+          ],
+          "prediction": "En 2036, quelques grands détenteurs pèsent sur l'économie de pays fragiles.",
+          "repair": "Des règles claires protègent les épargnants et limitent la dépense d'énergie."
+        }
+      },
+      "en": {
+        "title": "Bitcoin, money without a bank",
+        "happened": "On 31 October 2008, a paper signed Satoshi Nakamoto described Bitcoin. The network started on 3 January 2009.",
+        "easy": "In 2008, someone proposed money without a bank.",
+        "dilemma": "Free money, or a speculation machine?",
+        "helpful": {
+          "moments": [
+            "A worker sends money home with low fees.",
+            "A charity still receives gifts when its accounts are frozen."
+          ],
+          "prediction": "By 2036, open, low-energy payments serve people without a bank."
+        },
+        "harmful": {
+          "moments": [
+            "A retired man loses his savings in one night of falling prices.",
+            "A region runs short of power while machines compute."
+          ],
+          "prediction": "By 2036, a few large holders weigh on fragile countries' economies.",
+          "repair": "Clear rules protect savers and limit energy use."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "sharing": 2,
+          "freedom": 2,
+          "planet": -1
+        },
+        "harmful": {
+          "planet": -3,
+          "sharing": -2
+        }
+      },
+      "sources": [
+        {
+          "label": "Wikipedia, History of bitcoin",
+          "url": "https://en.wikipedia.org/wiki/History_of_bitcoin",
+          "status": "checked"
+        }
+      ],
+      "image": {
+        "src": "/img/innovations/bitcoin.jpg",
+        "fit": "cover",
+        "fr": "Une pièce symbolique Bitcoin tenue devant un ordinateur",
+        "en": "A token Bitcoin coin held in front of a laptop",
+        "credit": "Shixart1985, CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Woman_holding_a_Bitcoin_physical_coin_with_blurry_background.jpg"
+      },
+      "steps": {
+        "fr": [
+          "💻 Des ordinateurs",
+          "📒 Un registre commun",
+          "🪙 Payer sans banque"
+        ],
+        "en": [
+          "💻 Computers",
+          "📒 A shared ledger",
+          "🪙 Pay without a bank"
+        ]
+      }
+    },
+    {
+      "id": "digital-id",
+      "year": 2009,
+      "colour": "grape",
+      "artwork": "id",
+      "fr": {
+        "title": "L'identité numérique à grande échelle",
+        "happened": "En 2009, l'Inde crée l'autorité chargée d'Aadhaar, un numéro d'identité lié à la biométrie. Le premier numéro est délivré en septembre 2010.",
+        "easy": "En 2009, l'Inde prépare un numéro d'identité pour ses habitants.",
+        "dilemma": "Prouver qui l'on est, ou être suivi partout ?",
+        "helpful": {
+          "moments": [
+            "Un homme sans papiers ouvre enfin un compte.",
+            "Une aide arrive directement à la bonne personne."
+          ],
+          "prediction": "En 2036, chacun prouve son identité sans donner plus que nécessaire."
+        },
+        "harmful": {
+          "moments": [
+            "Une femme âgée est privée de sa ration car ses empreintes ne sont pas reconnues.",
+            "Un citoyen découvre que ses démarches sont toutes reliées entre elles."
+          ],
+          "prediction": "En 2036, un seul numéro permet de surveiller la vie entière d'une personne.",
+          "repair": "Il faut une autre solution quand la machine échoue, et des limites à qui peut lire les données."
+        }
+      },
+      "en": {
+        "title": "Digital identity at huge scale",
+        "happened": "In 2009, India set up the authority in charge of Aadhaar, an identity number linked to biometrics. The first number was issued in September 2010.",
+        "easy": "In 2009, India prepared an identity number for its residents.",
+        "dilemma": "Prove who you are, or be followed everywhere?",
+        "helpful": {
+          "moments": [
+            "A man with no papers can finally open an account.",
+            "Aid goes straight to the right person."
+          ],
+          "prediction": "By 2036, people prove who they are without giving more than needed."
+        },
+        "harmful": {
+          "moments": [
+            "An elderly woman is refused her food ration because her fingerprints are not recognised.",
+            "A citizen finds that all his paperwork is linked together."
+          ],
+          "prediction": "By 2036, one number lets someone watch a person's whole life.",
+          "repair": "There must be another way when the machine fails, and limits on who can read the data."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "sharing": 3,
+          "health": 1
+        },
+        "harmful": {
+          "freedom": -3,
+          "sharing": -2
+        }
+      },
+      "sources": [
+        {
+          "label": "Wikipedia, Aadhaar (first number, September 2010)",
+          "url": "https://en.wikipedia.org/wiki/Aadhaar",
+          "status": "checked"
+        },
+        {
+          "label": "UIDAI, about (authority set up in 2009)",
+          "url": "https://uidai.gov.in/en/about-uidai/unique-identification-authority-of-india",
+          "status": "a-verifier"
+        }
+      ],
+      "image": {
+        "src": "/img/innovations/digital-id.jpg",
+        "fit": "contain",
+        "fr": "La porte d'un centre d'inscription Aadhaar, en Inde",
+        "en": "The door of an Aadhaar enrolment centre in India",
+        "credit": "Suyash.dwivedi, CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Aadhaar_Seva_Kendra,_Bhopal.jpg"
+      },
+      "steps": {
+        "fr": [
+          "👁️ Empreintes et iris",
+          "🔢 Un numéro",
+          "🔓 Accès aux services"
+        ],
+        "en": [
+          "👁️ Prints and iris",
+          "🔢 One number",
+          "🔓 Access to services"
+        ]
+      }
+    },
+    {
+      "id": "synthetic-genome",
+      "year": 2010,
+      "colour": "mint",
+      "artwork": "cell",
+      "fr": {
+        "title": "Un génome fabriqué en laboratoire",
+        "happened": "En 2010, l'équipe de Craig Venter publie le premier génome bactérien synthétique. Placé dans une cellule, il permet à celle-ci de vivre et de se multiplier.",
+        "easy": "En 2010, des chercheurs fabriquent l'ADN complet d'une bactérie.",
+        "dilemma": "Concevoir le vivant : un remède ou un risque ?",
+        "helpful": {
+          "moments": [
+            "Des microbes conçus pour cela fabriquent un médicament à bas prix.",
+            "Une usine remplace un produit du pétrole par une culture vivante."
+          ],
+          "prediction": "En 2036, une partie des médicaments et des matériaux est produite par des microbes surveillés."
+        },
+        "harmful": {
+          "moments": [
+            "Une ferme voit un organisme échappé perturber ses sols.",
+            "Des habitants vivent dans la crainte d'une contamination mal expliquée."
+          ],
+          "prediction": "En 2036, un accident de laboratoire fait perdre confiance dans toute la biologie.",
+          "repair": "Des contrôles indépendants et des plans d'urgence publics encadrent les laboratoires."
+        }
+      },
+      "en": {
+        "title": "A genome built in the lab",
+        "happened": "In 2010, Craig Venter's team published the first synthetic bacterial genome. Placed in a cell, it let the cell live and multiply.",
+        "easy": "In 2010, researchers built a bacterium's complete DNA.",
+        "dilemma": "Designing life: a cure or a danger?",
+        "helpful": {
+          "moments": [
+            "Purpose-built microbes make a cheap medicine.",
+            "A factory replaces an oil product with a living culture."
+          ],
+          "prediction": "By 2036, some medicines and materials come from closely watched microbes."
+        },
+        "harmful": {
+          "moments": [
+            "A farm sees an escaped organism upset its soil.",
+            "Residents live in fear of a poorly explained contamination."
+          ],
+          "prediction": "By 2036, one lab accident destroys trust in all of biology.",
+          "repair": "Independent checks and public emergency plans frame the labs."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "health": 2,
+          "planet": 2
+        },
+        "harmful": {
+          "health": -2,
+          "planet": -3
+        }
+      },
+      "sources": [
+        {
+          "label": "Wikipedia, Synthetic biology",
+          "url": "https://en.wikipedia.org/wiki/Synthetic_biology",
+          "status": "checked"
+        }
+      ],
+      "image": {
+        "src": "/img/innovations/synthetic-genome.jpg",
+        "fit": "cover",
+        "fr": "Une chercheuse prépare des échantillons en biologie",
+        "en": "A researcher preparing biology samples",
+        "credit": "Oak Ridge National Laboratory, CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:DNA_biochemistry_(5912370383).jpg"
+      },
+      "steps": {
+        "fr": [
+          "⌨️ ADN écrit",
+          "🧬 ADN fabriqué",
+          "🦠 Une cellule vit"
+        ],
+        "en": [
+          "⌨️ DNA written",
+          "🧬 DNA built",
+          "🦠 A cell lives"
+        ]
+      }
+    },
+    {
+      "id": "voice-assistant",
+      "year": 2011,
+      "colour": "pink",
+      "artwork": "voice",
+      "fr": {
+        "title": "L'assistant vocal dans la poche",
+        "happened": "Le 4 octobre 2011, Apple annonce l'iPhone 4s avec Siri, un assistant à qui l'on parle.",
+        "easy": "En 2011, on peut parler à son téléphone.",
+        "dilemma": "Une voix qui aide, ou une oreille qui écoute ?",
+        "helpful": {
+          "moments": [
+            "Un homme qui ne peut pas taper envoie un message à sa fille.",
+            "Une grand-mère demande l'heure de son médicament à voix haute."
+          ],
+          "prediction": "En 2036, parler suffit pour faire ses démarches, dans de très nombreuses langues."
+        },
+        "harmful": {
+          "moments": [
+            "Une conversation privée est enregistrée sans que la famille le sache.",
+            "Un habitant avec un accent n'est jamais compris et reste à l'écart."
+          ],
+          "prediction": "En 2036, des micros écoutent dans presque chaque pièce.",
+          "repair": "L'écoute se voit, se coupe, et les enregistrements s'effacent."
+        }
+      },
+      "en": {
+        "title": "A voice assistant in your pocket",
+        "happened": "On 4 October 2011, Apple announced the iPhone 4s with Siri, an assistant you can talk to.",
+        "easy": "In 2011, you could talk to your phone.",
+        "dilemma": "A voice that helps, or an ear that listens?",
+        "helpful": {
+          "moments": [
+            "A man who cannot type sends his daughter a message.",
+            "A grandmother asks aloud when to take her medicine."
+          ],
+          "prediction": "By 2036, speaking is enough to handle paperwork, in a great many languages."
+        },
+        "harmful": {
+          "moments": [
+            "A private talk is recorded without the family knowing.",
+            "Someone with an accent is never understood and is left out."
+          ],
+          "prediction": "By 2036, microphones listen in nearly every room.",
+          "repair": "Listening is visible, can be switched off, and recordings get erased."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "sharing": 2,
+          "health": 1
+        },
+        "harmful": {
+          "freedom": -3,
+          "sharing": -1
+        }
+      },
+      "sources": [
+        {
+          "label": "Wikipedia, iPhone 4s",
+          "url": "https://en.wikipedia.org/wiki/IPhone_4s",
+          "status": "checked"
+        }
+      ],
+      "image": {
+        "src": "/img/innovations/voice-assistant.jpg",
+        "fit": "cover",
+        "fr": "Un téléphone avec l'assistant vocal Siri ouvert",
+        "en": "A phone with the Siri voice assistant open",
+        "credit": "Kārlis Dambrāns, CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:With_UK_English_Siri_understands_me_much_better.jpg"
+      },
+      "steps": {
+        "fr": [
+          "🗣️ Tu parles",
+          "🧠 Il comprend",
+          "✅ Il agit"
+        ],
+        "en": [
+          "🗣️ You speak",
+          "🧠 It understands",
+          "✅ It acts"
+        ]
+      }
+    },
+    {
+      "id": "crispr",
+      "year": 2012,
+      "colour": "lime",
+      "artwork": "dna",
+      "fr": {
+        "title": "CRISPR, les ciseaux à ADN",
+        "happened": "En 2012, Emmanuelle Charpentier et Jennifer Doudna montrent qu'un outil de défense des bactéries peut être reprogrammé pour couper l'ADN à l'endroit choisi. Prix Nobel de chimie 2020.",
+        "easy": "En 2012, on apprend à couper l'ADN à un endroit précis.",
+        "dilemma": "Corriger une maladie, ou fabriquer des inégalités ?",
+        "helpful": {
+          "moments": [
+            "Un enfant grandit sans la maladie qui touchait sa famille.",
+            "Un riz résiste à la sécheresse et nourrit un village."
+          ],
+          "prediction": "En 2036, plusieurs maladies héréditaires se soignent, à un prix que les systèmes de santé peuvent payer."
+        },
+        "harmful": {
+          "moments": [
+            "Des parents se sentent obligés de payer pour des enfants « améliorés ».",
+            "Une personne est refusée à cause de ses gènes."
+          ],
+          "prediction": "En 2036, la société se divise entre génomes choisis et génomes subis.",
+          "repair": "La loi interdit la discrimination génétique et encadre ce qui se transmet."
+        }
+      },
+      "en": {
+        "title": "CRISPR, scissors for DNA",
+        "happened": "In 2012, Emmanuelle Charpentier and Jennifer Doudna showed that a bacterial defence tool can be reprogrammed to cut DNA at a chosen spot. Nobel Prize in Chemistry 2020.",
+        "easy": "In 2012, we learned to cut DNA at a precise spot.",
+        "dilemma": "Fix a disease, or build new inequalities?",
+        "helpful": {
+          "moments": [
+            "A child grows up free of the disease that ran in the family.",
+            "A rice resists drought and feeds a village."
+          ],
+          "prediction": "By 2036, several inherited diseases are treated at a price health systems can pay."
+        },
+        "harmful": {
+          "moments": [
+            "Parents feel pushed to pay for 'improved' children.",
+            "A person is turned down because of their genes."
+          ],
+          "prediction": "By 2036, society splits between chosen genomes and inherited ones.",
+          "repair": "Law bans genetic discrimination and frames what can be passed on."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "health": 3,
+          "planet": 1
+        },
+        "harmful": {
+          "sharing": -3,
+          "freedom": -2
+        }
+      },
+      "sources": [
+        {
+          "label": "Nobel Prize in Chemistry 2020, popular information (read 2026-12-01)",
+          "url": "https://www.nobelprize.org/prizes/chemistry/2020/popular-information/",
+          "status": "checked"
+        }
+      ],
+      "image": {
+        "src": "/img/innovations/crispr.jpg",
+        "fit": "cover",
+        "fr": "En laboratoire, on prépare des échantillons d'ADN",
+        "en": "In the lab, DNA samples being prepared",
+        "credit": "Marta D, CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Behind_the_lab_work.jpg"
+      },
+      "steps": {
+        "fr": [
+          "🔎 Trouver le gène",
+          "✂️ Couper l'ADN",
+          "🩹 Corriger"
+        ],
+        "en": [
+          "🔎 Find the gene",
+          "✂️ Cut the DNA",
+          "🩹 Fix it"
+        ]
+      }
+    },
+    {
+      "id": "cultured-meat",
+      "year": 2013,
+      "colour": "tangerine",
+      "artwork": "burger",
+      "fr": {
+        "title": "La viande cultivée",
+        "happened": "Le 5 août 2013 à Londres, on goûte un steak de bœuf cultivé en laboratoire par l'équipe de Mark Post.",
+        "easy": "En 2013, on goûte de la viande faite sans abattre d'animal.",
+        "dilemma": "Nourrir autrement, ou confier l'assiette à quelques usines ?",
+        "helpful": {
+          "moments": [
+            "Des prairies redeviennent des forêts.",
+            "Moins d'animaux vivent entassés."
+          ],
+          "prediction": "En 2036, une partie de la viande est cultivée dans des ateliers locaux."
+        },
+        "harmful": {
+          "moments": [
+            "Une éleveuse perd son métier sans aucune aide.",
+            "Une ville dépend d'une seule entreprise pour se nourrir."
+          ],
+          "prediction": "En 2036, quelques groupes possèdent les recettes de l'alimentation.",
+          "repair": "On accompagne les éleveurs et on garde des recettes ouvertes."
+        }
+      },
+      "en": {
+        "title": "Cultured meat",
+        "happened": "On 5 August 2013 in London, people tasted a beef patty grown in the lab by Mark Post's team.",
+        "easy": "In 2013, people tasted meat made without slaughtering an animal.",
+        "dilemma": "Feed differently, or hand the plate to a few factories?",
+        "helpful": {
+          "moments": [
+            "Pastures become forests again.",
+            "Fewer animals live crammed together."
+          ],
+          "prediction": "By 2036, some meat is grown in local workshops."
+        },
+        "harmful": {
+          "moments": [
+            "A livestock farmer loses her job with no support.",
+            "A town depends on one company to eat."
+          ],
+          "prediction": "By 2036, a few groups own the recipes for food.",
+          "repair": "Farmers get support and recipes stay open."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "planet": 3,
+          "health": 1
+        },
+        "harmful": {
+          "sharing": -3,
+          "health": -1
+        }
+      },
+      "sources": [
+        {
+          "label": "Wikipedia, Cultured meat",
+          "url": "https://en.wikipedia.org/wiki/Cultured_meat",
+          "status": "checked"
+        }
+      ],
+      "image": {
+        "src": "/img/innovations/cultured-meat.jpg",
+        "fit": "cover",
+        "fr": "Le chercheur Mark Post présente un burger de viande cultivée",
+        "en": "Researcher Mark Post holding a cultured meat burger",
+        "credit": "Mosa Meat, CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Mark_Post_with_Maastricht_Burger.jpg"
+      },
+      "steps": {
+        "fr": [
+          "🐄 Quelques cellules",
+          "🧫 Elles poussent",
+          "🍔 De la viande"
+        ],
+        "en": [
+          "🐄 A few cells",
+          "🧫 They grow",
+          "🍔 Meat"
+        ]
+      }
+    },
+    {
+      "id": "generative-images",
+      "year": 2014,
+      "colour": "grape",
+      "artwork": "faces",
+      "fr": {
+        "title": "Des images inventées par des machines",
+        "happened": "En 2014, Ian Goodfellow et ses collègues publient les réseaux antagonistes génératifs (GAN), où deux réseaux s'affrontent pour produire des images crédibles.",
+        "easy": "En 2014, des ordinateurs apprennent à créer de fausses images réalistes.",
+        "dilemma": "Créer, ou tromper ?",
+        "helpful": {
+          "moments": [
+            "Une photo de famille abîmée retrouve des couleurs.",
+            "Des médecins s'entraînent sur des images qui ne montrent aucun vrai patient."
+          ],
+          "prediction": "En 2036, chaque image porte une trace vérifiable de son origine."
+        },
+        "harmful": {
+          "moments": [
+            "Une lycéenne découvre une fausse vidéo d'elle.",
+            "Un électeur croit un discours qui n'a jamais été prononcé."
+          ],
+          "prediction": "En 2036, une vraie preuve en vidéo ne convainc plus personne.",
+          "repair": "La loi protège les victimes et les images indiquent d'où elles viennent."
+        }
+      },
+      "en": {
+        "title": "Images invented by machines",
+        "happened": "In 2014, Ian Goodfellow and colleagues published generative adversarial networks (GANs), where two networks compete to produce believable images.",
+        "easy": "In 2014, computers learned to make realistic fake images.",
+        "dilemma": "Create, or deceive?",
+        "helpful": {
+          "moments": [
+            "A damaged family photo gets its colours back.",
+            "Doctors train on images that show no real patient."
+          ],
+          "prediction": "By 2036, every image carries a checkable trace of its origin."
+        },
+        "harmful": {
+          "moments": [
+            "A high school student finds a fake video of herself.",
+            "A voter believes a speech that was never given."
+          ],
+          "prediction": "By 2036, real video evidence convinces nobody.",
+          "repair": "Law protects victims and images say where they come from."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "health": 1,
+          "sharing": 1,
+          "freedom": 1
+        },
+        "harmful": {
+          "freedom": -3,
+          "health": -2
+        }
+      },
+      "sources": [
+        {
+          "label": "Wikipedia, Ian Goodfellow (cites the 2014 paper)",
+          "url": "https://en.wikipedia.org/wiki/Ian_Goodfellow",
+          "status": "checked"
+        }
+      ],
+      "image": {
+        "src": "/img/innovations/generative-images.jpg",
+        "fit": "cover",
+        "fr": "Ce visage n'existe pas : il a été inventé par une machine",
+        "en": "This face does not exist: a machine invented it",
+        "credit": "StyleGAN2, Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:This_Person_Does_Not_Exist_example.jpg"
+      },
+      "steps": {
+        "fr": [
+          "🖼️ Des millions de photos",
+          "🧠 La machine apprend",
+          "🙂 Un visage inventé"
+        ],
+        "en": [
+          "🖼️ Millions of photos",
+          "🧠 The machine learns",
+          "🙂 An invented face"
+        ]
+      }
+    },
+    {
+      "id": "reusable-rocket",
+      "year": 2015,
+      "colour": "coral",
+      "artwork": "rocket",
+      "fr": {
+        "title": "La fusée qui revient se poser",
+        "happened": "Le 21 décembre 2015, le premier étage d'une fusée Falcon 9 de SpaceX revient se poser debout après avoir aidé à mettre des satellites en orbite.",
+        "easy": "En 2015, une partie de fusée revient se poser sans se détruire.",
+        "dilemma": "Ouvrir l'espace, ou l'encombrer ?",
+        "helpful": {
+          "moments": [
+            "Un satellite moins cher surveille les incendies.",
+            "Un village isolé reçoit enfin Internet."
+          ],
+          "prediction": "En 2036, des satellites partagés alertent chaque région avant les catastrophes."
+        },
+        "harmful": {
+          "moments": [
+            "Des astronomes ne voient plus un ciel noir.",
+            "Des débris coupent un service dont des secours dépendent."
+          ],
+          "prediction": "En 2036, certaines orbites sont si encombrées qu'on hésite à y aller.",
+          "repair": "Chaque satellite doit avoir un plan de retour et le ciel a des règles communes."
+        }
+      },
+      "en": {
+        "title": "The rocket that lands again",
+        "happened": "On 21 December 2015, the first stage of a SpaceX Falcon 9 landed upright after helping put satellites into orbit.",
+        "easy": "In 2015, part of a rocket came back and landed without breaking.",
+        "dilemma": "Open up space, or clutter it?",
+        "helpful": {
+          "moments": [
+            "A cheaper satellite watches for wildfires.",
+            "An isolated village finally gets the internet."
+          ],
+          "prediction": "By 2036, shared satellites warn every region before disasters."
+        },
+        "harmful": {
+          "moments": [
+            "Astronomers no longer see a dark sky.",
+            "Debris cuts a service that rescuers depend on."
+          ],
+          "prediction": "By 2036, some orbits are so crowded that people hesitate to use them.",
+          "repair": "Every satellite needs a return plan and the sky gets shared rules."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "sharing": 2,
+          "planet": 1
+        },
+        "harmful": {
+          "planet": -3,
+          "sharing": -1
+        }
+      },
+      "sources": [
+        {
+          "label": "The Planetary Society, 21 December 2015",
+          "url": "https://www.planetary.org/articles/20151221-spacex-rtf-sticks-landing",
+          "status": "checked"
+        }
+      ],
+      "image": {
+        "src": "/img/innovations/reusable-rocket.jpg",
+        "fit": "cover",
+        "fr": "Un premier étage de Falcon 9 revient se poser",
+        "en": "A Falcon 9 first stage coming back to land",
+        "credit": "SpaceX, CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:CRS-6_first_stage_booster_landing_attempt.jpg"
+      },
+      "steps": {
+        "fr": [
+          "🚀 Décollage",
+          "↩️ Retour",
+          "♻️ On réutilise"
+        ],
+        "en": [
+          "🚀 Lift-off",
+          "↩️ Return",
+          "♻️ Use again"
+        ]
+      }
+    },
+    {
+      "id": "go",
+      "year": 2016,
+      "colour": "sky",
+      "artwork": "board",
+      "fr": {
+        "title": "Une IA bat un champion de go",
+        "happened": "En mars 2016 à Séoul, le programme AlphaGo bat Lee Sedol par 4 parties à 1.",
+        "easy": "En 2016, une machine gagne contre un grand joueur de go.",
+        "dilemma": "Une machine qui nous apprend, ou qui décide à notre place ?",
+        "helpful": {
+          "moments": [
+            "Des joueurs découvrent des coups auxquels personne n'avait pensé.",
+            "La même famille de méthodes aide à mieux gérer l'énergie d'un bâtiment."
+          ],
+          "prediction": "En 2036, des IA proposent des idées et des humains choisissent."
+        },
+        "harmful": {
+          "moments": [
+            "Une employée est évaluée par un système que personne ne sait expliquer.",
+            "Un étudiant abandonne, persuadé que la machine fera toujours mieux."
+          ],
+          "prediction": "En 2036, des décisions sur nos vies sont prises sans recours possible.",
+          "repair": "Toute décision importante peut être expliquée et contestée devant un humain."
+        }
+      },
+      "en": {
+        "title": "An AI beats a Go champion",
+        "happened": "In March 2016 in Seoul, the AlphaGo program beat Lee Sedol 4 games to 1.",
+        "easy": "In 2016, a machine won against a great Go player.",
+        "dilemma": "A machine that teaches us, or one that decides for us?",
+        "helpful": {
+          "moments": [
+            "Players discover moves nobody had thought of.",
+            "The same family of methods helps manage a building's energy."
+          ],
+          "prediction": "By 2036, AI suggests ideas and humans choose."
+        },
+        "harmful": {
+          "moments": [
+            "An employee is rated by a system nobody can explain.",
+            "A student gives up, sure the machine will always do better."
+          ],
+          "prediction": "By 2036, decisions about our lives are made with no appeal.",
+          "repair": "Any important decision can be explained and challenged before a human."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "planet": 1,
+          "sharing": 1,
+          "health": 1
+        },
+        "harmful": {
+          "freedom": -3,
+          "sharing": -2
+        }
+      },
+      "sources": [
+        {
+          "label": "Wikipedia, AlphaGo versus Lee Sedol",
+          "url": "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol",
+          "status": "checked"
+        }
+      ],
+      "image": {
+        "src": "/img/innovations/go.jpg",
+        "fit": "cover",
+        "fr": "Un plateau de go avec des pierres noires et blanches",
+        "en": "A Go board with black and white stones",
+        "credit": "Dietmar Rabich, CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Go_(13%C3%9713)_--_2021_--_6741.jpg"
+      },
+      "steps": {
+        "fr": [
+          "♟️ Des parties",
+          "🔁 Elle s'entraîne",
+          "🏆 Elle bat un champion"
+        ],
+        "en": [
+          "♟️ Many games",
+          "🔁 It trains",
+          "🏆 It beats a champion"
+        ]
+      }
+    },
+    {
+      "id": "transformer",
+      "year": 2017,
+      "colour": "sun",
+      "artwork": "words",
+      "fr": {
+        "title": "Le Transformer, moteur des IA qui écrivent",
+        "happened": "En juin 2017, un article intitulé « Attention Is All You Need » présente l'architecture Transformer.",
+        "easy": "En 2017, des chercheurs trouvent une nouvelle façon d'apprendre le langage aux machines.",
+        "dilemma": "Un savoir à portée de voix, ou un flot de faux ?",
+        "helpful": {
+          "moments": [
+            "Une infirmière traduit en direct pour un patient.",
+            "Un élève reçoit une explication adaptée à son niveau, à toute heure."
+          ],
+          "prediction": "En 2036, la langue n'est plus un mur pour se soigner ou apprendre."
+        },
+        "harmful": {
+          "moments": [
+            "Un traducteur voit son travail disparaître en quelques mois.",
+            "Une personne suit un conseil inventé, dit avec assurance."
+          ],
+          "prediction": "En 2036, des textes fabriqués en masse noient les voix réelles.",
+          "repair": "On signale ce qui est écrit par une machine et on soutient les métiers touchés."
+        }
+      },
+      "en": {
+        "title": "The Transformer, engine of writing AIs",
+        "happened": "In June 2017, a paper titled 'Attention Is All You Need' introduced the Transformer architecture.",
+        "easy": "In 2017, researchers found a new way to teach language to machines.",
+        "dilemma": "Knowledge at the sound of your voice, or a flood of fakes?",
+        "helpful": {
+          "moments": [
+            "A nurse translates live for a patient.",
+            "A pupil gets an explanation at their level, at any hour."
+          ],
+          "prediction": "By 2036, language is no longer a wall to healthcare or learning."
+        },
+        "harmful": {
+          "moments": [
+            "A translator sees her work vanish within months.",
+            "Someone follows made-up advice delivered with confidence."
+          ],
+          "prediction": "By 2036, mass-produced text drowns real voices.",
+          "repair": "Machine writing is labelled and affected jobs are supported."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "sharing": 3,
+          "health": 1,
+          "planet": -1
+        },
+        "harmful": {
+          "sharing": -2,
+          "freedom": -2,
+          "planet": -1
+        }
+      },
+      "sources": [
+        {
+          "label": "Wikipedia, Attention Is All You Need",
+          "url": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need",
+          "status": "checked"
+        }
+      ],
+      "image": {
+        "src": "/img/innovations/transformer.jpg",
+        "fit": "cover",
+        "fr": "Une personne écrit sur un ordinateur",
+        "en": "A person writing on a laptop",
+        "credit": "Shixart1985, CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hands_of_a_woman_typing_on_the_Macbook_keyboard_and_write_on_note_book.jpg"
+      },
+      "steps": {
+        "fr": [
+          "📚 Beaucoup de textes",
+          "🔗 Liens entre les mots",
+          "✍️ Elle écrit"
+        ],
+        "en": [
+          "📚 Lots of text",
+          "🔗 Links between words",
+          "✍️ It writes"
+        ]
+      }
+    },
+    {
+      "id": "robotaxi",
+      "year": 2018,
+      "colour": "mint",
+      "artwork": "car",
+      "fr": {
+        "title": "Le taxi qui conduit seul",
+        "happened": "Le 5 décembre 2018, Waymo lance Waymo One, un service commercial de taxis autonomes près de Phoenix, d'abord pour des testeurs et avec un conducteur de sécurité.",
+        "easy": "En 2018, on peut commander une voiture qui se conduit presque seule.",
+        "dilemma": "Des routes plus sûres, ou des métiers effacés ?",
+        "helpful": {
+          "moments": [
+            "Un homme âgé retourne au marché sans demander à personne.",
+            "Un carrefour dangereux n'a plus d'accident depuis un an."
+          ],
+          "prediction": "En 2036, des navettes partagées desservent les villages sans bus."
+        },
+        "harmful": {
+          "moments": [
+            "Une chauffeuse de taxi perd son revenu.",
+            "Après un accident, une famille ne sait pas qui est responsable."
+          ],
+          "prediction": "En 2036, des voitures vides tournent en ville et la rue appartient aux machines.",
+          "repair": "La responsabilité est claire, les conducteurs sont formés à d'autres métiers, le partage est favorisé."
+        }
+      },
+      "en": {
+        "title": "The self-driving taxi",
+        "happened": "On 5 December 2018, Waymo launched Waymo One, a commercial robotaxi service near Phoenix, first for early testers and with a safety driver.",
+        "easy": "In 2018, you could order a car that almost drives itself.",
+        "dilemma": "Safer roads, or erased jobs?",
+        "helpful": {
+          "moments": [
+            "An older man goes to the market again without asking anyone.",
+            "A dangerous crossroads has had no crash for a year."
+          ],
+          "prediction": "By 2036, shared shuttles serve villages with no bus."
+        },
+        "harmful": {
+          "moments": [
+            "A taxi driver loses her income.",
+            "After a crash, a family does not know who is responsible."
+          ],
+          "prediction": "By 2036, empty cars circle the city and the street belongs to machines.",
+          "repair": "Responsibility is clear, drivers train for other work, and sharing is encouraged."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "health": 2,
+          "sharing": 2
+        },
+        "harmful": {
+          "sharing": -3,
+          "planet": -2
+        }
+      },
+      "sources": [
+        {
+          "label": "TechCrunch, 5 December 2018",
+          "url": "https://techcrunch.com/2018/12/05/waymo-launches-self-driving-car-service-waymo-one",
+          "status": "checked"
+        }
+      ],
+      "image": {
+        "src": "/img/innovations/robotaxi.jpg",
+        "fit": "cover",
+        "fr": "Une voiture sans conducteur Waymo dans une rue",
+        "en": "A Waymo driverless car on a street",
+        "credit": "Daniel Ramirez from Honolulu, USA, CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Waymo_self-driving_car._(52194843144).jpg"
+      },
+      "steps": {
+        "fr": [
+          "📡 Capteurs",
+          "🧠 Décision",
+          "🚕 Sans conducteur"
+        ],
+        "en": [
+          "📡 Sensors",
+          "🧠 Decision",
+          "🚕 No driver"
+        ]
+      }
+    },
+    {
+      "id": "quantum",
+      "year": 2019,
+      "colour": "pink",
+      "artwork": "qubit",
+      "fr": {
+        "title": "Le calcul quantique franchit un cap",
+        "happened": "En octobre 2019, Google affirme que son processeur Sycamore a fait en 200 secondes un calcul qui prendrait 10 000 ans à un supercalculateur.",
+        "easy": "En 2019, Google dit avoir fait un calcul impossible pour un ordinateur classique.",
+        "dilemma": "Percer des mystères, ou casser les secrets ?",
+        "helpful": {
+          "moments": [
+            "Une équipe simule une molécule et trouve une piste de traitement.",
+            "Un matériau de batterie est découvert sans mille essais."
+          ],
+          "prediction": "En 2036, le calcul quantique accélère la recherche de médicaments et d'énergies propres."
+        },
+        "harmful": {
+          "moments": [
+            "Des dossiers médicaux anciens deviennent lisibles.",
+            "Un journaliste ne peut plus protéger ses sources."
+          ],
+          "prediction": "En 2036, seuls les mieux équipés gardent leurs secrets.",
+          "repair": "On passe à temps à de nouvelles protections et on partage l'accès aux machines."
+        }
+      },
+      "en": {
+        "title": "Quantum computing passes a milestone",
+        "happened": "In October 2019, Google claimed its Sycamore processor did in 200 seconds a task that would take a supercomputer 10,000 years.",
+        "easy": "In 2019, Google said it ran a calculation out of reach for ordinary computers.",
+        "dilemma": "Unlock mysteries, or break secrets?",
+        "helpful": {
+          "moments": [
+            "A team simulates a molecule and finds a lead for a treatment.",
+            "A battery material is found without a thousand trials."
+          ],
+          "prediction": "By 2036, quantum computing speeds up the search for medicines and clean energy."
+        },
+        "harmful": {
+          "moments": [
+            "Old medical files become readable.",
+            "A journalist can no longer protect her sources."
+          ],
+          "prediction": "By 2036, only the best equipped keep their secrets.",
+          "repair": "New protections are adopted in time and access to machines is shared."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "health": 2,
+          "planet": 2
+        },
+        "harmful": {
+          "freedom": -3,
+          "sharing": -2
+        }
+      },
+      "sources": [
+        {
+          "label": "Wikipedia, Sycamore processor",
+          "url": "https://en.wikipedia.org/wiki/Sycamore_processor",
+          "status": "checked"
+        }
+      ],
+      "image": {
+        "src": "/img/innovations/quantum.jpg",
+        "fit": "contain",
+        "fr": "L'ordinateur quantique IBM Quantum System One",
+        "en": "The IBM Quantum System One quantum computer",
+        "credit": "OJB Quantum, CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:IBM_Quantum_System_One.jpg"
+      },
+      "steps": {
+        "fr": [
+          "❄️ Très grand froid",
+          "⚛️ Des qubits",
+          "⚡ Certains calculs filent"
+        ],
+        "en": [
+          "❄️ Extreme cold",
+          "⚛️ Qubits",
+          "⚡ Some sums fly"
+        ]
+      }
+    },
+    {
+      "id": "mrna",
+      "year": 2020,
+      "colour": "lime",
+      "artwork": "shot",
+      "fr": {
+        "title": "Les vaccins à ARN messager",
+        "happened": "Le 2 décembre 2020, le Royaume-Uni autorise son premier vaccin contre la Covid-19, un vaccin à ARN messager.",
+        "easy": "En 2020, un nouveau type de vaccin contre la Covid est autorisé.",
+        "dilemma": "Protéger vite tout le monde, ou d'abord les plus riches ?",
+        "helpful": {
+          "moments": [
+            "Des grands-parents serrent de nouveau leurs petits-enfants.",
+            "Un laboratoire adapte un vaccin en quelques semaines à une nouvelle maladie."
+          ],
+          "prediction": "En 2036, des vaccins adaptés sont produits sur chaque continent."
+        },
+        "harmful": {
+          "moments": [
+            "Des soignants attendent des mois quand d'autres pays stockent.",
+            "Une rumeur pousse une mère à refuser tout soin."
+          ],
+          "prediction": "En 2036, la défiance fait revenir des maladies qu'on savait éviter.",
+          "repair": "On partage la production et on répond aux questions sans mépris."
+        }
+      },
+      "en": {
+        "title": "mRNA vaccines",
+        "happened": "On 2 December 2020, the United Kingdom approved its first COVID-19 vaccine, an mRNA vaccine.",
+        "easy": "In 2020, a new kind of COVID vaccine was approved.",
+        "dilemma": "Protect everyone fast, or the richest first?",
+        "helpful": {
+          "moments": [
+            "Grandparents hug their grandchildren again.",
+            "A lab adapts a vaccine to a new disease within weeks."
+          ],
+          "prediction": "By 2036, adapted vaccines are made on every continent."
+        },
+        "harmful": {
+          "moments": [
+            "Carers wait for months while other countries stockpile.",
+            "A rumour pushes a mother to refuse all care."
+          ],
+          "prediction": "By 2036, distrust brings back diseases we knew how to avoid.",
+          "repair": "Production is shared and questions get answers without contempt."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "health": 3,
+          "sharing": 1
+        },
+        "harmful": {
+          "health": -2,
+          "sharing": -3
+        }
+      },
+      "sources": [
+        {
+          "label": "MHRA, approval of the first UK COVID-19 vaccine (read 2026-12-01)",
+          "url": "https://www.gov.uk/government/news/uk-medicines-regulator-gives-approval-for-first-uk-covid-19-vaccine",
+          "status": "checked"
+        }
+      ],
+      "image": {
+        "src": "/img/innovations/mrna.jpg",
+        "fit": "cover",
+        "fr": "Des mains préparent une dose de vaccin contre la Covid-19",
+        "en": "Hands preparing a dose of Covid-19 vaccine",
+        "credit": "United States Census, Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:COVID-19_Vaccine_vial_and_syringe_-_US_Census.jpg"
+      },
+      "steps": {
+        "fr": [
+          "✉️ Un message ARN",
+          "🏭 La cellule le lit",
+          "🛡️ Le corps se défend"
+        ],
+        "en": [
+          "✉️ An RNA message",
+          "🏭 The cell reads it",
+          "🛡️ The body defends"
+        ]
+      }
+    },
+    {
+      "id": "alphafold",
+      "year": 2021,
+      "colour": "tangerine",
+      "artwork": "protein",
+      "fr": {
+        "title": "Une IA prédit la forme des protéines",
+        "happened": "En juillet 2021, l'article sur AlphaFold 2 paraît dans la revue Nature, avec le logiciel ouvert et une base de structures de protéines prédites.",
+        "easy": "En 2021, une IA aide à connaître la forme des protéines.",
+        "dilemma": "Un trésor partagé, ou un avantage réservé ?",
+        "helpful": {
+          "moments": [
+            "Une chercheuse d'un petit laboratoire avance sur une maladie oubliée.",
+            "Une enzyme aide à décomposer un plastique."
+          ],
+          "prediction": "En 2036, des traitements contre des maladies rares sont conçus beaucoup plus vite."
+        },
+        "harmful": {
+          "moments": [
+            "Un traitement né de données ouvertes devient impayable.",
+            "Une prédiction fausse, crue sans test, fait perdre des années."
+          ],
+          "prediction": "En 2036, les découvertes s'enferment derrière des brevets.",
+          "repair": "Les résultats financés par tous restent ouverts et sont vérifiés en laboratoire."
+        }
+      },
+      "en": {
+        "title": "An AI predicts protein shapes",
+        "happened": "In July 2021, the AlphaFold 2 paper appeared in Nature, with open software and a database of predicted protein structures.",
+        "easy": "In 2021, an AI helped find the shapes of proteins.",
+        "dilemma": "A shared treasure, or a reserved advantage?",
+        "helpful": {
+          "moments": [
+            "A researcher in a small lab makes progress on a neglected disease.",
+            "An enzyme helps break down a plastic."
+          ],
+          "prediction": "By 2036, treatments for rare diseases are designed far faster."
+        },
+        "harmful": {
+          "moments": [
+            "A treatment born from open data becomes unaffordable.",
+            "A wrong prediction, trusted untested, wastes years."
+          ],
+          "prediction": "By 2036, discoveries are locked behind patents.",
+          "repair": "Publicly funded results stay open and get tested in the lab."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "health": 3,
+          "planet": 1,
+          "sharing": 1
+        },
+        "harmful": {
+          "sharing": -3,
+          "health": -1
+        }
+      },
+      "sources": [
+        {
+          "label": "Wikipedia, AlphaFold",
+          "url": "https://en.wikipedia.org/wiki/AlphaFold",
+          "status": "checked"
+        }
+      ],
+      "image": {
+        "src": "/img/innovations/alphafold.jpg",
+        "fit": "contain",
+        "fr": "Forme d'une protéine prédite par AlphaFold",
+        "en": "A protein shape predicted by AlphaFold",
+        "credit": "Glitt006, CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:AlphaFold_Prediction_of_ZNF821_Protein.png"
+      },
+      "steps": {
+        "fr": [
+          "🔤 Une suite d'acides aminés",
+          "🧠 L'IA calcule",
+          "🧩 La forme 3D"
+        ],
+        "en": [
+          "🔤 A chain of amino acids",
+          "🧠 AI computes",
+          "🧩 The 3D shape"
+        ]
+      }
+    },
+    {
+      "id": "fusion",
+      "year": 2022,
+      "colour": "sun",
+      "artwork": "atom",
+      "fr": {
+        "title": "La fusion nucléaire franchit un seuil",
+        "happened": "Le 5 décembre 2022, au laboratoire américain NIF, un tir laser de 2,05 mégajoules produit 3,15 mégajoules par fusion. L'installation entière consomme bien plus.",
+        "easy": "En 2022, une expérience de fusion rend plus d'énergie que le laser n'en envoie.",
+        "dilemma": "Une énergie pour tous, ou une puissance pour quelques-uns ?",
+        "helpful": {
+          "moments": [
+            "Une ville ferme sa dernière centrale à charbon.",
+            "De l'eau de mer devient potable à bas coût."
+          ],
+          "prediction": "En 2036, les premiers prototypes promettent une électricité propre à partager."
+        },
+        "harmful": {
+          "moments": [
+            "Une région attend toujours l'électricité promise.",
+            "Des familles vivent avec la peur d'une nouvelle course aux armes."
+          ],
+          "prediction": "En 2036, quelques États gardent le savoir et s'en servent pour dominer.",
+          "repair": "Des traités et un contrôle international réservent ce savoir à la paix."
+        }
+      },
+      "en": {
+        "title": "Nuclear fusion crosses a threshold",
+        "happened": "On 5 December 2022, at the US National Ignition Facility, a 2.05 megajoule laser shot produced 3.15 megajoules of fusion energy. The whole facility used far more.",
+        "easy": "In 2022, a fusion test gave out more energy than the laser sent in.",
+        "dilemma": "Energy for all, or power for a few?",
+        "helpful": {
+          "moments": [
+            "A city shuts its last coal plant.",
+            "Sea water becomes drinkable at low cost."
+          ],
+          "prediction": "By 2036, the first prototypes promise clean power to share."
+        },
+        "harmful": {
+          "moments": [
+            "A region is still waiting for the promised power.",
+            "Families live in fear of a new arms race."
+          ],
+          "prediction": "By 2036, a few states hold the knowledge and use it to dominate.",
+          "repair": "Treaties and international inspection keep this knowledge for peace."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "planet": 3,
+          "sharing": 1
+        },
+        "harmful": {
+          "planet": -3,
+          "freedom": -2
+        }
+      },
+      "sources": [
+        {
+          "label": "Wikipedia, National Ignition Facility",
+          "url": "https://en.wikipedia.org/wiki/National_Ignition_Facility",
+          "status": "checked"
+        }
+      ],
+      "image": {
+        "src": "/img/innovations/fusion.jpg",
+        "fit": "cover",
+        "fr": "Dans la chambre du laser géant NIF, pour la fusion",
+        "en": "Inside the target chamber of the NIF giant laser used for fusion",
+        "credit": "Lawrence Livermore National Security, CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Worker_inside_the_target_chamber_of_the_National_Ignition_Facility.jpg"
+      },
+      "steps": {
+        "fr": [
+          "🔦 Des lasers",
+          "💥 Les atomes fusionnent",
+          "🔆 De l'énergie"
+        ],
+        "en": [
+          "🔦 Lasers",
+          "💥 Atoms fuse",
+          "🔆 Energy"
+        ]
+      }
+    },
+    {
+      "id": "weight-drugs",
+      "year": 2023,
+      "colour": "coral",
+      "artwork": "pill",
+      "fr": {
+        "title": "Des médicaments qui font maigrir",
+        "happened": "Le 8 novembre 2023, les États-Unis autorisent Zepbound contre l'obésité. En décembre, la revue Science désigne ces médicaments, dits GLP-1, découverte de l'année.",
+        "easy": "En 2023, des médicaments contre l'obésité sont salués comme une grande découverte.",
+        "dilemma": "Soigner l'obésité, ou imposer la minceur ?",
+        "helpful": {
+          "moments": [
+            "Un homme marche de nouveau jusqu'au parc sans s'arrêter pour reprendre son souffle.",
+            "Une femme évite une crise cardiaque et voit grandir ses petits-enfants."
+          ],
+          "prediction": "En 2036, ces traitements sont abordables et s'ajoutent à une meilleure alimentation pour tous."
+        },
+        "harmful": {
+          "moments": [
+            "Une patiente diabétique ne trouve plus son traitement, très demandé ailleurs.",
+            "Un adolescent se croit obligé de maigrir à tout prix et cache son mal-être.",
+            "Une mère qui ne peut pas payer reste sans soin, et on la juge."
+          ],
+          "prediction": "En 2036, la minceur s'achète et l'on oublie d'améliorer la nourriture et les conditions de vie.",
+          "repair": "Un médecin suit les patients, les prix se négocient et personne n'est jugé sur son corps."
+        }
+      },
+      "en": {
+        "title": "Medicines that help people lose weight",
+        "happened": "On 8 November 2023, the United States approved Zepbound for obesity. In December, the journal Science named these medicines, called GLP-1 drugs, Breakthrough of the Year.",
+        "easy": "In 2023, medicines against obesity were hailed as a major breakthrough.",
+        "dilemma": "Treat obesity, or push everyone to be thin?",
+        "helpful": {
+          "moments": [
+            "A man walks to the park again without stopping to catch his breath.",
+            "A woman avoids a heart attack and watches her grandchildren grow up."
+          ],
+          "prediction": "By 2036, these treatments are affordable and come on top of better food for everyone."
+        },
+        "harmful": {
+          "moments": [
+            "A patient with diabetes can no longer find her treatment, in high demand elsewhere.",
+            "A teenager feels he must get thin at any price and hides his distress.",
+            "A mother who cannot pay goes without care, and is judged for it."
+          ],
+          "prediction": "By 2036, thinness is bought, and improving food and living conditions is forgotten.",
+          "repair": "Doctors follow patients, prices are negotiated and nobody is judged for their body."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "health": 3,
+          "sharing": 1
+        },
+        "harmful": {
+          "sharing": -3,
+          "health": -2
+        }
+      },
+      "sources": [
+        {
+          "label": "FDA, approval of Zepbound, 8 November 2023",
+          "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-new-medication-chronic-weight-management",
+          "status": "checked"
+        },
+        {
+          "label": "AAAS, Science's 2023 Breakthrough of the Year",
+          "url": "https://aaas.org/news/sciences-2023-breakthrough-glp-1-agonists-show-promise-against-obesity-associated-disease",
+          "status": "checked"
+        }
+      ],
+      "image": {
+        "src": "/img/innovations/weight-drugs.jpg",
+        "fit": "contain",
+        "fr": "Un stylo injecteur d'Ozempic, médicament de la famille GLP-1",
+        "en": "An Ozempic injection pen, a medicine of the GLP-1 family",
+        "credit": "HualinXMN, CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Ozempic%C2%AE_3ml.jpg"
+      },
+      "steps": {
+        "fr": [
+          "💉 Une piqûre",
+          "🧠 Moins faim",
+          "⚖️ Perte de poids"
+        ],
+        "en": [
+          "💉 An injection",
+          "🧠 Less hunger",
+          "⚖️ Weight loss"
+        ]
+      }
+    },
+    {
+      "id": "brain-implant",
+      "year": 2024,
+      "colour": "grape",
+      "artwork": "brain",
+      "fr": {
+        "title": "Un implant cerveau-ordinateur chez l'humain",
+        "happened": "En janvier 2024, Elon Musk annonce qu'une première personne a reçu un implant de la société Neuralink. L'annonce vient de l'entreprise elle-même.",
+        "easy": "En 2024, une personne reçoit une puce reliée à son cerveau.",
+        "dilemma": "Rendre un geste, ou lire dans les pensées ?",
+        "helpful": {
+          "moments": [
+            "Un homme paralysé écrit un message par la pensée.",
+            "Une femme pilote son fauteuil sans bouger les mains."
+          ],
+          "prediction": "En 2036, des implants rendent de l'autonomie et leurs données restent au patient."
+        },
+        "harmful": {
+          "moments": [
+            "L'entreprise ferme et le patient reste avec un appareil que personne n'entretient.",
+            "Un employeur réclame les signaux d'attention de ses salariés."
+          ],
+          "prediction": "En 2036, l'intimité de la pensée n'est plus garantie.",
+          "repair": "Les données du cerveau sont protégées et le suivi des patients est assuré à vie."
+        }
+      },
+      "en": {
+        "title": "A brain-computer implant in a human",
+        "happened": "In January 2024, Elon Musk announced that a first person had received an implant from the company Neuralink. The announcement came from the company side.",
+        "easy": "In 2024, a person got a chip linked to their brain.",
+        "dilemma": "Give back a gesture, or read thoughts?",
+        "helpful": {
+          "moments": [
+            "A paralysed man writes a message by thought.",
+            "A woman steers her wheelchair without moving her hands."
+          ],
+          "prediction": "By 2036, implants give back independence and the data stays with the patient."
+        },
+        "harmful": {
+          "moments": [
+            "The company closes and the patient keeps a device nobody maintains.",
+            "An employer demands staff attention signals."
+          ],
+          "prediction": "By 2036, the privacy of thought is no longer guaranteed.",
+          "repair": "Brain data is protected and patients are cared for for life."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "health": 3,
+          "freedom": 1
+        },
+        "harmful": {
+          "freedom": -3,
+          "health": -1
+        }
+      },
+      "sources": [
+        {
+          "label": "PBS NewsHour (AP), 30 January 2024",
+          "url": "https://www.pbs.org/newshour/science/elon-musk-says-the-first-human-has-received-an-implant-from-neuralink-but-details-are-scant",
+          "status": "checked"
+        }
+      ],
+      "image": {
+        "src": "/img/innovations/brain-implant.jpg",
+        "fit": "cover",
+        "fr": "Une interface cerveau-machine souple, vue de près (illustration du type d'appareil)",
+        "en": "A flexible brain-computer interface up close (an example of this kind of device)",
+        "credit": "Jesse Emspak, Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Flexible_Brain-Computer_Interface.jpg"
+      },
+      "steps": {
+        "fr": [
+          "🧠 Le cerveau",
+          "🔌 Des électrodes",
+          "🖱️ Un curseur bouge"
+        ],
+        "en": [
+          "🧠 The brain",
+          "🔌 Electrodes",
+          "🖱️ A cursor moves"
+        ]
+      }
+    },
+    {
+      "id": "pig-organ",
+      "year": 2025,
+      "colour": "pink",
+      "artwork": "kidney",
+      "fr": {
+        "title": "Des organes de porc pour les humains",
+        "happened": "Le 3 février 2025, United Therapeutics annonce l'autorisation américaine du premier essai clinique de greffe d'organes de porcs génétiquement modifiés.",
+        "easy": "En 2025, on autorise un essai de greffe de rein de porc.",
+        "dilemma": "Sauver des vies, à quel prix pour le vivant ?",
+        "helpful": {
+          "moments": [
+            "Un homme quitte la dialyse et reprend son travail.",
+            "La liste d'attente d'un hôpital raccourcit."
+          ],
+          "prediction": "En 2036, moins de personnes meurent en attendant une greffe."
+        },
+        "harmful": {
+          "moments": [
+            "Une patiente subit un rejet qu'on avait sous-estimé.",
+            "Des milliers d'animaux sont élevés enfermés pour leurs organes."
+          ],
+          "prediction": "En 2036, un virus passé de l'animal à l'humain inquiète les familles.",
+          "repair": "Les patients sont suivis de près et les conditions d'élevage sont contrôlées."
+        }
+      },
+      "en": {
+        "title": "Pig organs for humans",
+        "happened": "On 3 February 2025, United Therapeutics announced US clearance for the first clinical trial of transplants of organs from gene-edited pigs.",
+        "easy": "In 2025, a trial of pig kidney transplants was allowed.",
+        "dilemma": "Save lives, at what cost to living things?",
+        "helpful": {
+          "moments": [
+            "A man leaves dialysis and returns to work.",
+            "A hospital's waiting list gets shorter."
+          ],
+          "prediction": "By 2036, fewer people die waiting for a transplant."
+        },
+        "harmful": {
+          "moments": [
+            "A patient suffers a rejection that was underestimated.",
+            "Thousands of animals are raised confined for their organs."
+          ],
+          "prediction": "By 2036, a virus passing from animal to human worries families.",
+          "repair": "Patients are closely followed and breeding conditions are inspected."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "health": 3
+        },
+        "harmful": {
+          "health": -2,
+          "planet": -2
+        }
+      },
+      "sources": [
+        {
+          "label": "STAT, 3 February 2025",
+          "url": "https://www.statnews.com/2025/02/03/united-therapeutics-xenotransplantation-clinical-trial/",
+          "status": "checked"
+        }
+      ],
+      "steps": {
+        "fr": [
+          "🐖 Porc modifié",
+          "🫘 Un rein",
+          "🧑 Greffé à un patient"
+        ],
+        "en": [
+          "🐖 Edited pig",
+          "🫘 A kidney",
+          "🧑 Given to a patient"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/pig-organ.jpg",
+        "fit": "cover",
+        "fr": "Un chirurgien en pleine opération (photo générale, pas cette opération)",
+        "en": "A surgeon during an operation (general photo, not that operation)",
+        "credit": "Tyler Frew MD, CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Plastic_Surgeon_Performing_Surgery_in_Operating_Room.jpg"
+      }
+    },
+    {
+      "id": "moon",
+      "year": 2026,
+      "colour": "sky",
+      "artwork": "moon",
+      "fr": {
+        "title": "Des humains retournent autour de la Lune",
+        "happened": "En avril 2026, les quatre astronautes d'Artemis II contournent la Lune sans s'y poser et battent le record d'éloignement de la Terre.",
+        "easy": "En 2026, quatre personnes font le tour de la Lune.",
+        "dilemma": "Une aventure commune, ou une nouvelle conquête ?",
+        "helpful": {
+          "moments": [
+            "Des enfants du monde entier suivent le même direct.",
+            "Une technique de recyclage de l'eau, pensée pour l'espace, sert dans le désert."
+          ],
+          "prediction": "En 2036, une base lunaire de recherche est partagée entre de nombreux pays."
+        },
+        "harmful": {
+          "moments": [
+            "Des pays se disputent les mêmes zones près d'un pôle lunaire.",
+            "Un hôpital manque de moyens pendant qu'on finance le prestige."
+          ],
+          "prediction": "En 2036, la Lune devient un nouveau terrain de rivalités.",
+          "repair": "Un accord commun partage les ressources et les résultats."
+        }
+      },
+      "en": {
+        "title": "Humans fly around the Moon again",
+        "happened": "In April 2026, the four astronauts of Artemis II flew past the Moon without landing and set a distance record from Earth.",
+        "easy": "In 2026, four people flew around the Moon.",
+        "dilemma": "A shared adventure, or a new conquest?",
+        "helpful": {
+          "moments": [
+            "Children all over the world watch the same live broadcast.",
+            "A water recycling method designed for space is used in the desert."
+          ],
+          "prediction": "By 2036, a lunar research base is shared by many countries."
+        },
+        "harmful": {
+          "moments": [
+            "Countries fight over the same areas near a lunar pole.",
+            "A hospital goes short while prestige is funded."
+          ],
+          "prediction": "By 2036, the Moon is a new ground for rivalry.",
+          "repair": "A common agreement shares resources and results."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "sharing": 2,
+          "planet": 1
+        },
+        "harmful": {
+          "sharing": -2,
+          "planet": -2
+        }
+      },
+      "sources": [
+        {
+          "label": "PBS NewsHour, Artemis II splashdown, April 2026",
+          "url": "https://www.pbs.org/newshour/science/watch-live-artemis-ii-crew-splashes-down-on-earth-after-historic-trip-around-the-moon",
+          "status": "checked"
+        }
+      ],
+      "image": {
+        "src": "/img/innovations/moon.jpg",
+        "fit": "contain",
+        "fr": "La fusée SLS décolle pour la mission Artemis II",
+        "en": "The SLS rocket lifting off for the Artemis II mission",
+        "credit": "https://www.nasa.gov/marshall/, Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Artemis_II_launch_(SLS_MAF_20260401_ArtemisIILaunch_02)_crop.jpg"
+      },
+      "steps": {
+        "fr": [
+          "🚀 Départ",
+          "🌕 Tour de la Lune",
+          "🌍 Retour"
+        ],
+        "en": [
+          "🚀 Launch",
+          "🌕 Around the Moon",
+          "🌍 Home"
+        ]
+      }
+    },
+    {
+      "id": "ai-tutor",
+      "year": 2027,
+      "kind": "imagined",
+      "colour": "sky",
+      "artwork": "words",
+      "fr": {
+        "title": "Un tuteur IA pour chaque élève",
+        "happened": "Chaque élève a un tuteur artificiel qui suit ses progrès et explique à son rythme.",
+        "easy": "Chaque élève a une IA qui l'aide à apprendre.",
+        "dilemma": "Apprendre à son rythme, ou ne plus apprendre seul ?",
+        "helpful": {
+          "moments": [
+            "Un garçon qui avait honte de poser des questions ose enfin.",
+            "Une école de montagne propose des cours qu'elle n'avait pas."
+          ],
+          "prediction": "En 2037, moins d'enfants quittent l'école sans savoir bien lire."
+        },
+        "harmful": {
+          "moments": [
+            "Une élève ne sait plus chercher sans qu'on lui souffle la réponse.",
+            "Les erreurs d'un enfant le suivent dans un dossier pendant des années."
+          ],
+          "prediction": "En 2037, le tuteur décide tôt qui sera orienté vers quoi.",
+          "repair": "Les enseignants gardent la main et les dossiers s'effacent."
+        }
+      },
+      "en": {
+        "title": "An AI tutor for every pupil",
+        "happened": "Every pupil has an artificial tutor that follows their progress and explains at their pace.",
+        "easy": "Every pupil has an AI that helps them learn.",
+        "dilemma": "Learn at your own pace, or stop learning on your own?",
+        "helpful": {
+          "moments": [
+            "A boy too shy to ask questions finally dares.",
+            "A mountain school offers courses it never had."
+          ],
+          "prediction": "By 2037, fewer children leave school without reading well."
+        },
+        "harmful": {
+          "moments": [
+            "A pupil can no longer search without being given the answer.",
+            "A child's mistakes follow him in a file for years."
+          ],
+          "prediction": "By 2037, the tutor decides early who is steered where.",
+          "repair": "Teachers stay in charge and files get erased."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "sharing": 3,
+          "freedom": 1
+        },
+        "harmful": {
+          "freedom": -2,
+          "sharing": -2
+        }
+      },
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🙋 L'élève demande",
+          "🤖 L'IA adapte",
+          "💡 Il comprend"
+        ],
+        "en": [
+          "🙋 A pupil asks",
+          "🤖 AI adapts",
+          "💡 They get it"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/ai-tutor.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2027 : des élèves travaillent sur ordinateur en classe",
+        "en": "A photo from today, not 2027: pupils working on laptops in class",
+        "credit": "Theguypienamedsigh, CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Classroom.jpg"
+      }
+    },
+    {
+      "id": "salt-batteries",
+      "year": 2028,
+      "kind": "imagined",
+      "colour": "lime",
+      "artwork": "battery",
+      "fr": {
+        "title": "La batterie de sel dans chaque village",
+        "happened": "Des batteries à base de sodium, bon marché, stockent le soleil du jour pour la nuit.",
+        "easy": "Une batterie au sel garde l'électricité du soleil.",
+        "dilemma": "La lumière pour tous, ou des montagnes de déchets ?",
+        "helpful": {
+          "moments": [
+            "Une élève fait ses devoirs le soir sous une vraie lampe.",
+            "Un dispensaire garde ses médicaments au froid toute la nuit."
+          ],
+          "prediction": "En 2038, des villages isolés produisent et gardent leur électricité."
+        },
+        "harmful": {
+          "moments": [
+            "Des batteries usées s'entassent près d'un terrain de jeux.",
+            "Une famille s'endette pour un appareil qui tombe vite en panne."
+          ],
+          "prediction": "En 2038, les pays riches envoient leurs batteries usées ailleurs.",
+          "repair": "La reprise et le recyclage sont obligatoires et la garantie est longue."
+        }
+      },
+      "en": {
+        "title": "A salt battery in every village",
+        "happened": "Cheap sodium batteries store daytime sunshine for the night.",
+        "easy": "A salt battery keeps electricity from the sun.",
+        "dilemma": "Light for all, or mountains of waste?",
+        "helpful": {
+          "moments": [
+            "A pupil does her homework at night under a real lamp.",
+            "A clinic keeps its medicines cold all night."
+          ],
+          "prediction": "By 2038, remote villages make and keep their own power."
+        },
+        "harmful": {
+          "moments": [
+            "Dead batteries pile up beside a playground.",
+            "A family goes into debt for a unit that soon breaks."
+          ],
+          "prediction": "By 2038, rich countries ship their dead batteries elsewhere.",
+          "repair": "Take-back and recycling are required and warranties are long."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "planet": 3,
+          "sharing": 1
+        },
+        "harmful": {
+          "planet": -2,
+          "sharing": -2
+        }
+      },
+      "sources": [],
+      "steps": {
+        "fr": [
+          "☀️ Soleil le jour",
+          "🧂 Stocké dans le sel",
+          "💡 Lumière la nuit"
+        ],
+        "en": [
+          "☀️ Sun by day",
+          "🧂 Stored with salt",
+          "💡 Light at night"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/salt-batteries.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2028 : un lampadaire solaire avec sa batterie",
+        "en": "A photo from today, not 2028: a solar street light with its battery",
+        "credit": "Adoscam, CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lampe_sollaire_au_village.jpg"
+      }
+    },
+    {
+      "id": "translation-earbud",
+      "year": 2029,
+      "kind": "imagined",
+      "colour": "pink",
+      "artwork": "voice",
+      "fr": {
+        "title": "L'oreillette qui traduit tout",
+        "happened": "Une petite oreillette traduit en direct presque toutes les conversations.",
+        "easy": "Une oreillette traduit ce que l'on vous dit.",
+        "dilemma": "Se comprendre partout, ou oublier les langues ?",
+        "helpful": {
+          "moments": [
+            "Une réfugiée explique sa douleur à un médecin sans attendre.",
+            "Deux voisins qui se saluaient seulement deviennent amis."
+          ],
+          "prediction": "En 2039, parler une autre langue n'empêche plus de trouver du travail."
+        },
+        "harmful": {
+          "moments": [
+            "Un grand-père voit ses petits-enfants abandonner sa langue.",
+            "Une petite langue mal traduite fait dire à quelqu'un le contraire."
+          ],
+          "prediction": "En 2039, des centaines de langues ne se parlent presque plus.",
+          "repair": "Les communautés corrigent les traductions et enseignent leur langue."
+        }
+      },
+      "en": {
+        "title": "The earbud that translates everything",
+        "happened": "A small earbud translates nearly any conversation live.",
+        "easy": "An earbud translates what people tell you.",
+        "dilemma": "Understand everyone, or forget languages?",
+        "helpful": {
+          "moments": [
+            "A refugee explains her pain to a doctor without waiting.",
+            "Two neighbours who only nodded become friends."
+          ],
+          "prediction": "By 2039, speaking another language no longer blocks you from work."
+        },
+        "harmful": {
+          "moments": [
+            "A grandfather watches his grandchildren drop his language.",
+            "A poorly translated small language makes someone say the opposite."
+          ],
+          "prediction": "By 2039, hundreds of languages are barely spoken.",
+          "repair": "Communities correct the translations and teach their language."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "sharing": 2,
+          "freedom": 2
+        },
+        "harmful": {
+          "sharing": -2,
+          "freedom": -1
+        }
+      },
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🗣️ Une langue",
+          "🎧 Traduite",
+          "👂 Dans la tienne"
+        ],
+        "en": [
+          "🗣️ One language",
+          "🎧 Translated",
+          "👂 Into yours"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/translation-earbud.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2029 : des écouteurs sans fil",
+        "en": "A photo from today, not 2029: wireless earbuds",
+        "credit": "Premeditated, CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nothing_ear_(1)_earphones_(black).jpg"
+      }
+    },
+    {
+      "id": "care-robot",
+      "year": 2030,
+      "kind": "imagined",
+      "colour": "mint",
+      "artwork": "robot",
+      "fr": {
+        "title": "Le robot qui aide à domicile",
+        "happened": "Un robot aide les personnes âgées à se lever, à manger et à appeler à l'aide.",
+        "easy": "Un robot aide les personnes âgées chez elles.",
+        "dilemma": "Rester chez soi, ou rester seul ?",
+        "helpful": {
+          "moments": [
+            "Une femme de 90 ans garde son appartement et ses habitudes.",
+            "Une aide-soignante ne s'abîme plus le dos et prend le temps de parler."
+          ],
+          "prediction": "En 2040, vieillir chez soi devient possible pour beaucoup plus de gens."
+        },
+        "harmful": {
+          "moments": [
+            "Un homme passe une semaine sans voir un visage humain.",
+            "Une aide à domicile perd ses heures et son revenu."
+          ],
+          "prediction": "En 2040, la machine remplace la visite au lieu de l'accompagner.",
+          "repair": "Des visites humaines restent garanties et le robot ne les remplace pas."
+        }
+      },
+      "en": {
+        "title": "The home care robot",
+        "happened": "A robot helps older people get up, eat and call for help.",
+        "easy": "A robot helps older people at home.",
+        "dilemma": "Stay at home, or stay alone?",
+        "helpful": {
+          "moments": [
+            "A 90-year-old woman keeps her flat and her habits.",
+            "A care worker stops hurting her back and takes time to talk."
+          ],
+          "prediction": "By 2040, growing old at home is possible for far more people."
+        },
+        "harmful": {
+          "moments": [
+            "A man goes a week without seeing a human face.",
+            "A home helper loses her hours and her income."
+          ],
+          "prediction": "By 2040, the machine replaces the visit instead of supporting it.",
+          "repair": "Human visits stay guaranteed and the robot does not replace them."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "health": 2,
+          "freedom": 1
+        },
+        "harmful": {
+          "health": -2,
+          "sharing": -2
+        }
+      },
+      "sources": [],
+      "steps": {
+        "fr": [
+          "👵 Une personne seule",
+          "🤖 Le robot veille",
+          "📞 Il prévient"
+        ],
+        "en": [
+          "👵 Someone alone",
+          "🤖 The robot watches",
+          "📞 It calls for help"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/care-robot.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2030 : Paro, un robot-phoque utilisé auprès de personnes âgées",
+        "en": "A photo from today, not 2030: Paro, a robot seal used with elderly people",
+        "credit": "Aaron Biggs, Flickr user ehjayb, CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Paro_robot.jpg"
+      }
+    },
+    {
+      "id": "air-water",
+      "year": 2031,
+      "kind": "imagined",
+      "colour": "sky",
+      "artwork": "drop",
+      "fr": {
+        "title": "Tirer l'eau potable de l'air",
+        "happened": "Des panneaux captent l'humidité de l'air et la transforment en eau potable.",
+        "easy": "Une machine fait de l'eau à partir de l'air.",
+        "dilemma": "De l'eau pour tous, ou de l'eau à vendre ?",
+        "helpful": {
+          "moments": [
+            "Une fillette n'a plus trois heures de marche pour remplir un bidon.",
+            "Une école en zone sèche ouvre un potager."
+          ],
+          "prediction": "En 2041, des régions sans rivière ont une eau sûre près de chez elles."
+        },
+        "harmful": {
+          "moments": [
+            "Une famille ne peut plus payer l'abonnement et son robinet se coupe.",
+            "Un village abandonne son puits, puis la machine s'arrête."
+          ],
+          "prediction": "En 2041, quelques entreprises vendent jusqu'à l'eau du ciel.",
+          "repair": "L'eau de base reste gratuite et les habitants savent réparer."
+        }
+      },
+      "en": {
+        "title": "Drinking water from the air",
+        "happened": "Panels catch moisture from the air and turn it into drinking water.",
+        "easy": "A machine makes water from air.",
+        "dilemma": "Water for all, or water for sale?",
+        "helpful": {
+          "moments": [
+            "A girl no longer walks three hours to fill a can.",
+            "A school in a dry area starts a vegetable garden."
+          ],
+          "prediction": "By 2041, regions with no river have safe water close to home."
+        },
+        "harmful": {
+          "moments": [
+            "A family can no longer pay the subscription and the tap shuts off.",
+            "A village abandons its well, then the machine stops."
+          ],
+          "prediction": "By 2041, a few companies sell even water from the sky.",
+          "repair": "Basic water stays free and residents know how to repair."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "health": 2,
+          "sharing": 2
+        },
+        "harmful": {
+          "sharing": -3,
+          "planet": -1
+        }
+      },
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🌫️ Air humide",
+          "🕸️ Capter les gouttes",
+          "🚰 Eau à boire"
+        ],
+        "en": [
+          "🌫️ Damp air",
+          "🕸️ Catch drops",
+          "🚰 Drinking water"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/air-water.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2031 : un filet qui recueille l'eau du brouillard",
+        "en": "A photo from today, not 2031: a net that collects water from fog",
+        "credit": "Pontificia Universidad Católica de Chile, CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Atrapanieblas_en_Alto_Patache.jpg"
+      }
+    },
+    {
+      "id": "reef-robots",
+      "year": 2032,
+      "kind": "imagined",
+      "colour": "coral",
+      "artwork": "wave",
+      "fr": {
+        "title": "Des robots qui replantent les récifs",
+        "happened": "De petits robots sous-marins replantent des coraux le long des côtes abîmées.",
+        "easy": "Des robots aident les coraux à repousser.",
+        "dilemma": "Réparer la mer, ou en prendre le contrôle ?",
+        "helpful": {
+          "moments": [
+            "Un pêcheur revoit des poissons disparus depuis son enfance.",
+            "Un récif protège de nouveau un village contre les vagues."
+          ],
+          "prediction": "En 2042, des côtes entières retrouvent des récifs vivants."
+        },
+        "harmful": {
+          "moments": [
+            "Une famille de pêcheurs se voit interdire sa zone sans être consultée.",
+            "Un seul type de corail planté partout meurt d'un coup."
+          ],
+          "prediction": "En 2042, on pollue davantage en comptant sur les robots pour réparer.",
+          "repair": "Les habitants décident avec les scientifiques et la pollution baisse."
+        }
+      },
+      "en": {
+        "title": "Robots that replant reefs",
+        "happened": "Small underwater robots replant coral along damaged coasts.",
+        "easy": "Robots help coral grow back.",
+        "dilemma": "Repair the sea, or take control of it?",
+        "helpful": {
+          "moments": [
+            "A fisher sees fish again that vanished in his childhood.",
+            "A reef once more shields a village from waves."
+          ],
+          "prediction": "By 2042, whole coastlines regain living reefs."
+        },
+        "harmful": {
+          "moments": [
+            "A fishing family is shut out of its waters without being asked.",
+            "One coral type planted everywhere dies all at once."
+          ],
+          "prediction": "By 2042, people pollute more, counting on robots to repair.",
+          "repair": "Residents decide with scientists and pollution goes down."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "planet": 3
+        },
+        "harmful": {
+          "planet": -2,
+          "freedom": -1
+        }
+      },
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🪸 Récif abîmé",
+          "🤖 Le robot replante",
+          "🐠 La vie revient"
+        ],
+        "en": [
+          "🪸 Damaged reef",
+          "🤖 A robot replants",
+          "🐠 Life returns"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/reef-robots.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2032 : un récif de corail",
+        "en": "A photo from today, not 2032: a coral reef",
+        "credit": "Toby Hudson, CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Coral_Outcrop_Flynn_Reef.jpg"
+      }
+    },
+    {
+      "id": "short-sleep",
+      "year": 2033,
+      "kind": "imagined",
+      "colour": "grape",
+      "artwork": "clock",
+      "fr": {
+        "title": "La nuit de quatre heures",
+        "happened": "Un traitement permettrait de bien récupérer avec seulement quatre heures de sommeil.",
+        "easy": "On pourrait dormir beaucoup moins.",
+        "dilemma": "Du temps en plus pour vivre, ou pour travailler ?",
+        "helpful": {
+          "moments": [
+            "Un père étudie le soir sans voler de temps à ses enfants.",
+            "Une infirmière de nuit se sent reposée à la fin de son service."
+          ],
+          "prediction": "En 2043, chacun choisit librement ce qu'il fait des heures gagnées."
+        },
+        "harmful": {
+          "moments": [
+            "Une employée apprend qu'on attend d'elle seize heures de présence.",
+            "Un homme découvre des troubles que personne n'avait étudiés à long terme."
+          ],
+          "prediction": "En 2043, dormir une nuit entière passe pour de la paresse.",
+          "repair": "La loi protège le temps de repos et rien n'est imposé."
+        }
+      },
+      "en": {
+        "title": "The four-hour night",
+        "happened": "A treatment would let people recover well on just four hours of sleep.",
+        "easy": "People could sleep much less.",
+        "dilemma": "More time to live, or more time to work?",
+        "helpful": {
+          "moments": [
+            "A father studies at night without taking time from his children.",
+            "A night nurse feels rested at the end of her shift."
+          ],
+          "prediction": "By 2043, each person freely chooses what to do with the hours gained."
+        },
+        "harmful": {
+          "moments": [
+            "An employee learns she is now expected for sixteen hours.",
+            "A man develops problems nobody had studied over the long term."
+          ],
+          "prediction": "By 2043, sleeping a full night is seen as laziness.",
+          "repair": "Law protects rest time and nothing is imposed."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "freedom": 2,
+          "health": 1
+        },
+        "harmful": {
+          "health": -3,
+          "freedom": -2
+        }
+      },
+      "sources": [],
+      "steps": {
+        "fr": [
+          "💊 Un traitement",
+          "🛌 4 heures de sommeil",
+          "⏰ Des journées plus longues"
+        ],
+        "en": [
+          "💊 A treatment",
+          "🛌 4 hours of sleep",
+          "⏰ Longer days"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/short-sleep.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2033 : des bureaux encore allumés la nuit",
+        "en": "A photo from today, not 2033: offices still lit at night",
+        "credit": "Wilfredo Rodríguez (Wilfredor), CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Office_towers_with_lit_windows_at_night,_S%C3%A3o_Paulo.jpg"
+      }
+    },
+    {
+      "id": "health-forecast",
+      "year": 2034,
+      "kind": "imagined",
+      "colour": "tangerine",
+      "artwork": "watch",
+      "fr": {
+        "title": "La montre qui prédit la maladie",
+        "happened": "Un bracelet repère des signes de maladie des mois avant les premiers symptômes.",
+        "easy": "Une montre prévient avant la maladie.",
+        "dilemma": "Soigner tôt, ou être jugé à l'avance ?",
+        "helpful": {
+          "moments": [
+            "Un conducteur de bus est soigné avant son accident cardiaque.",
+            "Une femme apprend à temps qu'elle doit ralentir."
+          ],
+          "prediction": "En 2044, beaucoup de maladies sont prises avant de faire mal."
+        },
+        "harmful": {
+          "moments": [
+            "Un assureur augmente le prix à cause d'un risque seulement possible.",
+            "Un jeune homme vit dans l'angoisse de chaque alerte."
+          ],
+          "prediction": "En 2044, refuser de porter le bracelet rend suspect.",
+          "repair": "Les données restent privées et personne n'est obligé de le porter."
+        }
+      },
+      "en": {
+        "title": "The watch that predicts illness",
+        "happened": "A wristband spots signs of illness months before the first symptoms.",
+        "easy": "A watch warns before you fall ill.",
+        "dilemma": "Treat early, or be judged in advance?",
+        "helpful": {
+          "moments": [
+            "A bus driver is treated before a heart attack.",
+            "A woman learns in time that she must slow down."
+          ],
+          "prediction": "By 2044, many illnesses are caught before they hurt."
+        },
+        "harmful": {
+          "moments": [
+            "An insurer raises the price over a risk that is only possible.",
+            "A young man lives in dread of every alert."
+          ],
+          "prediction": "By 2044, refusing to wear the band looks suspicious.",
+          "repair": "Data stays private and nobody has to wear it."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "health": 3
+        },
+        "harmful": {
+          "freedom": -3,
+          "sharing": -1
+        }
+      },
+      "sources": [],
+      "steps": {
+        "fr": [
+          "⌚ La montre mesure",
+          "📈 L'IA repère",
+          "🩺 Agir avant"
+        ],
+        "en": [
+          "⌚ The watch measures",
+          "📈 AI spots",
+          "🩺 Act early"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/health-forecast.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2034 : une montre connectée au poignet",
+        "en": "A photo from today, not 2034: a smartwatch on a wrist",
+        "credit": "Shixart1985, CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:A_child_wears_a_smartwatch_on_her_wrist_while_picking_grass.jpg"
+      }
+    },
+    {
+      "id": "sun-shield",
+      "year": 2035,
+      "kind": "imagined",
+      "colour": "sun",
+      "artwork": "sun",
+      "fr": {
+        "title": "Un voile contre le soleil",
+        "happened": "On disperse très haut des particules qui renvoient un peu de lumière pour rafraîchir la Terre.",
+        "easy": "On essaie de rafraîchir la Terre depuis le ciel.",
+        "dilemma": "Gagner du temps, ou jouer avec le climat ?",
+        "helpful": {
+          "moments": [
+            "Une ville écrasée de chaleur connaît un été supportable.",
+            "Une récolte qui aurait brûlé arrive à maturité."
+          ],
+          "prediction": "En 2045, le voile, décidé en commun, laisse le temps de réduire les émissions."
+        },
+        "harmful": {
+          "moments": [
+            "Les pluies changent et un paysan attend une saison qui ne vient pas.",
+            "Un pays subit les effets d'une décision prise sans lui."
+          ],
+          "prediction": "En 2045, on n'ose plus arrêter, de peur que la chaleur revienne d'un coup.",
+          "repair": "Rien sans accord international, et les émissions baissent d'abord."
+        }
+      },
+      "en": {
+        "title": "A veil against the sun",
+        "happened": "Particles spread very high reflect a little light to cool the Earth.",
+        "easy": "People try to cool the Earth from the sky.",
+        "dilemma": "Buy time, or gamble with the climate?",
+        "helpful": {
+          "moments": [
+            "A city crushed by heat gets a bearable summer.",
+            "A harvest that would have burnt ripens."
+          ],
+          "prediction": "By 2045, the veil, decided together, leaves time to cut emissions."
+        },
+        "harmful": {
+          "moments": [
+            "Rains shift and a farmer waits for a season that never comes.",
+            "A country suffers from a decision taken without it."
+          ],
+          "prediction": "By 2045, nobody dares stop, for fear the heat returns all at once.",
+          "repair": "Nothing without international agreement, and emissions fall first."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "planet": 2,
+          "health": 1
+        },
+        "harmful": {
+          "planet": -3,
+          "sharing": -2
+        }
+      },
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🎈 Particules en altitude",
+          "☀️ Lumière renvoyée",
+          "🌡️ Moins chaud"
+        ],
+        "en": [
+          "🎈 Particles up high",
+          "☀️ Light bounced back",
+          "🌡️ Cooler"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/sun-shield.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2035 : la haute atmosphère vue de l'espace",
+        "en": "A photo from today, not 2035: the upper atmosphere seen from space",
+        "credit": "ISS Expedition 23 crew, Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Sunset_from_the_ISS.JPG"
+      }
+    },
+    {
+      "id": "vertical-farms",
+      "year": 2036,
+      "kind": "imagined",
+      "colour": "lime",
+      "artwork": "tower",
+      "fr": {
+        "title": "Des fermes dans les tours",
+        "happened": "En ville, des tours cultivent des légumes toute l'année avec très peu d'eau.",
+        "easy": "On cultive des légumes dans des tours.",
+        "dilemma": "Des légumes en bas de chez soi, ou la fin des petits paysans ?",
+        "helpful": {
+          "moments": [
+            "Des enfants d'un quartier mangent des légumes frais en hiver.",
+            "Des champs rendus à la nature accueillent de nouveau des oiseaux."
+          ],
+          "prediction": "En 2046, les villes produisent une part de leurs repas."
+        },
+        "harmful": {
+          "moments": [
+            "Un maraîcher ferme sa ferme, faute de clients.",
+            "Une panne de courant détruit la récolte de tout un quartier."
+          ],
+          "prediction": "En 2046, la nourriture dépend de l'électricité et de quelques propriétaires.",
+          "repair": "Des tours coopératives, à côté de paysans soutenus."
+        }
+      },
+      "en": {
+        "title": "Farms in towers",
+        "happened": "In cities, towers grow vegetables all year with very little water.",
+        "easy": "Vegetables are grown in towers.",
+        "dilemma": "Vegetables downstairs, or the end of small farmers?",
+        "helpful": {
+          "moments": [
+            "Children in one neighbourhood eat fresh vegetables in winter.",
+            "Fields returned to nature welcome birds again."
+          ],
+          "prediction": "By 2046, cities grow part of their own meals."
+        },
+        "harmful": {
+          "moments": [
+            "A market gardener closes his farm for lack of customers.",
+            "A power cut destroys a whole district's harvest."
+          ],
+          "prediction": "By 2046, food depends on electricity and a few owners.",
+          "repair": "Cooperative towers alongside supported farmers."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "planet": 2,
+          "health": 1
+        },
+        "harmful": {
+          "planet": -1,
+          "sharing": -3
+        }
+      },
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🏢 Des étages",
+          "💡 Des lampes",
+          "🥬 Des légumes en ville"
+        ],
+        "en": [
+          "🏢 Floors",
+          "💡 Lamps",
+          "🥬 City vegetables"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/vertical-farms.jpg",
+        "fit": "contain",
+        "fr": "Photo d'aujourd'hui, pas de 2036 : des plantes cultivées sous lampes, à étages",
+        "en": "A photo from today, not 2036: plants grown on shelves under lamps",
+        "credit": "Matti Blume, CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Greenhub,_Agritechnica_2023,_Hanover_(P1140976).jpg"
+      }
+    },
+    {
+      "id": "animal-language",
+      "year": 2037,
+      "kind": "imagined",
+      "colour": "mint",
+      "artwork": "whale",
+      "fr": {
+        "title": "Comprendre le langage des baleines",
+        "happened": "Des machines proposent une traduction d'une partie des signaux des animaux.",
+        "easy": "On commence à comprendre les animaux.",
+        "dilemma": "Les écouter, ou les manipuler ?",
+        "helpful": {
+          "moments": [
+            "Des bateaux changent de route en entendant des baleines en détresse.",
+            "Une classe écoute des éléphants et ne les regarde plus pareil."
+          ],
+          "prediction": "En 2047, la loi tient compte de ce que les animaux signalent."
+        },
+        "harmful": {
+          "moments": [
+            "De faux appels attirent des poissons droit vers les filets.",
+            "Un groupe d'oiseaux, trompé, abandonne ses petits."
+          ],
+          "prediction": "En 2047, parler aux animaux sert surtout à les exploiter.",
+          "repair": "Il est interdit d'émettre ces signaux sans autorisation scientifique."
+        }
+      },
+      "en": {
+        "title": "Understanding whale language",
+        "happened": "Machines offer a translation of some animal signals.",
+        "easy": "People begin to understand animals.",
+        "dilemma": "Listen to them, or manipulate them?",
+        "helpful": {
+          "moments": [
+            "Ships change course on hearing whales in distress.",
+            "A class listens to elephants and never sees them the same way."
+          ],
+          "prediction": "By 2047, law takes into account what animals signal."
+        },
+        "harmful": {
+          "moments": [
+            "Fake calls draw fish straight into nets.",
+            "A flock of birds, deceived, abandons its young."
+          ],
+          "prediction": "By 2047, talking to animals mostly serves to exploit them.",
+          "repair": "Sending these signals is banned without scientific approval."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "planet": 3,
+          "sharing": 1
+        },
+        "harmful": {
+          "planet": -3,
+          "freedom": -1
+        }
+      },
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🎙️ Écouter les chants",
+          "🧠 L'IA décode",
+          "🐋 On répond"
+        ],
+        "en": [
+          "🎙️ Record songs",
+          "🧠 AI decodes",
+          "🐋 We answer"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/animal-language.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2037 : une baleine à bosse",
+        "en": "A photo from today, not 2037: a humpback whale",
+        "credit": "Wikimedia Commons, Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Humpback_Whale_underwater_shot.jpg"
+      }
+    },
+    {
+      "id": "planned-city",
+      "year": 2038,
+      "kind": "imagined",
+      "colour": "pink",
+      "artwork": "city",
+      "fr": {
+        "title": "La ville qui se pilote seule",
+        "happened": "Un programme règle en continu les bus, la lumière, l'eau et les feux d'une ville.",
+        "easy": "Un ordinateur organise la ville.",
+        "dilemma": "Une ville plus facile, ou une ville qui surveille ?",
+        "helpful": {
+          "moments": [
+            "Une ambulance traverse la ville sans un seul feu rouge.",
+            "Une fuite d'eau est réparée avant que la rue soit inondée."
+          ],
+          "prediction": "En 2048, des villes consomment bien moins et se déplacent mieux."
+        },
+        "harmful": {
+          "moments": [
+            "Un adolescent est signalé parce qu'il reste trop longtemps sur un banc.",
+            "Un quartier pauvre passe toujours après les autres, sans explication."
+          ],
+          "prediction": "En 2048, personne ne sait plus contester le programme de la ville.",
+          "repair": "Des élus répondent des réglages, publics et contestables."
+        }
+      },
+      "en": {
+        "title": "The city that runs itself",
+        "happened": "A program constantly adjusts a city's buses, lights, water and signals.",
+        "easy": "A computer organises the city.",
+        "dilemma": "An easier city, or a city that watches?",
+        "helpful": {
+          "moments": [
+            "An ambulance crosses town without a single red light.",
+            "A water leak is fixed before the street floods."
+          ],
+          "prediction": "By 2048, cities use far less and move better."
+        },
+        "harmful": {
+          "moments": [
+            "A teenager is flagged for sitting too long on a bench.",
+            "A poor district always comes last, with no explanation."
+          ],
+          "prediction": "By 2048, nobody knows how to challenge the city's program.",
+          "repair": "Elected people answer for the settings, public and open to challenge."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "health": 1,
+          "planet": 2
+        },
+        "harmful": {
+          "freedom": -3,
+          "sharing": -1
+        }
+      },
+      "sources": [],
+      "steps": {
+        "fr": [
+          "📷 La ville mesure",
+          "🧠 L'IA décide",
+          "🚦 Tout s'ajuste"
+        ],
+        "en": [
+          "📷 The city measures",
+          "🧠 AI decides",
+          "🚦 All adjusts"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/planned-city.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2038 : un grand carrefour de Tokyo, plein d'écrans",
+        "en": "A photo from today, not 2038: a large Tokyo crossing full of screens",
+        "credit": "David Kernan, CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Aerial.jpg"
+      }
+    },
+    {
+      "id": "slow-ageing",
+      "year": 2039,
+      "kind": "imagined",
+      "colour": "tangerine",
+      "artwork": "hourglass",
+      "fr": {
+        "title": "Des traitements qui ralentissent le vieillissement",
+        "happened": "Des traitements retardent plusieurs maladies de la vieillesse en même temps.",
+        "easy": "On vieillit plus lentement.",
+        "dilemma": "Vivre mieux plus longtemps, mais qui ?",
+        "helpful": {
+          "moments": [
+            "Un grand-père de 85 ans jardine encore tous les matins.",
+            "Une chercheuse a le temps de terminer l'œuvre d'une vie."
+          ],
+          "prediction": "En 2049, les années en bonne santé augmentent dans tous les pays."
+        },
+        "harmful": {
+          "moments": [
+            "Une ouvrière vieillit deux fois plus vite que son patron traité.",
+            "On repousse la retraite pour tous, même sans accès au traitement."
+          ],
+          "prediction": "En 2049, la richesse s'achète des décennies de plus.",
+          "repair": "Le traitement est remboursé et le travail pénible reste reconnu."
+        }
+      },
+      "en": {
+        "title": "Treatments that slow ageing",
+        "happened": "Treatments delay several diseases of old age at once.",
+        "easy": "People age more slowly.",
+        "dilemma": "Live well for longer, but who gets to?",
+        "helpful": {
+          "moments": [
+            "An 85-year-old grandfather still gardens every morning.",
+            "A researcher has time to finish her life's work."
+          ],
+          "prediction": "By 2049, healthy years increase in every country."
+        },
+        "harmful": {
+          "moments": [
+            "A factory worker ages twice as fast as her treated boss.",
+            "Retirement is pushed back for all, even without access."
+          ],
+          "prediction": "By 2049, wealth buys extra decades.",
+          "repair": "The treatment is covered and hard work stays recognised."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "health": 3
+        },
+        "harmful": {
+          "sharing": -3,
+          "health": -1
+        }
+      },
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🧬 Les cellules",
+          "💊 Un traitement",
+          "🎂 Vieillir moins vite"
+        ],
+        "en": [
+          "🧬 Cells",
+          "💊 A treatment",
+          "🎂 Ageing slower"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/slow-ageing.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2039 : une grand-mère et une enfant",
+        "en": "A photo from today, not 2039: a grandmother and a child",
+        "credit": "邱鈺鋒, CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Grandmother_and_granddaughter%EF%BC%BFtaiwan.jpg"
+      }
+    },
+    {
+      "id": "carbon-towers",
+      "year": 2040,
+      "kind": "imagined",
+      "colour": "sky",
+      "artwork": "tower",
+      "fr": {
+        "title": "Des tours qui aspirent le carbone",
+        "happened": "De grandes installations retirent du CO2 de l'air et l'enfouissent dans la roche.",
+        "easy": "Des machines retirent du carbone de l'air.",
+        "dilemma": "Nettoyer le ciel, ou s'autoriser à le salir ?",
+        "helpful": {
+          "moments": [
+            "Une île basse voit ralentir les inondations promises.",
+            "Une ancienne ville minière retrouve des emplois."
+          ],
+          "prediction": "En 2050, on retire chaque année une part du carbone du passé."
+        },
+        "harmful": {
+          "moments": [
+            "Un village apprend qu'on stocke du gaz sous ses maisons sans lui.",
+            "Une région paie l'énergie plus cher pour alimenter les tours."
+          ],
+          "prediction": "En 2050, on continue de polluer en promettant de nettoyer plus tard.",
+          "repair": "D'abord émettre moins, avec des contrôles publics et l'accord des habitants."
+        }
+      },
+      "en": {
+        "title": "Towers that suck up carbon",
+        "happened": "Large plants take CO2 out of the air and bury it in rock.",
+        "easy": "Machines remove carbon from the air.",
+        "dilemma": "Clean the sky, or permit ourselves to dirty it?",
+        "helpful": {
+          "moments": [
+            "A low island sees the promised floods slow down.",
+            "A former mining town finds jobs again."
+          ],
+          "prediction": "By 2050, part of the past's carbon is removed every year."
+        },
+        "harmful": {
+          "moments": [
+            "A village learns gas is stored under its homes without its say.",
+            "A region pays more for power so the towers can run."
+          ],
+          "prediction": "By 2050, pollution goes on with promises to clean up later.",
+          "repair": "Emit less first, with public checks and residents' consent."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "planet": 3
+        },
+        "harmful": {
+          "planet": -2,
+          "sharing": -2
+        }
+      },
+      "sources": [],
+      "steps": {
+        "fr": [
+          "💨 L'air entre",
+          "🧲 CO₂ retenu",
+          "🪨 Stocké sous terre"
+        ],
+        "en": [
+          "💨 Air goes in",
+          "🧲 CO₂ trapped",
+          "🪨 Stored underground"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/carbon-towers.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2040 : une installation industrielle d'aujourd'hui",
+        "en": "A photo from today, not 2040: an industrial plant of today",
+        "credit": "Acroterion, CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Red_Trail_Energy_ethanol_CO2_capture_plant_Richardton_ND1.jpg"
+      }
+    },
+    {
+      "id": "artificial-womb",
+      "year": 2041,
+      "kind": "imagined",
+      "colour": "coral",
+      "artwork": "pod",
+      "fr": {
+        "title": "La couveuse qui prolonge la grossesse",
+        "happened": "Une poche artificielle permet à de très grands prématurés de continuer à grandir.",
+        "easy": "Des bébés nés trop tôt grandissent dans une poche spéciale.",
+        "dilemma": "Sauver des enfants, ou changer qui porte la vie ?",
+        "helpful": {
+          "moments": [
+            "Des parents ramènent chez eux un bébé né beaucoup trop tôt.",
+            "Une femme dont la grossesse la mettait en danger survit avec son enfant."
+          ],
+          "prediction": "En 2051, la grande prématurité fait beaucoup moins de victimes."
+        },
+        "harmful": {
+          "moments": [
+            "Une salariée subit des pressions pour ne pas interrompre son travail.",
+            "Des familles s'endettent pour des mois de couveuse."
+          ],
+          "prediction": "En 2051, porter son enfant devient presque un reproche au travail.",
+          "repair": "L'usage reste médical, remboursé, et jamais exigé par un employeur."
+        }
+      },
+      "en": {
+        "title": "The incubator that extends pregnancy",
+        "happened": "An artificial pouch lets very premature babies keep growing.",
+        "easy": "Babies born too early grow in a special pouch.",
+        "dilemma": "Save children, or change who carries life?",
+        "helpful": {
+          "moments": [
+            "Parents bring home a baby born far too early.",
+            "A woman whose pregnancy endangered her survives with her child."
+          ],
+          "prediction": "By 2051, extreme prematurity claims far fewer lives."
+        },
+        "harmful": {
+          "moments": [
+            "An employee is pressed not to interrupt her work.",
+            "Families go into debt for months of incubation."
+          ],
+          "prediction": "By 2051, carrying your own child is almost held against you at work.",
+          "repair": "Use stays medical, covered, and never demanded by an employer."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "health": 3,
+          "freedom": 1
+        },
+        "harmful": {
+          "freedom": -3,
+          "sharing": -1
+        }
+      },
+      "sources": [],
+      "steps": {
+        "fr": [
+          "👶 Un grand prématuré",
+          "🫧 Une poche protectrice",
+          "🌱 Il grandit"
+        ],
+        "en": [
+          "👶 A very early baby",
+          "🫧 A protective pouch",
+          "🌱 It grows"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/artificial-womb.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2041 : des couveuses pour nouveau-nés à l'hôpital",
+        "en": "A photo from today, not 2041: incubators for newborns in a hospital",
+        "credit": "Manu Dias / AGECOM, CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:UTI_Neonatal_-_Hospital_M%C3%A1rio_Dourado_Sobrinho_-_Irec%C3%AA_-_BA.jpg"
+      }
+    },
+    {
+      "id": "month-forecast",
+      "year": 2042,
+      "kind": "imagined",
+      "colour": "sun",
+      "artwork": "cloud",
+      "fr": {
+        "title": "La météo fiable un mois à l'avance",
+        "happened": "Les prévisions annoncent avec justesse tempêtes et sécheresses un mois à l'avance.",
+        "easy": "On connaît le temps un mois avant.",
+        "dilemma": "Se préparer ensemble, ou abandonner les plus exposés ?",
+        "helpful": {
+          "moments": [
+            "Un village est évacué calmement bien avant la crue.",
+            "Une agricultrice sème au bon moment et sauve son année."
+          ],
+          "prediction": "En 2052, les catastrophes météo font beaucoup moins de morts."
+        },
+        "harmful": {
+          "moments": [
+            "Un assureur résilie le contrat d'une famille avant la saison des tempêtes.",
+            "Des spéculateurs achètent le grain avant que les paysans sachent."
+          ],
+          "prediction": "En 2052, les zones à risque se vident, et ceux qui restent sont seuls.",
+          "repair": "Les prévisions sont publiques et l'assurance reste solidaire."
+        }
+      },
+      "en": {
+        "title": "Reliable weather a month ahead",
+        "happened": "Forecasts correctly announce storms and droughts a month in advance.",
+        "easy": "We know the weather a month early.",
+        "dilemma": "Prepare together, or abandon the most exposed?",
+        "helpful": {
+          "moments": [
+            "A village is calmly evacuated well before the flood.",
+            "A farmer sows at the right time and saves her year."
+          ],
+          "prediction": "By 2052, weather disasters kill far fewer people."
+        },
+        "harmful": {
+          "moments": [
+            "An insurer drops a family's contract before storm season.",
+            "Speculators buy up grain before farmers find out."
+          ],
+          "prediction": "By 2052, risky areas empty out and those who stay are alone.",
+          "repair": "Forecasts are public and insurance stays shared."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "health": 2,
+          "planet": 1,
+          "sharing": 1
+        },
+        "harmful": {
+          "sharing": -3,
+          "freedom": -1
+        }
+      },
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🛰️ Des satellites",
+          "🧠 Des calculs",
+          "📅 Un mois d'avance"
+        ],
+        "en": [
+          "🛰️ Satellites",
+          "🧠 Computing",
+          "📅 A month ahead"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/month-forecast.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2042 : des tempêtes vues par un satellite météo",
+        "en": "A photo from today, not 2042: storms seen by a weather satellite",
+        "credit": "NASA Goddard Space Flight Center from Greenbelt, MD, USA, Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Satellite_Eyes_First_Major_Atlantic_Hurricane_in_3_Years-_Gonzalo_(15521166396).jpg"
+      }
+    },
+    {
+      "id": "touch-presence",
+      "year": 2043,
+      "kind": "imagined",
+      "colour": "grape",
+      "artwork": "goggles",
+      "fr": {
+        "title": "La présence à distance avec le toucher",
+        "happened": "Des combinaisons légères permettent de se voir et de se toucher à distance.",
+        "easy": "On peut se serrer la main de très loin.",
+        "dilemma": "Rapprocher les gens, ou quitter le monde réel ?",
+        "helpful": {
+          "moments": [
+            "Un marin prend sa fille dans ses bras depuis le milieu de l'océan.",
+            "Un élève hospitalisé joue avec sa classe dans la cour."
+          ],
+          "prediction": "En 2053, la distance sépare beaucoup moins les familles."
+        },
+        "harmful": {
+          "moments": [
+            "Un jeune homme ne sort plus de sa chambre depuis des mois.",
+            "Une femme est harcelée par un inconnu qui semble la toucher."
+          ],
+          "prediction": "En 2053, beaucoup préfèrent un monde simulé à leurs voisins.",
+          "repair": "Des protections empêchent tout contact non voulu et les pauses sont encouragées."
+        }
+      },
+      "en": {
+        "title": "Distant presence with touch",
+        "happened": "Light suits let people see and touch each other from afar.",
+        "easy": "People can shake hands from very far away.",
+        "dilemma": "Bring people closer, or leave the real world?",
+        "helpful": {
+          "moments": [
+            "A sailor hugs his daughter from the middle of the ocean.",
+            "A pupil in hospital plays with his class in the yard."
+          ],
+          "prediction": "By 2053, distance separates families much less."
+        },
+        "harmful": {
+          "moments": [
+            "A young man has not left his room for months.",
+            "A woman is harassed by a stranger who seems to touch her."
+          ],
+          "prediction": "By 2053, many prefer a simulated world to their neighbours.",
+          "repair": "Safeguards block unwanted contact and breaks are encouraged."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "freedom": 1,
+          "sharing": 2
+        },
+        "harmful": {
+          "health": -3,
+          "sharing": -1
+        }
+      },
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🥽 Un casque",
+          "🧤 Des gants",
+          "🤝 Toucher à distance"
+        ],
+        "en": [
+          "🥽 A headset",
+          "🧤 Gloves",
+          "🤝 Touch from afar"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/touch-presence.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2043 : un casque de réalité virtuelle et des gants tactiles",
+        "en": "A photo from today, not 2043: a virtual reality headset and touch gloves",
+        "credit": "Airman 1st Class Colin Hollowell, Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Chief_Master_Sgt._Mark_Umfleet,_317th_Airlift_Wing_command_chief,_tests_HaptX_Gloves_Development_Kit_2_at_Dyess_Air_Force_Base,_Texas,_May_10,_2021.jpg"
+      }
+    },
+    {
+      "id": "ai-delegate",
+      "year": 2044,
+      "kind": "imagined",
+      "colour": "pink",
+      "artwork": "ballot",
+      "fr": {
+        "title": "Un délégué IA pour chaque citoyen",
+        "happened": "Chacun peut confier à une IA le soin de lire les lois et de proposer son vote.",
+        "easy": "Une IA aide à comprendre et à voter.",
+        "dilemma": "Participer plus, ou ne plus décider soi-même ?",
+        "helpful": {
+          "moments": [
+            "Une mère qui n'a jamais une heure libre fait enfin entendre son avis.",
+            "Un habitant comprend en cinq minutes une loi de deux cents pages."
+          ],
+          "prediction": "En 2054, bien plus de gens prennent part aux décisions locales."
+        },
+        "harmful": {
+          "moments": [
+            "Un électeur découvre que son délégué votait contre ce qu'il pense.",
+            "Des voisins ne se parlent plus : leurs machines négocient à leur place."
+          ],
+          "prediction": "En 2054, qui règle les délégués règle le pays.",
+          "repair": "Le vote final reste humain et les délégués sont contrôlés publiquement."
+        }
+      },
+      "en": {
+        "title": "An AI delegate for every citizen",
+        "happened": "Anyone can ask an AI to read the laws and suggest how to vote.",
+        "easy": "An AI helps you understand and vote.",
+        "dilemma": "Take part more, or stop deciding yourself?",
+        "helpful": {
+          "moments": [
+            "A mother with never a free hour finally has her say.",
+            "A resident grasps a two-hundred-page law in five minutes."
+          ],
+          "prediction": "By 2054, far more people take part in local decisions."
+        },
+        "harmful": {
+          "moments": [
+            "A voter finds his delegate voted against what he thinks.",
+            "Neighbours stop talking: their machines negotiate for them."
+          ],
+          "prediction": "By 2054, whoever tunes the delegates runs the country.",
+          "repair": "The final vote stays human and delegates are publicly checked."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "freedom": 3
+        },
+        "harmful": {
+          "freedom": -3,
+          "sharing": -1
+        }
+      },
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🙋 Tes valeurs",
+          "🤖 Ton délégué IA",
+          "🗳️ Il vote pour toi"
+        ],
+        "en": [
+          "🙋 Your values",
+          "🤖 Your AI delegate",
+          "🗳️ It votes for you"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/ai-delegate.jpg",
+        "fit": "contain",
+        "fr": "Photo d'aujourd'hui, pas de 2044 : une urne électronique",
+        "en": "A photo from today, not 2044: an electronic ballot box",
+        "credit": "Douglas W. Jones, CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:ES%26S_M100_precinct-count_ballot_scanner.jpg"
+      }
+    },
+    {
+      "id": "floating-towns",
+      "year": 2045,
+      "kind": "imagined",
+      "colour": "sky",
+      "artwork": "raft",
+      "fr": {
+        "title": "Des quartiers qui flottent",
+        "happened": "Face à la montée des eaux, des quartiers entiers sont construits pour flotter.",
+        "easy": "On construit des maisons qui flottent.",
+        "dilemma": "Un refuge pour tous, ou une arche pour les riches ?",
+        "helpful": {
+          "moments": [
+            "Une famille chassée par la mer retrouve un toit et ses voisins.",
+            "Une école flottante reste ouverte pendant l'inondation."
+          ],
+          "prediction": "En 2055, des communautés côtières restent ensemble sur l'eau."
+        },
+        "harmful": {
+          "moments": [
+            "Un pêcheur voit s'ancrer devant son port un quartier fermé où il n'entre pas.",
+            "Les déchets des plateformes abîment la baie."
+          ],
+          "prediction": "En 2055, les plus riches flottent et les autres reculent.",
+          "repair": "Les premiers logements vont aux déplacés et les rejets sont contrôlés."
+        }
+      },
+      "en": {
+        "title": "Neighbourhoods that float",
+        "happened": "Facing rising seas, whole neighbourhoods are built to float.",
+        "easy": "People build homes that float.",
+        "dilemma": "A refuge for all, or an ark for the rich?",
+        "helpful": {
+          "moments": [
+            "A family driven out by the sea finds a roof and its neighbours.",
+            "A floating school stays open during the flood."
+          ],
+          "prediction": "By 2055, coastal communities stay together on the water."
+        },
+        "harmful": {
+          "moments": [
+            "A fisher sees a gated district anchor off his harbour.",
+            "Waste from the platforms damages the bay."
+          ],
+          "prediction": "By 2055, the richest float and the rest retreat.",
+          "repair": "The first homes go to displaced people and discharges are checked."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "sharing": 2,
+          "health": 1,
+          "planet": 1
+        },
+        "harmful": {
+          "sharing": -3,
+          "planet": -2
+        }
+      },
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🌊 La mer monte",
+          "🏠 Maisons flottantes",
+          "⚓ Un quartier sur l'eau"
+        ],
+        "en": [
+          "🌊 Seas rise",
+          "🏠 Floating homes",
+          "⚓ A town on water"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/floating-towns.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2045 : des maisons flottantes",
+        "en": "A photo from today, not 2045: floating houses",
+        "credit": "Gabriele Giuseppini, CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Floating_Houses_on_Brigantijnkade_-_panoramio.jpg"
+      }
+    },
+    {
+      "id": "resource-ai",
+      "year": 2046,
+      "kind": "imagined",
+      "colour": "mint",
+      "artwork": "globe",
+      "fr": {
+        "title": "Une IA qui propose le partage du monde",
+        "happened": "Une IA mondiale suit l'eau, la nourriture et l'énergie, et propose comment les répartir.",
+        "easy": "Une IA conseille comment partager les ressources.",
+        "dilemma": "Un partage plus juste, ou un seul pouvoir ?",
+        "helpful": {
+          "moments": [
+            "Des vivres partent vers une région avant que la famine commence.",
+            "Deux pays évitent une guerre de l'eau grâce à des chiffres qu'ils acceptent."
+          ],
+          "prediction": "En 2056, le gaspillage recule et les crises sont vues venir."
+        },
+        "harmful": {
+          "moments": [
+            "Une région est coupée de livraisons à cause d'une donnée fausse.",
+            "Un peuple absent des données n'existe pas dans le partage."
+          ],
+          "prediction": "En 2056, personne n'ose contredire la machine qui répartit tout.",
+          "repair": "Les peuples gardent le dernier mot et peuvent corriger les données."
+        }
+      },
+      "en": {
+        "title": "An AI that proposes how to share the world",
+        "happened": "A global AI tracks water, food and energy and proposes how to share them.",
+        "easy": "An AI advises how to share resources.",
+        "dilemma": "Fairer sharing, or a single power?",
+        "helpful": {
+          "moments": [
+            "Food leaves for a region before famine begins.",
+            "Two countries avoid a water war thanks to figures both accept."
+          ],
+          "prediction": "By 2056, waste falls and crises are seen coming."
+        },
+        "harmful": {
+          "moments": [
+            "A region loses deliveries because of one false figure.",
+            "A people missing from the data do not exist in the sharing."
+          ],
+          "prediction": "By 2056, nobody dares contradict the machine that shares everything.",
+          "repair": "People keep the last word and can correct the data."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "planet": 2,
+          "sharing": 3
+        },
+        "harmful": {
+          "freedom": -3,
+          "sharing": -2
+        }
+      },
+      "sources": [],
+      "steps": {
+        "fr": [
+          "📊 L'eau, l'énergie, la nourriture",
+          "🧠 L'IA calcule",
+          "🤝 Un partage proposé"
+        ],
+        "en": [
+          "📊 Water, energy, food",
+          "🧠 AI computes",
+          "🤝 A proposed share"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/resource-ai.jpg",
+        "fit": "contain",
+        "fr": "Photo d'aujourd'hui, pas de 2046 : la Terre vue de l'espace",
+        "en": "A photo from today, not 2046: Earth seen from space",
+        "credit": "NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans, Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg"
+      }
+    }
+  ]
+}

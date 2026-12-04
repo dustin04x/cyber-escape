@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Musée de la Dernière Minute, maquette</title>
+<style>
+:root{--paper:#FFF8EC;--ink:#1B1340;--help:#0B7A4B;--harm:#B81D45;--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0}
+body{font-family:Outfit,"Nunito",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.45}
+#app{height:100dvh;max-width:560px;margin:auto;display:flex;flex-direction:column;gap:8px;padding:8px 12px calc(14px + env(safe-area-inset-bottom));overflow:hidden;position:relative}
+body.harmed{background:#E9E4EE}body.helped{background:#D6F7E4}
+button{font:inherit;font-weight:800;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:16px;cursor:pointer;min-height:44px;padding:6px 12px}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:4px solid #2438FF;outline-offset:2px}
+.big{min-height:60px;font-size:1.1rem;box-shadow:0 6px 0 var(--ink);flex:1}
+.big:active{transform:translateY(6px);box-shadow:none}
+.help{background:var(--help);color:#fff}.harm{background:var(--harm);color:#fff}
+header{display:flex;gap:6px;align-items:center}header b{flex:1;font-size:.9rem;line-height:1.1}
+header button{min-width:44px;font-size:.85rem;padding:4px 8px}header button[aria-pressed=true]{background:var(--ink);color:#fff}
+.rail{display:flex;gap:6px;overflow-x:auto;padding:2px;flex:none}
+.rail button{flex:none;border-width:2px;font-size:.85rem}
+.rail [data-s=h]{background:var(--help);color:#fff}.rail [data-s=x],.rail [data-s=r]{background:var(--harm);color:#fff}.rail [aria-current]{box-shadow:0 0 0 3px var(--ink)}
+.gauges{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:none;font-size:.75rem;font-weight:700}
+.bar{height:12px;border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);transition:width .6s var(--spring)}
+main{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.card{flex:1;min-height:0;overflow:auto;border:3px solid var(--ink);border-radius:20px;box-shadow:0 8px 0 var(--ink);padding:16px;touch-action:pan-y;position:relative;animation:drop .5s var(--spring);user-select:none}
+.year{font-size:clamp(3rem,16vw,5rem);font-weight:900;line-height:1}
+h1{font-size:1.5rem;line-height:1.15;margin:4px 0 10px}
+.art{float:right;width:84px;height:84px}
+.q{font-size:1.2rem;font-weight:800;margin-top:12px}
+.stamp{position:absolute;top:40%;left:50%;translate:-50% -50%;padding:10px 18px;border:4px solid var(--ink);border-radius:14px;font-weight:900;font-size:1.4rem;opacity:0;white-space:nowrap}
+.bar2{display:flex;gap:12px;flex:none}
+.ribbon{background:repeating-linear-gradient(45deg,#1B1340 0 10px,#35296a 10px 20px);color:#fff;font-weight:700;padding:4px 10px;border-radius:8px;font-size:.9rem}
+.panel{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:12px;margin-top:10px;animation:drop .5s var(--spring) both}
+.scene{flex:1;min-height:0;overflow:auto;padding:2px 4px 10px}
+.halves{display:flex;height:84px;margin:8px 0}
+.halves div{flex:1;border:3px solid var(--ink);transition:transform .6s}
+.halves div:first-child{clip-path:polygon(0 0,100% 0,84% 35%,100% 60%,86% 100%,0 100%);transform:rotate(-7deg) translateX(-10px)}
+.halves div:last-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,14% 60%,0 35%);transform:rotate(7deg) translateX(10px)}
+.halves.healed div{transform:none}
+.safe{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.dot{position:absolute;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);pointer-events:none;animation:fly 1.3s ease-out forwards}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.easy{font-size:1.2rem;line-height:1.8;letter-spacing:.02em}
+@keyframes drop{from{opacity:0;transform:translateY(-30px) scale(.96)}}
+@keyframes fly{to{transform:translate(var(--x),var(--y));opacity:0}}
+body.calm *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<p class="sr" role="status" id="say"></p>
+<script>
+// Sketch only: 4 of the 21 cards. Nothing is saved or sent.
+const T={fr:{name:"Musée de la Dernière Minute",tag:"Chaque succès a deux faces.",intro:"Pour chaque invention, choisis ce que l'humanité en fait.",play:"Jouer",help:"Aider l'humanité",harm:"La face sombre",hint:"Glisse la carte, ou utilise les boutons.",imag:"Scénario imaginé, pas un fait",ht:"Tu as fait fleurir cette invention",xt:"La face sombre l'emporte",who:"Qui est touché ?",by:"En 2036",act:"Tu peux encore agir",aim:"Bien visé.",else:"Ça aide ailleurs.",miss:"Utile, mais le dégât est ailleurs.",next:"Carte suivante",other:"Changer mon choix",end:"Mon 2046",frag:g=>`Un 2046 fragile : ${g} a souffert.`,good:"Un 2046 qui respire.",open:"Un 2046 à construire.",line:"Rien de tout cela n'est écrit. Les choix se font maintenant.",again:"Rejouer",easy:"Lecture facile",calm:"Calme",none:"Joue au moins une carte.",back:"Retour aux cartes",up:"en hausse",down:"en baisse",lang:"EN",proto:"Maquette, contenu provisoire (4 cartes sur 21)",G:["Santé","Planète","Libertés","Partage"],S:["Protéger les personnes","Limites pour la planète","Règles et contrôles","Ouvrir à tous"]},
+en:{name:"The Last Minute Museum",tag:"Every success has two sides.",intro:"For each invention, choose what humanity does with it.",play:"Play",help:"Help humanity",harm:"The dark side",hint:"Drag the card, or use the buttons.",imag:"Imagined scenario, not a fact",ht:"You made this invention bloom",xt:"The dark side wins",who:"Who is affected?",by:"By 2036",act:"You can still act",aim:"Well aimed.",else:"It helps elsewhere.",miss:"Useful, but the damage is elsewhere.",next:"Next card",other:"Change my choice",end:"My 2046",frag:g=>`A fragile 2046: ${g} suffered.`,good:"A 2046 that breathes.",open:"A 2046 still to build.",line:"None of this is written. The choices are made now.",again:"Play again",easy:"Easy reading",calm:"Calm",none:"Play at least one card.",back:"Back to the cards",up:"up",down:"down",lang:"FR",proto:"Mockup, placeholder content (4 of 21 cards)",G:["Health","Planet","Freedom","Fairness"],S:["Protect people","Limits for the planet","Rules and checks","Open to all"]}};
+const C=[
+{y:2006,c:"#6CC8FF",e:[[1,0,1,2],[-2,0,-3,0]],art:'<circle cx="30" cy="40" r="16"/><circle cx="150" cy="50" r="22"/><circle cx="90" cy="150" r="28"/><path d="M30 40L150 50L90 150Z" fill="none"/>',
+fr:["Le réseau social pour tous","En 2006, Facebook s'ouvre à toute personne d'au moins 13 ans qui a une adresse e-mail.","En 2006, presque tout le monde peut s'inscrire sur Facebook.","Relier les gens, ou capter leur attention ?",["Des familles éloignées se parlent chaque jour.","Un quartier trouve en une heure des bras pour aider après une inondation."],"Des réseaux gérés par leurs membres mettent en avant l'entraide.",["Une adolescente ne dort plus à cause de messages qui la visent.","Un habitant ne voit plus que des nouvelles qui confirment sa peur."],"Beaucoup de gens ne savent plus quelle information croire.","On peut choisir son fil, signaler vite et protéger les plus jeunes."],
+en:["A social network for everyone","In 2006, Facebook opened to anyone aged 13 or over with an email address.","In 2006, almost anyone could join Facebook.","Connect people, or capture their attention?",["Families far apart talk every day.","A neighbourhood finds helpers within an hour after a flood."],"Member-run networks put mutual help ahead of anger.",["A teenager stops sleeping because of messages aimed at her.","A man only sees news that feeds his fear."],"Many people no longer know which information to believe.","People can choose their feed, report quickly and protect the young."]},
+{y:2012,c:"#C8EE52",e:[[3,1,0,0],[0,0,-2,-3]],art:'<path d="M60 10C170 70 30 130 140 190M140 10C30 70 170 130 60 190M70 40H130M70 100H130M70 160H130" fill="none"/>',
+fr:["CRISPR, les ciseaux à ADN","En 2012, Charpentier et Doudna montrent qu'on peut reprogrammer un outil bactérien pour couper l'ADN à l'endroit choisi.","En 2012, on apprend à couper l'ADN à un endroit précis.","Corriger une maladie, ou fabriquer des inégalités ?",["Un enfant grandit sans la maladie qui touchait sa famille.","Un riz résiste à la sécheresse et nourrit un village."],"Plusieurs maladies héréditaires se soignent à un prix payable.",["Des parents se sentent obligés de payer pour des enfants « améliorés ».","Une personne est refusée à cause de ses gènes."],"La société se divise entre génomes choisis et génomes subis.","La loi interdit la discrimination génétique."],
+en:["CRISPR, scissors for DNA","In 2012, Charpentier and Doudna showed a bacterial tool can be reprogrammed to cut DNA at a chosen spot.","In 2012, we learned to cut DNA at a precise spot.","Fix a disease, or build new inequalities?",["A child grows up free of the family disease.","A rice resists drought and feeds a village."],"Several inherited diseases are treated at a payable price.",["Parents feel pushed to pay for 'improved' children.","A person is turned down because of their genes."],"Society splits between chosen and inherited genomes.","Law bans genetic discrimination."]},
+{y:2022,c:"#FFC933",e:[[0,3,0,1],[0,-3,-2,0]],art:'<ellipse cx="100" cy="100" rx="85" ry="32" fill="none"/><ellipse cx="100" cy="100" rx="85" ry="32" fill="none" transform="rotate(60 100 100)"/><ellipse cx="100" cy="100" rx="85" ry="32" fill="none" transform="rotate(120 100 100)"/><circle cx="100" cy="100" r="18"/>',
+fr:["La fusion franchit un seuil","Le 5 décembre 2022, un tir laser de 2,05 MJ produit 3,15 MJ par fusion. L'installation consomme bien plus.","En 2022, une expérience rend plus d'énergie que le laser n'en envoie.","Une énergie pour tous, ou une puissance pour quelques-uns ?",["Une ville ferme sa dernière centrale à charbon.","De l'eau de mer devient potable à bas coût."],"Les premiers prototypes promettent une électricité propre à partager.",["Une région attend toujours l'électricité promise.","Des familles vivent avec la peur d'une nouvelle course aux armes."],"Quelques États gardent le savoir et s'en servent pour dominer.","Des traités réservent ce savoir à la paix."],
+en:["Fusion crosses a threshold","On 5 December 2022, a 2.05 MJ laser shot produced 3.15 MJ of fusion energy. The facility used far more.","In 2022, a test gave out more energy than the laser sent in.","Energy for all, or power for a few?",["A city shuts its last coal plant.","Sea water becomes drinkable at low cost."],"The first prototypes promise clean power to share.",["A region is still waiting for the promised power.","Families fear a new arms race."],"A few states hold the knowledge and use it to dominate.","Treaties keep this knowledge for peace."]},
+{y:2026,c:"#FF8A70",e:[[0,1,0,2],[0,-2,0,-2]],art:'<circle cx="100" cy="100" r="70"/><circle cx="75" cy="75" r="14" fill="none"/><circle cx="125" cy="125" r="22" fill="none"/>',
+fr:["Des humains autour de la Lune","En avril 2026, les quatre astronautes d'Artemis II contournent la Lune sans s'y poser.","En 2026, quatre personnes font le tour de la Lune.","Une aventure commune, ou une nouvelle conquête ?",["Des enfants du monde entier suivent le même direct.","Un recyclage d'eau pensé pour l'espace sert dans le désert."],"Une base lunaire de recherche est partagée entre de nombreux pays.",["Des pays se disputent les mêmes zones lunaires.","Un hôpital manque de moyens pendant qu'on finance le prestige."],"La Lune devient un nouveau terrain de rivalités.","Un accord commun partage les ressources."],
+en:["Humans around the Moon","In April 2026, the four Artemis II astronauts flew past the Moon without landing.","In 2026, four people flew around the Moon.","A shared adventure, or a new conquest?",["Children everywhere watch the same broadcast.","Water recycling designed for space is used in the desert."],"A lunar research base is shared by many countries.",["Countries fight over the same lunar areas.","A hospital goes short while prestige is funded."],"The Moon is a new ground for rivalry.","A common agreement shares resources."]}];
+let L="fr",view="start",i=0,easy=false,calm=matchMedia("(prefers-reduced-motion:reduce)").matches,ch={},shown=0;
+const app=document.getElementById("app"),t=()=>T[L];
+function values(){return [0,1,2,3].map(g=>{let s=0;C.forEach((c,k)=>{const p=ch[k];if(!p)return;const e=c.e[p.s==="h"?0:1][g];s+=e;if(p.fix===g)s+=Math.ceil(Math.abs(Math.min(0,e))/2)});return Math.round(Math.max(0,Math.min(100,50+s*42/C.length)))})}
+const gauges=()=>`<div class="gauges">${values().map((v,g)=>`<div>${t().G[g]} ${v}<div class="bar" role="meter" aria-label="${t().G[g]}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}"><i style="width:${v}%"></i></div></div>`).join("")}</div>`;
+const head=()=>`<header><b>${t().name}</b><button data-a="lang">${t().lang}</button><button data-a="easy" aria-pressed="${easy}">${t().easy}</button><button data-a="calm" aria-pressed="${calm}">${t().calm}</button></header>`;
+const rail=()=>`<nav class="rail" aria-label="2006 - 2046">${C.map((c,k)=>`<button data-a="go" data-k="${k}" data-s="${ch[k]?(ch[k].fix!=null?"r":ch[k].s):""}" ${k===i&&view==="card"?'aria-current="step"':""}>${c.y}${ch[k]?(ch[k].s==="h"?" +":" !"):""}</button>`).join("")}<button data-a="end">${t().end}</button></nav>`;
+const desc=(k,s)=>C[k].e[s].map((v,g)=>v?`${t().G[g]} ${v>0?t().up:t().down}`:"").filter(Boolean).join(", ");
+function render(focus){
+ document.documentElement.lang=L;document.body.className=[easy?"easy":"",calm?"calm":""].join(" ");
+ let h=head();
+ if(view==="start")h+=`<main><div class="card" style="background:#FFC933;text-align:center"><div class="year">2006<br>2046</div><h1 tabindex="-1">${t().tag}</h1><p>${t().intro}</p><p style="margin-top:14px;font-size:.9rem">${t().proto}</p></div><div class="bar2"><button class="big help" data-a="start">${t().play}</button></div></main>`;
+ else if(view==="end"){const v=values(),n=Object.keys(ch).length,min=Math.min(...v);
+  const title=!n?t().none:min<35?t().frag(t().G[v.indexOf(min)]):min>=60?t().good:t().open;
+  h+=rail()+gauges()+`<main><div class="scene"><div class="year">2046</div><h1 tabindex="-1">${title}</h1><svg viewBox="0 0 200 130" width="100%" height="140" aria-hidden="true" stroke="#1B1340" stroke-width="3"><circle cx="100" cy="150" r="115" fill="#6CC8FF"/><ellipse cx="100" cy="82" rx="${20+v[1]*.6}" ry="${8+v[1]*.2}" fill="#5FE0A8"/>${[40,70,100,130,160].map((x,k)=>`<rect x="${x-9}" y="${k%2?52:60}" width="18" height="22" fill="${v[0]>k*20?"#FFC933":"#fff"}"/>`).join("")}</svg><div class="tiles">${C.map((c,k)=>`<button data-a="go" data-k="${k}" style="background:${c.c}">${c.y}<br><small>${ch[k]?(ch[k].s==="h"?t().help:t().harm):"?"}</small></button>`).join("")}</div><p class="panel">${t().line}</p></div><div class="bar2"><button class="big" data-a="again">${t().again}</button><button class="big" data-a="go" data-k="${i}">${t().back}</button></div></main>`}
+ else{const c=C[i],d=c[L],p=ch[i];h+=rail()+gauges();
+  if(!p)h+=`<main><article class="card" style="background:${c.c}"><svg class="art" viewBox="0 0 200 200" fill="#fff" stroke="#1B1340" stroke-width="7" aria-hidden="true">${c.art}</svg><div class="year">${c.y}</div><h1 tabindex="-1">${d[0]}</h1><p>${easy?d[2]:d[1]}</p><p class="q">${d[3]}</p><p style="font-size:.85rem;margin-top:8px">${t().hint}</p><div class="stamp" aria-hidden="true"></div></article><div class="bar2"><button class="big harm" data-a="x" aria-label="${t().harm}. ${desc(i,1)}">&#10007; ${t().harm}</button><button class="big help" data-a="h" aria-label="${t().help}. ${desc(i,0)}">${t().help} &#10003;</button></div></main>`;
+  else{const good=p.s==="h";document.body.classList.add(good?"helped":"harmed");
+   const mom=good?d[4]:d[6],count=good?(easy?1:mom.length):shown,open=good||shown>=mom.length;
+   h+=`<main><div class="scene"><div class="ribbon">${t().imag}</div><h1 tabindex="-1" style="margin-top:8px">${good?t().ht:t().xt}</h1>`;
+   h+=good?`<svg viewBox="0 0 200 200" width="100%" height="120" fill="${c.c}" stroke="#1B1340" stroke-width="6" aria-hidden="true" style="animation:drop .9s var(--spring)">${c.art}</svg>`:`<div class="halves ${p.fix!=null?"healed":""}" aria-hidden="true"><div style="background:${c.c}"></div><div style="background:${c.c}"></div></div>`;
+   h+=mom.slice(0,count).map((m,k)=>`<p class="panel" style="animation-delay:${good?k*.35:0}s">${m}</p>`).join("");
+   if(!good&&!open)h+=`<button class="big" data-a="who" style="width:100%;margin-top:12px">${t().who}</button>`;
+   if(open){h+=`<div class="panel" style="background:${good?c.c:"#fff"}"><b>${t().by}</b><p>${good?d[5]:d[7]}</p></div>`;
+    if(!good){if(p.fix==null)h+=`<div class="panel"><b>${t().act}</b><div class="safe">${t().S.map((s,g)=>`<button data-a="fix" data-k="${g}">${s}</button>`).join("")}</div></div>`;
+     else{const e=c.e[1];const msg=e[p.fix]===0?t().miss:e[p.fix]===Math.min(...e)?t().aim:t().else;h+=`<div class="panel"><b>${msg}</b><p>${d[8]}</p></div>`}}}
+   h+=`</div><div class="bar2"><button class="big" data-a="undo">${t().other}</button><button class="big ${good?"help":""}" data-a="next">${t().next}</button></div></main>`}}
+ app.innerHTML=h;
+ if(focus)app.querySelector("h1")?.focus({preventScroll:true});
+ const card=app.querySelector("article.card");if(card)drag(card);
+}
+function drag(el){let x0=null,dx=0;const st=el.querySelector(".stamp");
+ el.onpointerdown=e=>{x0=e.clientX;dx=0;el.setPointerCapture(e.pointerId)};
+ el.onpointermove=e=>{if(x0==null)return;dx=e.clientX-x0;const r=dx>0;if(!calm)el.style.transform=`translateX(${dx}px) rotate(${Math.max(-10,Math.min(10,dx/20))}deg)`;st.textContent=r?t().help:t().harm;st.style.background=r?"#D6F7E4":"#FFD6DF";st.style.opacity=Math.min(1,Math.abs(dx)/90)};
+ el.onpointerup=el.onpointercancel=e=>{if(x0==null)return;x0=null;if(e.type==="pointerup"&&Math.abs(dx)>el.offsetWidth*.3)choose(dx>0?"h":"x");else{el.style.transition="transform .4s var(--spring)";el.style.transform="";st.style.opacity=0;setTimeout(()=>el.style.transition="",400)}}}
+function choose(s){ch[i]={s};shown=0;render(true);document.getElementById("say").textContent=(s==="h"?t().ht:t().xt)+". "+desc(i,s==="h"?0:1);if(s==="h"&&!calm)confetti()}
+function confetti(){const col=["#FFC933","#FF8A70","#6CC8FF","#5FE0A8","#C3A6FF","#FF9ED1"];for(let k=0;k<40;k++){const d=document.createElement("i");d.className="dot";d.style.cssText=`left:50%;top:45%;background:${col[k%6]};--x:${(Math.random()-.5)*460}px;--y:${(Math.random()-.7)*520}px`;app.append(d);setTimeout(()=>d.remove(),1400)}}
+app.onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,k=+b.dataset.k;
+ if(a==="lang")L=L==="fr"?"en":"fr";else if(a==="easy")easy=!easy;else if(a==="calm")calm=!calm;
+ else if(a==="h"||a==="x")return choose(a);
+ else if(a==="start")view="card";else if(a==="end")view="end";
+ else if(a==="go"){view="card";i=k;shown=9}
+ else if(a==="who")shown++;else if(a==="fix")ch[i].fix=k;else if(a==="undo")delete ch[i];
+ else if(a==="again"){ch={};i=0;view="start"}
+ else if(a==="next"){const n=C.findIndex((_,j)=>!ch[j]);if(n<0)view="end";else i=C.findIndex((_,j)=>j>i&&!ch[j])>=0?C.findIndex((_,j)=>j>i&&!ch[j]):n}
+ const keep=["who","fix","lang","easy","calm"].includes(a),sc=app.querySelector(".scene")?.scrollTop;
+ render(!keep);if(keep){const s=app.querySelector(".scene");if(s)s.scrollTop=a==="who"||a==="fix"?s.scrollHeight:sc;
+  (app.querySelector(`[data-a="${a}"]`)||app.querySelector(a==="who"?'[data-a="fix"]':'[data-a="next"]'))?.focus({preventScroll:true})}};
+document.addEventListener("keydown",e=>{const d={ArrowLeft:"x",ArrowRight:"h"}[e.key];if(d&&view==="card"&&!ch[i]){const b=app.querySelector(`[data-a="${d}"]`);if(b){e.preventDefault();b.focus()}}});
+render();
+</script>
+</body>
+</html>

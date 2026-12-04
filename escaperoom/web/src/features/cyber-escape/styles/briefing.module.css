@@ -1,0 +1,167 @@
+.main {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  max-width: var(--ce-max-width);
+  margin: 0 auto;
+  padding: 32px 24px;
+  align-items: start;
+}
+
+.dossier {
+  grid-column: span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.dossier::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid var(--color-border);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.4);
+}
+
+.chain {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dossierTitle {
+  margin-top: 4px;
+}
+
+.sectionTitle {
+  color: var(--color-text-primary);
+}
+
+.rules {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--color-text-primary);
+  font-family: var(--ce-font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.rules li {
+  overflow-wrap: anywhere;
+  padding-left: 14px;
+  position: relative;
+}
+
+.rules li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--color-accent-secondary);
+}
+
+.missionList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mission {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid var(--color-border);
+  border-left: 2px solid var(--color-text-muted);
+  border-radius: var(--ce-border-radius);
+  background: var(--color-background-secondary);
+  padding: 16px;
+  transition:
+    border-color var(--ce-state-change),
+    background-color var(--ce-state-change);
+}
+
+.mission:hover {
+  background: var(--color-surface-elevated);
+}
+
+.green {
+  border-left-color: var(--color-accent-primary);
+}
+
+.amber {
+  border-left-color: var(--color-accent-secondary);
+}
+
+.red {
+  border-left-color: var(--color-status-error);
+}
+
+.missionTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.missionDiscipline {
+  color: #5c6e46;
+  font-family: var(--ce-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.missionBlurb {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.chainFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 12px;
+}
+
+.sessionPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.redacted {
+  background: #1d221d;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+@media (max-width: 1024px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dossier,
+  .chain {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .main {
+    padding: 16px;
+  }
+
+  .dossier {
+    padding: 16px;
+  }
+}

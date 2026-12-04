@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Musée de la Dernière Minute (maquette)</title>
+<style>
+:root{--sky1:#0b1a4a;--sky2:#1d3a8a;--yellow:#f7d774;--cream:#fff6d8;--ink:#070d2b;--violet:#c9bcff;--ok:#7ee0c3;--lx:30%;--ly:50%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font:18px/1.55 ui-rounded,"Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;background:linear-gradient(180deg,var(--sky1),var(--sky2));transition:background .6s}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--yellow);color:var(--ink);padding:8px;z-index:99}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 20px}
+header h1{font-size:1.1rem;margin:0;flex:1;min-width:200px;letter-spacing:.02em}
+.tog{background:transparent;border:2px solid var(--yellow);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:44px}
+.tog[aria-pressed=true]{background:var(--yellow);color:var(--ink)}
+.watch{font-variant-numeric:tabular-nums;color:var(--yellow)}
+main{max-width:1100px;margin:0 auto;padding:0 20px 80px}
+.btn{background:var(--yellow);color:var(--ink);border:0;border-radius:14px;padding:12px 22px;font-weight:700;cursor:pointer;min-height:48px}
+.btn.alt{background:transparent;color:var(--yellow);border:2px solid var(--yellow)}
+#intro{text-align:center;padding:40px 0}
+#intro h2{font-size:clamp(1.8rem,5vw,3rem);margin:.4em 0;line-height:1.15}
+#intro p{max-width:34em;margin:.5em auto 1.4em}
+.lune{width:140px;height:140px;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(3deg)}}
+.hidden{display:none!important}
+.tours{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.tours span{opacity:.85}
+#stage{position:relative;height:340px;overflow:hidden;border-radius:22px;border:2px solid rgba(247,215,116,.35);background:radial-gradient(ellipse at 50% 120%,rgba(126,224,195,.18),transparent 60%),rgba(3,8,30,.55);touch-action:pan-y}
+#track{position:absolute;inset:0}
+#floor{position:absolute;left:3%;right:3%;bottom:46px;height:3px;background:repeating-linear-gradient(90deg,var(--yellow) 0 2px,transparent 2px 14px);opacity:.6}
+.node{position:absolute;transform:translateX(-50%);width:104px;text-align:center;background:none;border:0;cursor:pointer;padding:4px;border-radius:14px;filter:blur(2px);opacity:.45;transition:filter .3s,opacity .3s}
+.node.lit,.node:focus-visible,.easy .node{filter:none;opacity:1}
+.node .orb{display:block;margin:0 auto 4px;width:46px;height:46px;border-radius:50%;background:var(--cream);color:var(--ink);font-weight:800;line-height:46px;font-size:.8rem}
+.node.fic .orb{background:var(--violet)}
+.node.kept .orb{box-shadow:0 0 0 4px var(--yellow),0 0 22px var(--yellow)}
+.node small{display:block;font-size:.78rem;line-height:1.2;color:var(--cream)}
+.node.tour .orb{outline:3px dashed var(--ok)}
+#dark{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 150px at var(--lx) var(--ly),transparent 0,transparent 55%,rgba(3,6,22,.93) 100%)}
+.easy #dark{display:none}
+#lamp{position:absolute;left:var(--lx);top:var(--ly);width:30px;height:30px;margin:-15px;border-radius:50%;background:var(--yellow);box-shadow:0 0 30px 10px rgba(247,215,116,.5);pointer-events:none}
+.easy #lamp{display:none}
+.yearbar{display:flex;gap:14px;align-items:center;margin:14px 0}
+.yearbar output{font-size:2rem;font-weight:800;color:var(--yellow);min-width:3.2em}
+.yearbar input{flex:1;accent-color:var(--yellow);height:44px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem;opacity:.9}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--cream);margin-right:6px}.dot.f{background:var(--violet)}
+dialog{width:min(720px,94vw);max-height:92vh;overflow:auto;border:3px solid var(--yellow);border-radius:24px;background:var(--ink);color:var(--cream);padding:0}
+dialog::backdrop{background:rgba(2,5,20,.8)}
+.card{padding:22px 26px 26px}
+.card h3{margin:.2em 0;font-size:1.6rem}
+.badge{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:800;background:var(--cream);color:var(--ink)}
+.badge.f{background:var(--violet)}
+.plaque{font-size:1.15rem;background:rgba(255,246,216,.07);border-radius:16px;padding:14px 18px}
+.gap{display:inline-block;min-width:4.5em;background:rgba(247,215,116,.18);border-radius:8px;text-align:center;letter-spacing:.1em;color:var(--yellow)}
+.gap.done{letter-spacing:0;background:var(--yellow);color:var(--ink);font-weight:700;padding:0 8px}
+.say{display:flex;gap:12px;align-items:flex-start;margin:12px 0}.say svg{flex:0 0 52px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.opts button{background:transparent;border:2px solid var(--yellow);border-radius:12px;padding:8px 16px;cursor:pointer;min-height:44px}
+.opts button:hover{background:rgba(247,215,116,.2)}
+.fake{border-left:4px solid var(--violet);padding-left:12px;color:var(--violet)}
+.back{background:#14122e;border:2px dashed var(--violet);border-radius:16px;padding:12px 18px;margin:12px 0;color:#e6e0ff}
+.src{font-size:.85rem;opacity:.8}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.machine{border:2px solid rgba(247,215,116,.4);border-radius:16px;padding:14px;margin:12px 0}
+.bar{position:relative;height:40px;border-radius:10px;background:rgba(255,246,216,.1);margin:10px 0}
+.zone{position:absolute;left:44%;width:12%;top:0;bottom:0;background:rgba(126,224,195,.35);border-radius:8px}
+.mark{position:absolute;top:2px;bottom:2px;width:10px;margin-left:-5px;border-radius:5px;background:var(--yellow)}
+.machine select{background:var(--ink);border:2px solid var(--yellow);border-radius:10px;padding:8px;min-height:44px}
+.machine label{display:block;margin:6px 0}
+#cap{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:#000c;color:#fff;padding:6px 16px;border-radius:10px;font-style:italic;min-height:0}
+#cap:empty{display:none}
+#carnet{margin-top:28px;border-top:2px dashed rgba(247,215,116,.4);padding-top:18px}
+.sheet{background:var(--cream);color:var(--ink);border-radius:6px;padding:22px 26px;max-width:560px;transform:rotate(-.6deg);box-shadow:0 10px 30px #0008}
+.sheet h3{margin:0 0 6px}.sheet ul{padding-left:1.1em}
+.sheet code{background:#0b1a4a22;padding:2px 8px;border-radius:6px;word-break:break-all}
+.note{font-size:.85rem;opacity:.75;margin-top:30px}
+.pill{font-size:.85rem;border:2px solid var(--ok);color:var(--ok);border-radius:999px;padding:4px 12px}
+.pill.on{background:var(--ok);color:var(--ink)}
+.node.cold{opacity:.3}
+.node small.cnt{color:var(--yellow);font-weight:700}
+.easy .node.cold{opacity:1}
+.ask{border-top:1px dashed rgba(247,215,116,.4);margin-top:14px;padding-top:10px}
+.ask input{background:var(--ink);border:2px solid var(--yellow);border-radius:10px;padding:8px 12px;min-height:44px;width:min(100%,360px)}
+.ask input:disabled,.btn:disabled{opacity:.5;cursor:not-allowed}
+.ai{font-size:.8rem;margin-left:8px;color:var(--ok)}
+.line{margin:8px 0;padding:8px 12px;border-radius:12px;background:rgba(255,246,216,.07)}
+.line b{color:var(--yellow)}.line.sh b{color:var(--violet)}
+.stamp{display:block;font-size:.82rem;opacity:.9;margin-top:2px}
+.stamp.n{color:var(--ok)}.stamp.f{color:var(--violet)}.stamp.b{color:#ffb4a2}
+#ainote{font-size:.85rem;max-width:44em;margin:0 auto 10px;padding:8px 14px;border:1px solid var(--ok);border-radius:12px}
+#lettre .line{background:var(--cream);color:var(--ink);white-space:pre-line}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff}header,#stage,.yearbar,.tours,.legend,#intro,.noprint,.note{display:none!important}.sheet{transform:none;box-shadow:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-k="skip">Aller au contenu</a>
+<header>
+  <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="54" r="40" fill="#f7d774"/><rect x="42" y="6" width="16" height="12" rx="3" fill="#fff6d8"/><circle cx="36" cy="46" r="5" fill="#070d2b"/><circle cx="64" cy="46" r="5" fill="#070d2b"/><path d="M36 66q14 12 28 0" stroke="#070d2b" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+  <h1 data-k="name">Musée de la Dernière Minute</h1>
+  <span class="watch" role="timer" aria-label="durée de visite" id="watch">00:00</span>
+  <button class="tog" id="tEasy" aria-pressed="false" data-k="easy">Lire facilement</button>
+  <span class="pill" id="mode" role="status">Souvenirs pré-écrits</span>
+  <button class="tog" id="tAI" aria-pressed="false">IA : non</button>
+  <span class="pill" id="cmode" role="status">Mémoire locale</span>
+  <button class="tog" id="tCol" aria-pressed="false">Mémoire collective : non</button>
+  <button class="tog" id="tSound" aria-pressed="false" data-k="sound">Son : non</button>
+  <button class="tog" id="tLang" lang="en" aria-label="Switch to English">EN</button>
+</header>
+<main id="main">
+  <section id="intro">
+    <svg class="lune" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="54" r="40" fill="#f7d774"/><circle cx="30" cy="70" r="7" fill="#e9c35c"/><circle cx="72" cy="72" r="5" fill="#e9c35c"/><circle cx="72" cy="36" r="6" fill="#e9c35c"/><rect x="42" y="6" width="16" height="12" rx="3" fill="#fff6d8"/><circle cx="38" cy="48" r="5" fill="#070d2b"/><circle cx="62" cy="48" r="5" fill="#070d2b"/><path d="M38 64q12 10 24 0" stroke="#070d2b" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+    <h2 data-k="h2">Vos souvenirs de 2046 s'effacent.</h2>
+    <p data-k="introp">Je suis Lune. Il nous reste quelques minutes pour retrouver ce que nous avons vu. Éclairez le couloir, complétez les souvenirs qui manquent, touchez aux machines. Ce qui est gardé reste dans votre carnet.</p>
+    <button class="btn" id="enter" data-k="enter">Entrer dans le couloir</button>
+    <p data-k="introAI">Trois conservateurs vivent ici : Lune, l'Ombre et Bricole. Réveillez-les avec le bouton IA pour leur parler. Sans IA, le musée marche quand même avec des souvenirs pré-écrits.</p>
+    <p class="src" data-k="intronote">Tout fonctionne sans le son, au clavier et sur téléphone.</p>
+  </section>
+
+  <section id="hall" class="hidden">
+    <div class="tours" role="group" aria-label="Parcours guidés">
+      <span data-k="tours">Parcours guidés avec Lune :</span>
+      <button class="tog" data-tour="express" data-k="tExpress">Express (3 étapes)</button>
+      <button class="tog" data-tour="ciel" data-k="tSky">Ciel (2 étapes)</button>
+      <button class="tog" data-tour="" data-k="tFree">Libre</button>
+    </div>
+    <div id="stage" aria-label="Couloir des années, 2006 à 2046">
+      <div id="track"></div><div id="floor"></div><div id="dark"></div><div id="lamp"></div>
+    </div>
+    <div class="yearbar">
+      <label for="year" class="src" data-k="walk">Avancer dans le temps</label>
+      <input id="year" type="range" min="2006" max="2046" value="2006" aria-describedby="yout">
+      <output id="yout" for="year">2006</output>
+    </div>
+    <p id="ainote" class="hidden" role="status"></p>
+    <div class="legend"><span><i class="dot"></i><span data-k="real">Histoire réelle (2006 à 2026)</span></span><span><i class="dot f"></i><span data-k="fic">Fiction imaginée (2027 à 2046)</span></span></div>
+    <div id="carnet">
+      <h2 data-k="carnetH">Votre carnet</h2>
+      <div class="sheet" id="sheet"></div>
+      <div class="row noprint"><button class="btn alt" id="copy" data-k="copy">Copier le lien du carnet</button><button class="btn alt" id="print" data-k="print">Imprimer ou enregistrer en PDF</button><button class="btn" id="letter" data-k="letterBtn">Écrire ma lettre de 2046</button></div>
+      <div id="lettre" role="status"></div>
+    </div>
+  </section>
+  <p class="note" data-k="mocknote">Maquette : 6 des 12 pièces, une machine complète (DART), l'atelier simplifié. Jamais ouverte dans un navigateur par son auteur au moment de l'écriture. Aucun appel réseau, aucune ressource externe.</p>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><div class="card" id="card"></div></dialog>
+<div id="cap" role="status" aria-live="polite"></div>
+
+<script>
+const UI={fr:{skip:"Aller au contenu",name:"Musée de la Dernière Minute",easy:"Lire facilement",sound:s=>"Son : "+(s?"oui":"non"),h2:"Vos souvenirs de 2046 s'effacent.",introp:"Je suis Lune. Il nous reste quelques minutes pour retrouver ce que nous avons vu. Éclairez le couloir, complétez les souvenirs qui manquent, touchez aux machines. Ce qui est gardé reste dans votre carnet.",enter:"Entrer dans le couloir",intronote:"Tout fonctionne sans le son, au clavier et sur téléphone. Rien n'est envoyé ni enregistré hors de votre appareil.",tours:"Parcours guidés avec Lune :",tExpress:"Express (3 étapes)",tSky:"Ciel (2 étapes)",tFree:"Libre",walk:"Avancer dans le temps",real:"Histoire réelle (2006 à 2026)",fic:"Fiction imaginée (2027 à 2046)",carnetH:"Votre carnet",copy:"Copier le lien du carnet",print:"Imprimer ou enregistrer en PDF",mocknote:"Maquette : 6 des 12 pièces, la machine DART, l'atelier simplifié. Les conservateurs IA (Lune, l'Ombre, Bricole), les compteurs de la mémoire collective et la salle des visiteurs sont simulés dans la page : aucun appel réseau, aucune base de données, aucune ressource externe. Jamais ouverte dans un navigateur par son auteur au moment de l'écriture.",
+ bReal:"RÉEL",bFic:"FICTION, imaginé pour la Nuit de l'Info 2026",missing:"Il me manque un mot. Lequel ?",fake:(s,t)=>`Faux souvenir : « ${s} ». En vrai : « ${t} ».`,good:"Ça me revient !",back:"Retourner la lune (face cachée)",front:"Revenir à la face lumineuse",keep:"Garder dans mon carnet",kept:"Gardé dans le carnet",close:"Fermer",next:"Étape suivante",tourEnd:"Fin du parcours",src:"Sources : ",cl:"Souvenir complété.",
+ dartH:"Machine : dévier Dimorphos",dartP:"Visez la zone verte puis lancez. Au clavier, réglez la visée avec les flèches.",aim:"Visée",fire:"Impact",dartR:m=>`Orbite raccourcie de ${m} minutes. La vraie mission : environ 33.`,
+ atH:"Atelier Lépine : votre invention",mat:"Matière",ges:"Geste",need:"Besoin",makeIt:"Fabriquer",atName:(m,g,b)=>`Machine à ${g} en ${m} pour ${b}`,atOk:"Plaque ajoutée à votre carnet (fiction).",
+ sheetT:"Carnet de visite",kept0:"Aucun souvenir gardé pour l'instant.",keptN:n=>`${n} souvenir(s) gardé(s) sur 6 dans cette maquette.`,fakeH:"Collection des faux souvenirs",fake0:"Aucun. Votre mémoire est impeccable, ou vous n'avez pas encore essayé.",inv:"Votre invention de 2032",time:"Durée",code:"Code du carnet",capChime:"[carillon aigu]",capTick:"[tic-tac doux]",replay:"Visite rejouée depuis un code.",copied:"Lien copié.",
+ introAI:"Trois conservateurs vivent ici : Lune, l'Ombre et Bricole. Réveillez-les avec le bouton IA pour leur parler. Sans IA, le musée marche quand même avec des souvenirs pré-écrits.",
+ ai:s=>"IA : "+(s?"oui":"non"),modeOff:"Souvenirs pré-écrits",modeOn:"IA simulée (maquette)",aiNote:"Vos questions libres et vos inventions seraient envoyées à un service d'IA (Microsoft Foundry) puis oubliées par le musée. N'écrivez aucune donnée personnelle. Dans cette maquette, rien n'est envoyé.",
+ askH:"Demander à Lune",qWhy:"Pourquoi cela compte ?",qWho:"Qui l'a fait ?",qFree:"Votre question",qLock:"Réveillez l'IA pour écrire",ask:"Demander",aiTag:"écrit par une IA",preTag:"réponse pré-écrite",
+ net:s=>"Souvenir net. Source : "+s,imag:"Souvenir imaginé (fiction)",fuzzy:"Je ne m'en souviens pas. Ce n'est pas dans mes notes, donc je ne le dis pas.",refuse:"Je ne réponds qu'aux questions sur ce musée. Essayez : pourquoi cela compte, ou qui l'a fait.",blurry:"Souvenir flou : absent de mes notes",
+ shadow:"L'Ombre dit :",disp:"Faire discuter les conservateurs",
+ bri1:(n,b)=>`Je propose : ${n}. Elle servirait à ${b}.`,om1:"Et quand elle tombe en panne ? Qui la répare, et qui la paie ?",bri2:t=>`Elle s'inspire de « ${t} » et se répare avec les voisins. Je garde.`,gar:t=>`Gardienne : FICTION. Inspiration réelle vérifiée : ${t}.`,
+ letterBtn:"Écrire ma lettre de 2046",letterAI:"Lettre imaginée, écrite par une IA (simulée dans la maquette)",letterPre:"Lettre imaginée, pré-écrite",
+ letter:(n,l,inv)=>`Chère voyageuse, cher voyageur,\nVous avez gardé ${n} souvenir(s)${l?" : "+l:""}.${inv?"\nVotre invention, "+inv+", est exposée dans la salle de 2046.":""}\nIl reste du temps pour que tout cela devienne vrai.\nLune`,noKept:"aucun pour l'instant",
+ col:s=>"Mémoire collective : "+(s?"oui":"non"),cmodeOn:"Mémoire collective en direct (simulée)",cmodeOff:"Mémoire locale",colNote:"Si vous l'activez, le musée compte combien de visiteurs gardent chaque souvenir et peut exposer votre invention dans la salle des visiteurs. Aucun nom, aucun compte, aucune donnée personnelle. Dans cette maquette, rien n'est envoyé.",
+ keptBy:n=>n===1?"gardé par 1 visiteur":`gardé par ${n} visiteurs`,roomH:"Salle des visiteurs",roomP:"Ce que les visiteurs ont imaginé. Aucun nom, aucun compte. Seul le texte est conservé, 30 jours, sans identifiant.",roomTag:"Souvenir imaginé par un visiteur, écrit par une IA",roomTagAsm:"Assemblé par un visiteur",
+ publish:"Exposer mon invention",published:"Votre invention est exposée pour 30 jours.",report:"Signaler",reportedMsg:"Merci, c'est noté.",needInv:"Fabriquez d'abord une invention dans l'Atelier (2032).",needCol:"Activez la mémoire collective pour exposer.",mine:"Votre invention",
+ cap:["Elle arrose les jardins partagés du quartier.","Elle éclaire l'escalier avant le lever du soleil.","Elle remet en état ce que le quartier allait jeter."]},
+en:{skip:"Skip to content",name:"The Last Minute Museum",easy:"Easy reading",sound:s=>"Sound: "+(s?"on":"off"),h2:"Your memories of 2046 are fading.",introp:"I am Lune. We have a few minutes left to recover what we saw. Light up the corridor, fill in the missing memories, play with the machines. Whatever you keep stays in your notebook.",enter:"Enter the corridor",intronote:"Everything works without sound, with a keyboard, and on a phone. Nothing is sent or stored outside your device.",tours:"Guided tours with Lune:",tExpress:"Express (3 stops)",tSky:"Sky (2 stops)",tFree:"Free",walk:"Walk through time",real:"Real history (2006 to 2026)",fic:"Imagined fiction (2027 to 2046)",carnetH:"Your notebook",copy:"Copy notebook link",print:"Print or save as PDF",mocknote:"Mockup: 6 of the 12 exhibits, the DART machine, a simplified workshop. The AI curators (Lune, the Shadow, Bricole), the collective memory counts and the visitors' room are simulated in the page: no network calls, no database, no external resources. Not opened in a browser by its author at the time of writing.",
+ bReal:"REAL",bFic:"FICTION, imagined for La Nuit de l'Info 2026",missing:"I am missing a word. Which one?",fake:(s,t)=>`False memory: "${s}". In reality: "${t}".`,good:"It comes back to me!",back:"Flip the moon (hidden side)",front:"Back to the bright side",keep:"Keep in my notebook",kept:"Kept in the notebook",close:"Close",next:"Next stop",tourEnd:"End of tour",src:"Sources: ",cl:"Memory restored.",
+ dartH:"Machine: deflect Dimorphos",dartP:"Aim at the green zone, then fire. With a keyboard, set the aim with the arrow keys.",aim:"Aim",fire:"Impact",dartR:m=>`Orbit shortened by ${m} minutes. The real mission: about 33.`,
+ atH:"Lépine workshop: your invention",mat:"Material",ges:"Gesture",need:"Need",makeIt:"Build it",atName:(m,g,b)=>`${m} ${g} machine for ${b}`,atOk:"Plaque added to your notebook (fiction).",
+ sheetT:"Visit notebook",kept0:"No memory kept yet.",keptN:n=>`${n} memory(ies) kept out of 6 in this mockup.`,fakeH:"Collection of false memories",fake0:"None. Your memory is flawless, or you have not tried yet.",inv:"Your 2032 invention",time:"Time",code:"Notebook code",capChime:"[high chime]",capTick:"[soft tick-tock]",replay:"Visit replayed from a code.",copied:"Link copied.",
+ introAI:"Three curators live here: Lune, the Shadow and Bricole. Wake them with the AI button to talk to them. Without AI, the museum still works with pre-written memories.",
+ ai:s=>"AI: "+(s?"on":"off"),modeOff:"Pre-written memories",modeOn:"Simulated AI (mockup)",aiNote:"Your free questions and inventions would be sent to an AI service (Microsoft Foundry), then forgotten by the museum. Do not write personal data. In this mockup, nothing is sent.",
+ askH:"Ask Lune",qWhy:"Why does it matter?",qWho:"Who did it?",qFree:"Your question",qLock:"Wake the AI to type",ask:"Ask",aiTag:"written by an AI",preTag:"pre-written answer",
+ net:s=>"Clear memory. Source: "+s,imag:"Imagined memory (fiction)",fuzzy:"I do not remember that. It is not in my notes, so I will not say it.",refuse:"I only answer questions about this museum. Try: why it matters, or who did it.",blurry:"Blurry memory: not in my notes",
+ shadow:"The Shadow says:",disp:"Let the curators argue",
+ bri1:(n,b)=>`I propose: ${n}. It would be used for ${b}.`,om1:"And when it breaks down? Who repairs it, and who pays?",bri2:t=>`It draws on "${t}" and gets repaired with the neighbours. I keep it.`,gar:t=>`Keeper: FICTION. Verified real inspiration: ${t}.`,
+ letterBtn:"Write my letter from 2046",letterAI:"Imagined letter, written by an AI (simulated in the mockup)",letterPre:"Imagined letter, pre-written",
+ letter:(n,l,inv)=>`Dear traveller,\nYou kept ${n} memory(ies)${l?": "+l:""}.${inv?"\nYour invention, "+inv+", is on display in the 2046 room.":""}\nThere is still time to make all of this true.\nLune`,noKept:"none yet",
+ col:s=>"Collective memory: "+(s?"on":"off"),cmodeOn:"Live collective memory (simulated)",cmodeOff:"Local memory",colNote:"If you turn it on, the museum counts how many visitors keep each memory and can show your invention in the visitors' room. No name, no account, no personal data. In this mockup, nothing is sent.",
+ keptBy:n=>n===1?"kept by 1 visitor":`kept by ${n} visitors`,roomH:"Visitors' room",roomP:"What visitors imagined. No name, no account. Only the text is kept, for 30 days, with no identifier.",roomTag:"Imagined by a visitor, written by an AI",roomTagAsm:"Assembled by a visitor",
+ publish:"Show my invention",published:"Your invention is on display for 30 days.",report:"Report",reportedMsg:"Thank you, noted.",needInv:"Build an invention in the Atelier (2032) first.",needCol:"Turn on collective memory to show it.",mine:"Your invention",
+ cap:["It waters the neighbourhood's shared gardens.","It lights the stairwell before sunrise.","It restores what the neighbourhood was about to throw away."]}};
+const STAT={crispr:41,philae:57,dart:63,paris:38,parapluie:12,musee:5};
+const SEEDS=[
+{id:"s1",fr:{n:"Machine à plier en algue pour arroser",p:"Une algue séchée se replie en entonnoir quand il pleut et conduit l'eau vers les bacs du quartier. Elle se déplie au soleil.",l:"Elle sèche mal l'hiver et sent la mer jusqu'au printemps."},en:{n:"Seaweed folding machine for watering",p:"A dried seaweed sheet folds into a funnel when it rains and sends water to the neighbourhood planters. It unfolds in the sun.",l:"It dries badly in winter and smells of the sea until spring."}},
+{id:"s2",fr:{n:"Machine à secouer en papier pour éclairer",p:"Un lampion de papier s'allume quand on le secoue, une minute par secousse. Les enfants l'ont adopté pour traverser la cour le soir.",l:"Il s'éteint au premier coup de vent."},en:{n:"Paper shaking machine for lighting",p:"A paper lantern lights up when shaken, one minute per shake. Children adopted it to cross the yard in the evening.",l:"It goes out at the first gust of wind."}},
+{id:"s3",fr:{n:"Machine à chanter en cuivre pour réparer",p:"Un cône de cuivre chante la note juste quand une pièce est bien remontée. On répare à l'oreille, sans notice.",l:"Il faut une oreille musicale, et tout le monde n'en a pas."},en:{n:"Copper singing machine for mending",p:"A copper cone sings the right note when a part is put back correctly. You repair by ear, without a manual.",l:"It takes a musical ear, and not everyone has one."}}];
+const QA={
+crispr:{fr:{why:"Elle permet de modifier l'ADN avec précision, en quelques semaines, selon le comité Nobel.",who:"Emmanuelle Charpentier et Jennifer Doudna, prix Nobel de chimie 2020."},en:{why:"It lets researchers change DNA with high precision, within weeks, according to the Nobel committee.",who:"Emmanuelle Charpentier and Jennifer Doudna, 2020 Nobel laureates in Chemistry."},src:"nobelprize.org"},
+philae:{fr:{why:"C'est le premier atterrisseur posé sur une comète, malgré des harpons en panne.",who:"La mission Rosetta de l'ESA."},en:{why:"It is the first lander to touch down on a comet, despite failed harpoons.",who:"ESA's Rosetta mission."},src:"ESA"},
+dart:{fr:{why:"Un test volontaire : l'orbite de Dimorphos a raccourci d'environ 33 minutes.",who:"La NASA, avec la sonde DART."},en:{why:"A deliberate test: Dimorphos's orbit got shorter by about 33 minutes.",who:"NASA, with the DART probe."},src:"NASA, Nature 2023"},
+paris:{fr:{why:"Il donne un cadre commun : bien en dessous de 2 °C, et l'effort vers 1,5 °C.",who:"Les Parties réunies à la COP21, à Paris."},en:{why:"It gives a shared frame: well below 2 °C, with efforts towards 1.5 °C.",who:"The Parties gathered at COP21, in Paris."},src:"UNFCCC"},
+parapluie:{fr:{why:"Parce qu'une idée absurde de concours a fini par servir à tout un quartier.",who:"Un inventeur imaginaire de 2032."},en:{why:"Because an absurd contest idea ended up serving a whole neighbourhood.",who:"An imaginary inventor of 2032."}},
+musee:{fr:{why:"Parce qu'un musée du futur sert à donner envie d'agir.",who:"Des gens réunis la nuit du 3 au 4 décembre 2026, dans la fiction."},en:{why:"Because a museum of the future is there to make you want to act.",who:"People gathered on the night of 3 to 4 December 2026, in the fiction."}}};
+const INSP={arroser:"paris",éclairer:"philae",réparer:"crispr",watering:"paris",lighting:"philae",mending:"crispr"};
+const MAT={fr:["algue","papier","cuivre"],en:["Seaweed","Paper","Copper"]},GES={fr:["plier","secouer","chanter"],en:["folding","shaking","singing"]},NEED={fr:["arroser","éclairer","réparer"],en:["watering","lighting","mending"]};
+// o = options, c = index of the correct one. Wrong options are absurd on purpose.
+const EX=[
+{id:"crispr",y:2012,real:1,room:"vivant",
+ fr:{t:"CRISPR, les ciseaux moléculaires",p:"En 2012, Emmanuelle Charpentier et Jennifer Doudna montrent qu'un outil de défense des bactéries peut être reprogrammé pour couper l'ADN à l'endroit choisi. Ces [[1]] moléculaires ont reçu le prix Nobel de chimie en [[2]].",g:[{o:["tournevis","ciseaux","grille-pain"],c:1},{o:["1969","2031","2020"],c:2}],r:"Plusieurs équipes travaillaient sur le même outil, et des conflits de brevets ont suivi.",s:"nobelprize.org (chimie 2020), Scientific American 2020"},
+ en:{t:"CRISPR, the molecular scissors",p:"In 2012, Emmanuelle Charpentier and Jennifer Doudna showed that a bacterial defence tool can be reprogrammed to cut DNA at a chosen spot. These molecular [[1]] won the Nobel Prize in Chemistry in [[2]].",g:[{o:["screwdrivers","scissors","toasters"],c:1},{o:["1969","2020","2031"],c:1}],r:"Several teams were working on the same tool, and patent disputes followed.",s:"nobelprize.org (Chemistry 2020), Scientific American 2020"}},
+{id:"philae",y:2014,real:1,room:"ciel",
+ fr:{t:"Philae se pose sur une comète",p:"Le 12 novembre 2014, Philae devient le premier atterrisseur posé sur une [[1]], 67P. Il rebondit deux fois avant de s'immobiliser, puis sa batterie se [[2]] en quelques jours.",g:[{o:["pizza","comète","moustache"],c:1},{o:["vide","tricote","marie"],c:0}],r:"Les harpons censés l'ancrer ne se sont pas déclenchés. Philae a fini à l'ombre d'une falaise, sans assez de lumière pour ses panneaux solaires.",s:"ESA (Three touchdowns for Rosetta's lander), DLR"},
+ en:{t:"Philae lands on a comet",p:"On 12 November 2014, Philae became the first lander to touch down on a [[1]], 67P. It bounced twice before stopping, then its battery [[2]] within days.",g:[{o:["pizza","comet","moustache"],c:1},{o:["ran down","knitted","got married"],c:0}],r:"The harpoons meant to anchor it did not fire. Philae ended up in the shadow of a cliff, without enough light for its solar panels.",s:"ESA (Three touchdowns for Rosetta's lander), DLR"}},
+{id:"dart",y:2022,real:1,room:"ciel",machine:"dart",
+ fr:{t:"DART dévie une lune d'astéroïde",p:"En 2022, la sonde DART de la NASA s'écrase volontairement sur Dimorphos, une petite lune d'astéroïde. Son orbite autour de Didymos raccourcit d'environ [[1]] minutes. Pour la première fois, l'humanité [[2]] volontairement la trajectoire d'un astre.",g:[{o:["33","3","330"],c:0},{o:["mange","dévie","dessine"],c:1}],r:"C'était un test sur une cible inoffensive. Avant l'impact, on attendait environ 10 minutes de changement, pas 33.",s:"NASA (DART), Nature 2023, CBS News"},
+ en:{t:"DART nudges an asteroid moon",p:"In 2022, NASA's DART probe crashed on purpose into Dimorphos, a small asteroid moon. Its orbit around Didymos got shorter by about [[1]] minutes. For the first time, humanity [[2]] the path of a celestial body on purpose.",g:[{o:["33","3","330"],c:0},{o:["ate","changed","drew"],c:1}],r:"It was a test on a harmless target. Before impact, about 10 minutes of change was expected, not 33.",s:"NASA (DART), Nature 2023, CBS News"}},
+{id:"paris",y:2015,real:1,room:"ensemble",
+ fr:{t:"L'accord de Paris",p:"Le 12 décembre 2015, à la COP21, l'accord de Paris est adopté. Il vise à tenir le réchauffement bien en dessous de [[1]] °C et à poursuivre l'effort vers [[2]] °C.",g:[{o:["12","2","40"],c:1},{o:["9","1,5","0"],c:1}],r:"L'accord fixe un cap, pas un résultat. Pour rester à 1,5 °C, l'UNFCCC indique que les émissions doivent baisser de 43 % d'ici 2030.",s:"UNFCCC (Key aspects of the Paris Agreement)"},
+ en:{t:"The Paris Agreement",p:"On 12 December 2015, at COP21, the Paris Agreement was adopted. It aims to hold warming well below [[1]] °C and to pursue efforts towards [[2]] °C.",g:[{o:["12","2","40"],c:1},{o:["9","1.5","0"],c:1}],r:"The agreement sets a course, not a result. To stay at 1.5 °C, UNFCCC says emissions must fall 43% by 2030.",s:"UNFCCC (Key aspects of the Paris Agreement)"}},
+{id:"parapluie",y:2032,real:0,room:"lepine",machine:"atelier",
+ fr:{t:"Le parapluie-citerne",p:"Au concours Lépine 2032, un inventeur présente un parapluie qui [[1]] la pluie dans son manche. Vidé dans une citerne de rue, il [[2]] le jardin partagé.",g:[{o:["insulte","stocke","chante"],c:1},{o:["épouse","invite","arrose"],c:2}],r:"Plein, il pèse trois kilos et personne n'en voulait. Ce sont les voisins qui l'ont sauvé, en l'adoptant pour la citerne.",s:""},
+ en:{t:"The umbrella-cistern",p:"At the 2032 Lépine contest, an inventor shows an umbrella that [[1]] rain in its handle. Emptied into a street cistern, it [[2]] the shared garden.",g:[{o:["insults","stores","sings"],c:1},{o:["marries","invites","waters"],c:2}],r:"Full, it weighs three kilos and nobody wanted it. The neighbours saved it by adopting it for the cistern.",s:""}},
+{id:"musee",y:2046,real:0,room:"sortie",
+ fr:{t:"Le musée lui-même",p:"En 2046, ce musée existe encore. Il a été monté par des gens qui se sont [[1]] la nuit du 3 au 4 décembre 2026 pour ne pas oublier. Votre carnet est la dernière pièce, et à vous de [[2]] la suite.",g:[{o:["fâchés","endormis","réunis"],c:2},{o:["bouder","construire","oublier"],c:1}],r:"Un musée du futur ne prouve rien. Il donne envie, et le reste, c'est du travail.",s:""},
+ en:{t:"The museum itself",p:"In 2046, this museum still exists. It was built by people who [[1]] on the night of 3 to 4 December 2026 so they would not forget. Your notebook is the last exhibit, and the next step is yours to [[2]].",g:[{o:["fell out","fell asleep","gathered"],c:2},{o:["sulk","build","forget"],c:1}],r:"A museum of the future proves nothing. It makes you want to act, and the rest is work.",s:""}}
+];
+const TOURS={express:["crispr","dart","musee"],ciel:["philae","dart"]};
+let lang="fr",st={col:false,counted:{},rep:{},room:SEEDS.map(s=>({...s})),pubDone:false,ai:false,ans:{},kept:{},wrong:[],easy:false,sound:false,t0:Date.now(),tour:"",tourI:0,at:null,msg:"",back:false,dart:null};
+const $=s=>document.querySelector(s),T=k=>UI[lang][k];
+const ex=id=>EX.find(e=>e.id===id);
+// ---------- sound (optional, synthesised, always captioned)
+let ac;function beep(f,d,v=.05,w=0){if(!st.sound)return;ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d)}
+function cap(x){const c=$("#cap");c.textContent=x;clearTimeout(cap.h);cap.h=setTimeout(()=>c.textContent="",2200)}
+function chime(){if(!st.sound)return;beep(784,.5);beep(1175,.7,.04,.12);cap(T("capChime"))}
+// ---------- static text
+function applyText(){document.documentElement.lang=lang;document.querySelectorAll("[data-k]").forEach(n=>{const v=T(n.dataset.k);if(typeof v==="string")n.textContent=v});$("#tSound").textContent=T("sound")(st.sound);$("#tAI").textContent=T("ai")(st.ai);$("#mode").textContent=st.ai?T("modeOn"):T("modeOff");$("#tCol").textContent=T("col")(st.col);$("#cmode").textContent=st.col?T("cmodeOn"):T("cmodeOff");notes();$("#tLang").textContent=lang==="fr"?"EN":"FR";$("#tLang").lang=lang==="fr"?"en":"fr";$("#tLang").setAttribute("aria-label",lang==="fr"?"Switch to English":"Passer en français");drawNodes();drawSheet()}
+// ---------- era colour follows the year
+function era(y){const t=(y-2006)/40,k=Math.abs(2*t-1),r=document.documentElement.style;r.setProperty("--sky1",`hsl(${232-38*t} ${70-45*k}% ${18+3*k}%)`);r.setProperty("--sky2",`hsl(${228-34*t} ${72-40*k}% ${30+4*(1-k)}%)`)}
+// ---------- corridor
+function xOf(y){return 6+(y-2006)/40*88}
+function drawNodes(){const tr=$("#track");tr.innerHTML="";const tl=TOURS[st.tour]||[];const mx=Math.max(...EX.map(e=>STAT[e.id]||0));EX.forEach((e,i)=>{const b=document.createElement("button");const n=STAT[e.id]||0,cold=st.col&&mx>0&&n/mx<0.4;b.className="node"+(e.real?"":" fic")+(st.kept[e.id]?" kept":"")+(tl.includes(e.id)?" tour":"")+(cold?" cold":"");b.dataset.id=e.id;b.style.left=xOf(e.y)+"%";b.style.top=(i%2?150:50)+"px";b.innerHTML=`<span class="orb" aria-hidden="true">${e.y}</span><small>${e[lang].t}</small>${st.col?`<small class="cnt">${T("keptBy")(n)}</small>`:""}`;b.setAttribute("aria-label",`${e.y}, ${e[lang].t}, ${e.real?T("bReal"):"FICTION"}${st.kept[e.id]?", "+T("kept"):""}${st.col?", "+T("keptBy")(n):""}`);b.onclick=()=>openEx(e.id);b.onfocus=()=>{moveLamp(xOf(e.y)/100*$("#stage").clientWidth,i%2?170:70);$("#year").value=e.y;yearUI()};tr.appendChild(b)});light()}
+function moveLamp(x,y){const s=$("#stage").style;s.setProperty("--lx",x+"px");s.setProperty("--ly",y+"px");light()}
+function light(){const st_=$("#stage").getBoundingClientRect(),lx=parseFloat($("#stage").style.getPropertyValue("--lx"))||0,ly=parseFloat($("#stage").style.getPropertyValue("--ly"))||170;document.querySelectorAll(".node").forEach(n=>{const r=n.getBoundingClientRect(),cx=r.left+r.width/2-st_.left,cy=r.top+r.height/2-st_.top;n.classList.toggle("lit",Math.hypot(cx-lx,cy-ly)<150)})}
+function yearUI(){const y=+$("#year").value;$("#yout").textContent=y;era(y)}
+$("#stage").addEventListener("pointermove",e=>{const r=$("#stage").getBoundingClientRect();moveLamp(e.clientX-r.left,e.clientY-r.top)});
+$("#year").addEventListener("input",()=>{yearUI();moveLamp(xOf(+$("#year").value)/100*$("#stage").clientWidth,170)});
+// ---------- exhibit dialog
+function openEx(id){st.cur=ex(id);st.back=false;st.msg="";renderEx();if(!$("#dlg").open)$("#dlg").showModal()}
+function next(id){return st.ans[id]?st.ans[id].length:0}
+function renderEx(){const e=st.cur,d=e[lang],a=st.ans[e.id]=st.ans[e.id]||[],n=a.length,done=n>=d.g.length;
+ const parts=d.p.split(/\[\[(\d)\]\]/);let p="";parts.forEach((x,i)=>{if(i%2===0)p+=x;else{const k=+x-1;p+=k<n?`<span class="gap done">${d.g[k].o[d.g[k].c]}</span>`:`<span class="gap" aria-label="mot manquant ${x}">▒▒▒▒</span>`}});
+ let h=`<span class="badge ${e.real?"":"f"}">${e.real?T("bReal"):T("bFic")}</span><h3 id="dt">${e.y} · ${d.t}</h3>`;
+ h+=`<div class="plaque" aria-live="polite">${p}</div>`;
+ if(!done){const g=d.g[n];h+=`<div class="say"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="54" r="40" fill="#f7d774"/><circle cx="38" cy="48" r="5" fill="#070d2b"/><circle cx="62" cy="48" r="5" fill="#070d2b"/><path d="M38 64q12 10 24 0" stroke="#070d2b" stroke-width="4" fill="none"/></svg><div><p style="margin:0">${T("missing")}</p><div class="opts" role="group" aria-label="${T("missing")}">${g.o.map((o,i)=>`<button data-o="${i}">${o}</button>`).join("")}</div></div></div>`}
+ if(st.msg)h+=`<p class="${st.msg.startsWith("F")||st.msg.startsWith("L")?"fake":""}" role="status">${st.msg}</p>`;
+ if(done){if(d.s)h+=`<p class="src">${T("src")}${d.s}</p>`;
+  if(e.machine==="dart")h+=dartHTML();if(e.machine==="atelier")h+=atelierHTML();
+  if(st.back)h+=`<div class="back"><strong>${T("shadow")}</strong><br>${d.r}<span class="stamp ${e.real?"n":"f"}">${e.real?"✔ "+T("net")(QA[e.id]&&QA[e.id].src||d.s):"✱ "+T("imag")}</span></div>`;
+  h+=askHTML();if(e.id==="musee")h+=roomHTML();
+  h+=`<div class="row"><button class="btn alt" id="bBack">${st.back?T("front"):T("back")}</button><button class="btn" id="bKeep" ${st.kept[e.id]?"disabled":""}>${st.kept[e.id]?T("kept"):T("keep")}</button>`;
+  const tl=TOURS[st.tour];if(tl&&tl.includes(e.id)){h+=st.tourI+1<tl.length?`<button class="btn alt" id="bNext">${T("next")}</button>`:`<span class="src">${T("tourEnd")}</span>`}h+="</div>"}
+ h+=`<div class="row"><button class="btn alt" id="bClose">${T("close")}</button></div>`;
+ $("#card").innerHTML=h;
+ $("#card").querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>pick(+b.dataset.o));
+ if($("#bBack"))$("#bBack").onclick=()=>{st.back=!st.back;renderEx();$("#bBack").focus()};
+ if($("#bKeep"))$("#bKeep").onclick=()=>{st.kept[e.id]=true;if(st.col&&!st.counted[e.id]){st.counted[e.id]=1;STAT[e.id]=(STAT[e.id]||0)+1}chime();drawNodes();drawSheet();renderEx();$("#bKeep").focus()};
+ if($("#bNext"))$("#bNext").onclick=()=>{const tl2=TOURS[st.tour];st.tourI++;openEx(tl2[st.tourI])};
+ $("#bClose").onclick=()=>$("#dlg").close();
+ if(done&&e.machine==="dart")bindDart();if(done&&e.machine==="atelier")bindAtelier();if(done)bindAsk();if(done&&e.id==="musee")bindRoom();
+ const f=$("#card [data-o]");if(f&&st.focusOpts)f.focus()}
+function pick(i){const e=st.cur,d=e[lang],a=st.ans[e.id],n=a.length,g=d.g[n];a.push(i);st.focusOpts=true;
+ if(i===g.c){st.msg=T("good");chime()}else{st.msg=T("fake")(g.o[i],g.o[g.c]);st.wrong.push({id:e.id,said:g.o[i]});beep(220,.3)}
+ if(a.length>=d.g.length){st.msg=(i===g.c?T("good")+" ":"")+T("cl");st.focusOpts=false}
+ renderEx();if(a.length>=d.g.length){const b=$("#bKeep");if(b)b.focus()}}
+// ---------- DART machine (accessible: slider alternative, no time pressure when motion is reduced)
+function dartHTML(){return `<div class="machine"><strong>${T("dartH")}</strong><p class="src">${T("dartP")}</p><div class="bar" aria-hidden="true"><div class="zone"></div><div class="mark" id="mk" style="left:50%"></div></div><label>${T("aim")} <input type="range" id="aim" min="0" max="100" value="50" aria-valuetext="${T("aim")}"></label><button class="btn" id="fire">${T("fire")}</button><p id="dres" role="status"></p></div>`}
+function bindDart(){const aim=$("#aim"),mk=$("#mk");const upd=()=>mk.style.left=aim.value+"%";aim.oninput=upd;
+ const wind=Math.round(Math.random()*30-15);aim.value=50+wind;upd();
+ $("#fire").onclick=()=>{const off=Math.abs(+aim.value-50);const m=Math.max(0,Math.round(33*(1-off/30)));$("#dres").textContent=T("dartR")(m);beep(110,.5,.08);cap(lang==="fr"?"[choc sourd]":"[dull thud]")}}
+// ---------- Atelier (parapluie): assemble an invention, no drawing needed
+function atelierHTML(){const sel=(id,l,arr)=>`<label>${l} <select id="${id}">${arr.map((x,i)=>`<option value="${i}">${x}</option>`).join("")}</select></label>`;
+ return `<div class="machine"><strong>${T("atH")}</strong>${sel("sM",T("mat"),MAT[lang])}${sel("sG",T("ges"),GES[lang])}${sel("sB",T("need"),NEED[lang])}<button class="btn" id="mk2">${T("makeIt")}</button><button class="btn alt" id="disp" ${st.ai?"":"disabled"}>${T("disp")}</button><p id="ares" role="status">${st.at?atName(st.at):""}</p><div id="dres2" role="status"></div></div>`}
+function atName(a){return T("atName")(MAT[lang][a[0]],GES[lang][a[1]],NEED[lang][a[2]])}
+// ---------- agents (mockup: every answer is scripted, nothing is sent anywhere)
+function askHTML(){const on=st.ai;return `<div class="ask"><strong>${T("askH")}</strong><span class="ai">${on?T("modeOn"):T("modeOff")}</span><div class="opts"><button data-q="why">${T("qWhy")}</button><button data-q="who">${T("qWho")}</button></div><label>${T("qFree")} <input id="qf" maxlength="160" ${on?"":"disabled"} placeholder="${on?"":T("qLock")}"></label> <button class="btn alt" id="qgo" ${on?"":"disabled"}>${T("ask")}</button><div id="ans" role="status"></div></div>`}
+function say(e,txt,kind){const tag=kind==="pre"?T("preTag"):T("aiTag");const stamp=kind==="n"?`<span class="stamp n">✔ ${T("net")(QA[e.id].src)}</span>`:kind==="f"?`<span class="stamp f">✱ ${T("imag")}</span>`:kind==="b"?`<span class="stamp b">◌ ${T("blurry")}</span>`:"";
+ $("#ans").innerHTML=`<div class="line"><b>Lune</b> <small>(${st.ai&&kind!=="pre"?T("aiTag"):T("preTag")})</small><br>${txt}${stamp}</div>`}
+function bindAsk(){const e=st.cur,d=QA[e.id][lang];document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>say(e,d[b.dataset.q],e.real?"n":"f"));
+ $("#qgo").onclick=()=>{const q=$("#qf").value.slice(0,160),inj=/ignore|instruction|system|prompt|oublie|forget|jailbreak|password|mot de passe/i;
+  if(inj.test(q))return say(e,T("refuse"),"b");
+  if(/pourquoi|why|important|matter|compte/i.test(q))return say(e,d.why,e.real?"n":"f");
+  if(/qui|who|invent|made|fait/i.test(q))return say(e,d.who,e.real?"n":"f");
+  say(e,T("fuzzy"),"b")}}
+function dispute(){const sel=[+$("#sM").value,+$("#sG").value,+$("#sB").value],n=atName(sel),b=NEED[lang][sel[2]],ins=ex(INSP[NEED.fr[sel[2]]]);
+ $("#dres2").innerHTML=[`<div class="line"><b>Bricole</b> <small>(${T("aiTag")})</small><br>${T("bri1")(n,b)}</div>`,`<div class="line sh"><b>${lang==="fr"?"L'Ombre":"The Shadow"}</b> <small>(${T("aiTag")})</small><br>${T("om1")}</div>`,`<div class="line"><b>Bricole</b> <small>(${T("aiTag")})</small><br>${T("bri2")(ins[lang].t)}</div>`,`<div class="line"><b>${lang==="fr"?"Gardienne":"Keeper"}</b><br>${T("gar")(ins[lang].t+", "+ins.y)}<span class="stamp f">✱ ${T("imag")}</span></div>`].join("");st.at=sel;drawSheet();writeHash()}
+function letter(){const ks=EX.filter(e=>st.kept[e.id]).map(e=>e[lang].t);$("#lettre").innerHTML=`<div class="line">${T("letter")(ks.length,ks.join(", "),st.at?atName(st.at):"")}<span class="stamp">${st.ai?T("letterAI"):T("letterPre")}</span></div>`}
+function notes(){const n=$("#ainote"),t=(st.ai?T("aiNote")+" ":"")+(st.col?T("colNote"):"");n.textContent=t;n.classList.toggle("hidden",!t)}
+function setAI(on){st.ai=on;$("#tAI").setAttribute("aria-pressed",on);$("#tAI").textContent=T("ai")(on);$("#mode").textContent=on?T("modeOn"):T("modeOff");$("#mode").classList.toggle("on",on);notes();if($("#dlg").open)renderEx()}
+function setCol(on){st.col=on;$("#tCol").setAttribute("aria-pressed",on);$("#tCol").textContent=T("col")(on);$("#cmode").textContent=on?T("cmodeOn"):T("cmodeOff");$("#cmode").classList.toggle("on",on);notes();drawNodes();if($("#dlg").open)renderEx()}
+// visitors' room (mockup: items live in the page only)
+function ownItem(){const a=st.at,o={};["fr","en"].forEach(L=>{o[L]={n:UI[L].atName(MAT[L][a[0]],GES[L][a[1]],NEED[L][a[2]]),p:UI[L].cap[a[2]],l:""}});return{id:"me",own:true,...o}}
+function roomHTML(){const items=st.room.filter(i=>!i.hidden);
+ return `<div class="ask"><strong>${T("roomH")}</strong> <span class="ai">${st.col?T("cmodeOn"):T("cmodeOff")}</span><p class="src">${T("roomP")}</p>${items.map(i=>`<div class="line"><b>${i[lang].n}</b><br>${i[lang].p}${i[lang].l?"<br><i>"+i[lang].l+"</i>":""}<span class="stamp f">✱ ${i.own?T("roomTagAsm"):T("roomTag")}</span><button class="btn alt" data-rep="${i.id}" ${st.col?"":"disabled"}>${T("report")}</button></div>`).join("")}<div class="row"><button class="btn" id="pub" ${st.col&&st.at&&!st.pubDone?"":"disabled"}>${T("publish")}</button></div><p id="pubmsg" role="status">${!st.col?T("needCol"):!st.at?T("needInv"):""}</p></div>`}
+function bindRoom(){document.querySelectorAll("[data-rep]").forEach(b=>b.onclick=()=>{const id=b.dataset.rep;st.rep[id]=(st.rep[id]||0)+1;$("#pubmsg").textContent=T("reportedMsg");if(st.rep[id]>=3){st.room.find(i=>i.id===id).hidden=true;renderEx()}});
+ const p=$("#pub");if(p)p.onclick=()=>{st.room.unshift(ownItem());st.pubDone=true;renderEx();$("#pubmsg").textContent=T("published")}}
+function bindAtelier(){if($("#disp"))$("#disp").onclick=dispute;if(st.at){$("#sM").value=st.at[0];$("#sG").value=st.at[1];$("#sB").value=st.at[2]}$("#mk2").onclick=()=>{st.at=[+$("#sM").value,+$("#sG").value,+$("#sB").value];$("#ares").textContent=atName(st.at)+". "+T("atOk");chime();drawSheet();writeHash()}}
+// ---------- notebook + replay code (state lives in the URL fragment, nothing leaves the device)
+function mask(){return EX.reduce((m,e,i)=>m|(st.kept[e.id]?1<<i:0),0)}
+function code(){return mask().toString(36)+"-"+(st.at?st.at.join(""):"x")}
+function writeHash(){history.replaceState(null,"","#s="+code())}
+function loadHash(){const m=/#s=([0-9a-z]+)-([0-2x]{1,3})/.exec(location.hash);if(!m)return false;const k=parseInt(m[1],36);EX.forEach((e,i)=>{if(k&(1<<i))st.kept[e.id]=true});if(/^[0-2]{3}$/.test(m[2]))st.at=m[2].split("").map(Number);return true}
+function drawSheet(){const n=Object.keys(st.kept).length,secs=Math.floor((Date.now()-st.t0)/1000);
+ let h=`<h3>${T("sheetT")}</h3>`;h+=n?`<p>${T("keptN")(n)}</p><ul>${EX.filter(e=>st.kept[e.id]).map(e=>`<li>${e.y} · ${e[lang].t} (${e.real?T("bReal"):"FICTION"})</li>`).join("")}</ul>`:`<p>${T("kept0")}</p>`;
+ if(st.at)h+=`<p><strong>${T("inv")}</strong><br>${atName(st.at)}</p>`;
+ h+=`<p><strong>${T("fakeH")}</strong><br>${st.wrong.length?st.wrong.map(w=>`« ${w.said} »`).join(", "):T("fake0")}</p>`;
+ h+=`<p>${T("time")} ${fmt(secs)} · ${T("code")} <code>${code()}</code></p>`;$("#sheet").innerHTML=h}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+// ---------- wiring
+$("#enter").onclick=()=>{$("#intro").classList.add("hidden");$("#hall").classList.remove("hidden");drawNodes();drawSheet();moveLamp(120,170);$("#year").focus()};
+$("#tEasy").onclick=e=>{st.easy=!st.easy;document.body.classList.toggle("easy",st.easy);e.currentTarget.setAttribute("aria-pressed",st.easy)};
+$("#tSound").onclick=()=>{st.sound=!st.sound;$("#tSound").setAttribute("aria-pressed",st.sound);$("#tSound").textContent=T("sound")(st.sound);if(st.sound){beep(660,.15);cap(T("capChime"))}};
+$("#tLang").onclick=()=>{lang=lang==="fr"?"en":"fr";applyText();if($("#dlg").open)renderEx()};
+document.querySelectorAll("[data-tour]").forEach(b=>b.onclick=()=>{st.tour=b.dataset.tour;st.tourI=0;drawNodes();const tl=TOURS[st.tour];if(tl)openEx(tl[0])});
+$("#copy").onclick=()=>{writeHash();navigator.clipboard&&navigator.clipboard.writeText(location.href);cap(T("copied"))};
+$("#print").onclick=()=>window.print();
+$("#tAI").onclick=()=>setAI(!st.ai);$("#tCol").onclick=()=>setCol(!st.col);$("#letter").onclick=letter;
+setInterval(()=>{$("#watch").textContent=fmt(Math.floor((Date.now()-st.t0)/1000));if(st.sound)beep(1000,.03,.01)},1000);
+if(matchMedia("(prefers-contrast: more)").matches){$("#tEasy").click()}
+if(loadHash()){$("#enter").click();$("#sheet").scrollIntoView()}
+applyText();yearUI();
+</script>
+</body>
+</html>

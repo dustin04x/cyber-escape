@@ -1,0 +1,22 @@
+:root {
+  --navy: #0b1a4a;
+  --royal: #1d3a8a;
+  --moon: #f7d774;
+  --cream: #fff6d8;
+  --ink: #070d2b;
+  --violet: #c9bcff;
+  --back-bg: #14122e;
+  --back-ink: #e6e0ff;
+  --link-on-paper: #1d3a8a;
+  --mint: #7ee0c3;
+  --sky1: #0b1a4a;
+  --sky2: #1d3a8a;
+  --font: ui-rounded, 'Arial Rounded MT Bold', 'Segoe UI', system-ui, sans-serif;
+  --focus: 3px solid var(--moon);
+  --tap: 44px;
+}
+:root {
+  --unlit-opacity: 0.8;
+  --unlit-blur: 1.5px;
+  --dark-alpha: 0.3;
+}

@@ -1,0 +1,261 @@
+.ce-root {
+  /* Semantic color system — OPERATION: BLACKOUT */
+  --color-background-primary: #080a08;
+  --color-background-secondary: #121612;
+  --color-surface-terminal: #0c0f0b;
+  --color-surface-elevated: #1d231d;
+  --color-surface-high: #262c26;
+  --color-text-primary: #d8dcce;
+  --color-text-secondary: #a8ad9f;
+  --color-text-muted: #6e7369;
+  --color-accent-primary: #4a7c59;
+  --color-accent-secondary: #8a6d3b;
+  --color-status-success: #3d7a4b;
+  --color-status-warning: #b07a2e;
+  --color-status-error: #8a3a2e;
+  --color-border: #3a4036;
+  --color-border-focus: #4a7c59;
+  --color-interactive-hover: #242a24;
+  --color-overlay-dim: rgba(8, 10, 8, 0.88);
+  --color-phosphor-glow: rgba(74, 124, 89, 0.14);
+  --color-focus-ring: #4a7c59;
+
+  /* Countdown / threat environment tokens */
+  --color-countdown-surface: #0b0806;
+  --color-countdown-border: #4c3528;
+  --color-countdown-glow: rgba(255, 140, 80, 0.14);
+  --color-countdown-critical-border: #8b3829;
+  --color-countdown-critical-glow: rgba(200, 40, 15, 0.2);
+  --color-countdown-digit: #ffc08a;
+  --color-countdown-digit-critical: #ff6647;
+  --color-countdown-accent: #ff9a4d;
+  --color-countdown-accent-critical: #ff5a32;
+
+  /* Typography */
+  --ce-font-display: var(--font-voltaire), "Arial Narrow", sans-serif;
+  --ce-font-body: var(--font-gudea), Georgia, sans-serif;
+  --ce-font-mono: var(--font-fira-code), "Courier New", monospace;
+
+  /* Spacing scale */
+  --ce-space-xs: 4px;
+  --ce-space-sm: 8px;
+  --ce-space-md: 16px;
+  --ce-space-lg: 24px;
+  --ce-space-xl: 32px;
+  --ce-space-section: 48px;
+  --ce-page-margin: 24px;
+  --ce-max-width: 1440px;
+
+  /* Motion */
+  --ce-state-change: 80ms steps(2, end);
+  --ce-enter: 200ms cubic-bezier(0.2, 0, 0, 1);
+  --ce-border-radius: 2px;
+
+  position: relative;
+  min-height: 100vh;
+  background: var(--color-background-primary);
+  color: var(--color-text-primary);
+  font-family: var(--ce-font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  color-scheme: dark;
+}
+
+.ce-root *,
+.ce-root *::before,
+.ce-root *::after {
+  box-sizing: border-box;
+}
+
+.ce-root::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.ce-root::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.018), transparent 7%, transparent 93%, rgba(0, 0, 0, 0.22)),
+    radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.22) 100%);
+}
+
+.ce-root ::selection {
+  background: var(--color-accent-primary);
+  color: var(--color-background-primary);
+}
+
+.ce-root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ce-root button,
+.ce-root input,
+.ce-root select,
+.ce-root textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.ce-root button {
+  cursor: pointer;
+}
+
+.ce-root :focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.ce-root h1,
+.ce-root h2,
+.ce-root h3,
+.ce-root p,
+.ce-root dl,
+.ce-root dd,
+.ce-root dt,
+.ce-root ul,
+.ce-root ol,
+.ce-root pre,
+.ce-root figure {
+  margin: 0;
+}
+
+.ce-root ul,
+.ce-root ol {
+  padding: 0;
+  list-style: none;
+}
+
+.ce-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(8, 10, 8, 0) 0,
+    rgba(8, 10, 8, 0) 2px,
+    rgba(0, 0, 0, 0.32) 3px,
+    rgba(0, 0, 0, 0.32) 4px
+  );
+  mix-blend-mode: multiply;
+}
+
+.ce-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 20%, transparent 30%, rgba(0, 0, 0, 0.55) 100%),
+    linear-gradient(to bottom, rgba(8, 10, 8, 0.25), rgba(8, 10, 8, 0.8));
+}
+
+.ce-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  background: var(--color-accent-primary);
+  vertical-align: text-bottom;
+  animation: ce-blink 1s steps(1, end) infinite;
+}
+
+@keyframes ce-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes ce-surface-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ce-stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ce-enter {
+  animation: ce-surface-in var(--ce-enter) both;
+}
+
+.ce-stamp {
+  animation: ce-stamp-in 160ms steps(3, end) both;
+}
+
+@keyframes ce-signal-cut {
+  0% {
+    clip-path: inset(0 0 0 0);
+    transform: translateX(0);
+  }
+  20% {
+    clip-path: inset(28% 0 46% 0);
+    transform: translateX(-4px);
+  }
+  22% {
+    clip-path: inset(0 0 0 0);
+  }
+  68% {
+    clip-path: inset(62% 0 12% 0);
+    transform: translateX(5px);
+  }
+  70% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.ce-signal-cut {
+  animation: ce-signal-cut 360ms steps(2, end);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ce-root *,
+  .ce-root *::before,
+  .ce-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ce-cursor {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .ce-root {
+    font-size: 15px;
+  }
+}

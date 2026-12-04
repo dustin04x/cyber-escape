@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "placeholder": false,
+  "horizonYear": 2040,
+  "gauges": [
+    {
+      "id": "health",
+      "fr": "Sant\u00e9",
+      "en": "Health"
+    },
+    {
+      "id": "planet",
+      "fr": "Plan\u00e8te",
+      "en": "Planet"
+    },
+    {
+      "id": "freedom",
+      "fr": "Libert\u00e9s",
+      "en": "Freedom"
+    },
+    {
+      "id": "sharing",
+      "fr": "Partage",
+      "en": "Fairness"
+    }
+  ],
+  "safeguards": [
+    {
+      "id": "care",
+      "gauge": "health",
+      "fr": "Prot\u00e9ger les personnes",
+      "en": "Protect people"
+    },
+    {
+      "id": "limits",
+      "gauge": "planet",
+      "fr": "Fixer des limites pour la plan\u00e8te",
+      "en": "Set limits for the planet"
+    },
+    {
+      "id": "rules",
+      "gauge": "freedom",
+      "fr": "Voter des r\u00e8gles et contr\u00f4ler",
+      "en": "Pass rules and check them"
+    },
+    {
+      "id": "access",
+      "gauge": "sharing",
+      "fr": "Ouvrir \u00e0 tout le monde",
+      "en": "Open it to everyone"
+    }
+  ],
+  "shortVisit": [
+    "card-b",
+    "missing"
+  ],
+  "innovations": [
+    {
+      "id": "card-c",
+      "year": 2030,
+      "colour": "nope",
+      "artwork": "nope",
+      "fr": {
+        "title": "FR title 3",
+        "happened": "FR fact 3.",
+        "easy": "FR easy 3.",
+        "dilemma": "FR dilemma 3?",
+        "helpful": {
+          "moments": [
+            "FR good 3 one.",
+            "FR good 3 two."
+          ],
+          "prediction": "FR good 3 prediction."
+        },
+        "harmful": {
+          "moments": [
+            "FR bad 3 one.",
+            "FR bad 3 two."
+          ],
+          "prediction": "FR bad 3 prediction.",
+          "repair": "FR repair 3."
+        }
+      },
+      "en": {
+        "title": "EN title 3",
+        "happened": "EN fact 3.",
+        "easy": "EN easy 3.",
+        "dilemma": "EN dilemma 3?",
+        "helpful": {
+          "moments": [
+            "EN good 3 one.",
+            "EN good 3 two."
+          ],
+          "prediction": "EN good 3 prediction."
+        },
+        "harmful": {
+          "moments": [
+            "EN bad 3 one.",
+            "EN bad 3 two."
+          ],
+          "prediction": "EN bad 3 prediction.",
+          "repair": "EN repair 3."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "sharing": 1
+        },
+        "harmful": {
+          "freedom": -2
+        }
+      },
+      "sources": [],
+      "kind": "imagined"
+    },
+    {
+      "id": "card-a",
+      "year": 2010,
+      "colour": "sun",
+      "artwork": "generic",
+      "fr": {
+        "title": "FR title 1",
+        "happened": "FR fact 1.",
+        "easy": "FR easy 1.",
+        "dilemma": "FR dilemma 1?",
+        "helpful": {
+          "moments": [
+            "FR good 1 one.",
+            "FR good 1 two."
+          ],
+          "prediction": "FR good 1 prediction."
+        },
+        "harmful": {
+          "moments": [
+            "FR bad 1 one.",
+            "FR bad 1 two."
+          ],
+          "prediction": "FR bad 1 prediction.",
+          "repair": "FR repair 1."
+        }
+      },
+      "en": {
+        "title": "EN title 1",
+        "happened": "EN fact 1.",
+        "easy": "EN easy 1.",
+        "dilemma": "EN dilemma 1?",
+        "helpful": {
+          "moments": [
+            "EN good 1 one.",
+            "EN good 1 two."
+          ],
+          "prediction": "EN good 1 prediction."
+        },
+        "harmful": {
+          "moments": [
+            "EN bad 1 one.",
+            "EN bad 1 two."
+          ],
+          "prediction": "EN bad 1 prediction.",
+          "repair": "EN repair 1."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "health": 3,
+          "planet": 1
+        },
+        "harmful": {
+          "health": -3,
+          "sharing": -1
+        }
+      },
+      "sources": [
+        {
+          "label": "Example",
+          "url": "https://example.org/1",
+          "status": "checked"
+        }
+      ]
+    },
+    {
+      "id": "card-b",
+      "year": 2020,
+      "colour": "sun",
+      "artwork": "generic",
+      "fr": {
+        "title": "FR title 2",
+        "happened": "FR fact 2.",
+        "easy": "FR easy 2.",
+        "dilemma": "FR dilemma 2?",
+        "helpful": {
+          "moments": [
+            "FR good 2 one.",
+            "FR good 2 two."
+          ],
+          "prediction": "FR good 2 prediction."
+        },
+        "harmful": {
+          "moments": [
+            "FR bad 2 one.",
+            "FR bad 2 two."
+          ],
+          "prediction": "FR bad 2 prediction.",
+          "repair": "FR repair 2."
+        }
+      },
+      "en": {
+        "title": "EN title 2",
+        "happened": "EN fact 2.",
+        "easy": "EN easy 2.",
+        "dilemma": "EN dilemma 2?",
+        "helpful": {
+          "moments": [
+            "EN good 2 one.",
+            "EN good 2 two."
+          ],
+          "prediction": "EN good 2 prediction."
+        },
+        "harmful": {
+          "moments": [
+            "EN bad 2 one.",
+            "EN bad 2 two."
+          ],
+          "prediction": "EN bad 2 prediction.",
+          "repair": "EN repair 2."
+        }
+      },
+      "effects": {
+        "helpful": {
+          "planet": 2
+        },
+        "harmful": {
+          "planet": -3,
+          "freedom": -1
+        }
+      },
+      "sources": [
+        {
+          "label": "To check",
+          "url": "",
+          "status": "a-verifier"
+        }
+      ]
+    }
+  ]
+}

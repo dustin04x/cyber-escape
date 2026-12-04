@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "cd escaperoom/web && npm install && npm run build",
+  "outputDirectory": "escaperoom/web/.next",
+  "installCommand": "cd escaperoom/web && npm install",
+  "framework": "nextjs"
+}
